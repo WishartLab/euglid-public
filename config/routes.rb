@@ -57,6 +57,9 @@ Rails.application.routes.draw do
   # A job's ordinary URLs stay private. Owners explicitly mint or revoke one
   # read-only capability link; opening it hands off to an encrypted browser
   # cookie so the token disappears before the result viewer loads.
+  # The Contact page's form (FeedbackMessagesController).
+  post   "feedback",           to: "feedback_messages#create", as: :feedback
+
   get    "jobs/:job_id/share", to: "job_shares#show",    as: :job_share
   post   "jobs/:job_id/share", to: "job_shares#create"
   delete "jobs/:job_id/share", to: "job_shares#destroy"

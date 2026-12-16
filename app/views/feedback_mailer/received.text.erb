@@ -1,0 +1,13 @@
+Topic: <%= @message.topic_label %>
+From: <%= @message.name || "no name given" %>
+Email: <%= @message.email || "none given, so this message cannot be answered by email" %>
+<% if @message.user %>
+Signed in as: <%= @message.user.email %>
+<% end %>
+Sent: <%= @message.created_at.utc.strftime("%-d %B %Y, %H:%M UTC") %>
+
+<%= @message.body %>
+
+--
+Sent with the form on the EUGLID Contact page (message <%= @message.id %>).
+<%= @message.email ? "Reply to this email to answer the sender." : "The sender gave no email address." %>

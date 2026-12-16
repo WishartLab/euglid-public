@@ -46,7 +46,13 @@ class ExampleResult
       "This is the 1000 Genomes CEPH trio (NA12878, a daughter, with both parents: NA12891 and NA12892), " \
       "public data called by DRAGEN 3.7.6, with the daughter's copy-number, structural-variant and repeat " \
       "files. One pathogenic KCNQ2 variant (ClinVar 21767) and an epilepsy phenotype were added to it so that " \
-      "every part of this page has something to show. NA12878 is not a patient, and the finding is constructed."
+      "every part of this page has something to show. NA12878 is not a patient, and the finding is constructed.",
+    "job_37cded9cf4cd" =>
+      "These are six Arabidopsis thaliana accessions from the 1001 Genomes Project: Col-0 (the reference line), " \
+      "Ler-1, the Cape Verde and Canary Islands relicts Cvi-0 and Can-0, Bur-0 and Kas-1, at every site where at " \
+      "least one of them differs from TAIR10 (1,835,016 records). The accessions are inbred, so their calls are " \
+      "homozygous. Only the sample names (1001 Genomes ids) and the 1,135-accession total depth were changed; " \
+      "genotypes, quality and depth are as published."
   }.freeze
 
   class << self

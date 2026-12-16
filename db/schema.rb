@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_16_220000) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_16_230000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -310,6 +310,19 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_16_220000) do
     t.index ["job_id"], name: "index_eukaryote_variant_selections_on_job_id"
     t.check_constraint "export_status::text = ANY (ARRAY['none'::character varying, 'queued'::character varying, 'running'::character varying, 'completed'::character varying, 'failed'::character varying]::text[])", name: "eukaryote_selection_export_status"
     t.check_constraint "status::text = ANY (ARRAY['queued'::character varying::text, 'running'::character varying::text, 'completed'::character varying::text, 'failed'::character varying::text])", name: "eukaryote_selection_status"
+  end
+
+  create_table "feedback_messages", force: :cascade do |t|
+    t.string "topic", null: false
+    t.text "body", null: false
+    t.string "name"
+    t.string "email"
+    t.uuid "user_id"
+    t.datetime "emailed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_feedback_messages_on_created_at"
+    t.index ["user_id"], name: "index_feedback_messages_on_user_id"
   end
 
   create_table "filter_sets", force: :cascade do |t|
@@ -1030,6 +1043,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_16_220000) do
   add_foreign_key "case_reports", "analysis_runs", on_delete: :cascade
   add_foreign_key "chromosomes", "genomes", on_delete: :nullify
   add_foreign_key "eukaryote_variant_selections", "jobs", on_delete: :cascade
+  add_foreign_key "feedback_messages", "users", on_delete: :nullify
   add_foreign_key "gene_interactions", "genes", column: "source_gene_id", on_delete: :cascade
   add_foreign_key "gene_interactions", "genes", column: "target_gene_id", on_delete: :cascade
   add_foreign_key "gene_interactions", "genomes", on_delete: :cascade

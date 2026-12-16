@@ -87,6 +87,12 @@ Sidekiq.configure_server do |config|
         "cron"  => ENV.fetch("JOB_CLEANUP_CRON", "23 4 * * *"), # nightly
         "class" => "CleanupOldJobsJob",
         "queue" => "low"
+      },
+      # Contact-page messages past the retention the privacy page states.
+      "cleanup_feedback" => {
+        "cron"  => "41 4 * * *",
+        "class" => "FeedbackCleanupJob",
+        "queue" => "low"
       }
     }
 

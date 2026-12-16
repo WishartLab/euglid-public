@@ -79,5 +79,10 @@ eukaryote_vcf:
   source: Ensembl Plants 116
   source_url: https://plants.ensembl.org/Arabidopsis_thaliana/Info/Index
   minutes: 3
+  example_note: >-
+    The example results are six Arabidopsis accessions from the 1001 Genomes
+    Project with their genotypes (1,835,016 records), so they hold more
+    variants than this sites-only sample and fill in the per-sample filters
+    and calls it leaves empty.
   # The form selects the ready reference bundle with this assembly.
   reference_accession: GCF_000001735.4

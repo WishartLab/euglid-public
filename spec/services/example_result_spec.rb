@@ -82,6 +82,15 @@ RSpec.describe ExampleResult do
         .to raise_error(described_class::Unavailable, /result is unavailable/)
     end
 
+    it "describes the Arabidopsis run it was written for, and no other" do
+      published = Job.create!(job_id: "job_37cded9cf4cd", job_type: :eukaryote_vcf, status: :completed)
+      allow(ENV).to receive(:[]).with("EXAMPLE_EUKARYOTE_VCF_JOB_ID").and_return(published.job_id)
+      expect(described_class.note_for(published)).to include("1001 Genomes Project", "Col-0", "as published")
+
+      allow(ENV).to receive(:[]).with("EXAMPLE_EUKARYOTE_VCF_JOB_ID").and_return(job.job_id)
+      expect(described_class.note_for(published)).to be_nil
+    end
+
     it "is not offered until a run is configured, even outside production" do
       allow(ENV).to receive(:[]).with("EXAMPLE_EUKARYOTE_VCF_JOB_ID").and_return(nil)
 

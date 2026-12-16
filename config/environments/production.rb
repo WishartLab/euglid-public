@@ -52,9 +52,6 @@ Rails.application.configure do
   # Use Sidekiq for background jobs in production (matching config/application.rb)
   config.active_job.queue_adapter = :sidekiq
 
-  # Ignore bad email addresses and do not raise email delivery errors.
-  # Set this to true and configure the email server for immediate delivery to raise delivery errors.
-  # config.action_mailer.raise_delivery_errors = false
 
   app_hosts = ENV.fetch("APP_HOSTS", ENV.fetch("APP_HOST", "euglid.ca"))
                  .split(",")
@@ -64,14 +61,24 @@ Rails.application.configure do
   # Set host to be used by links generated in mailer templates.
   config.action_mailer.default_url_options = { host: app_hosts.first, protocol: "https" }
 
-  # Specify outgoing SMTP server. Remember to add smtp/* credentials via rails credentials:edit.
-  # config.action_mailer.smtp_settings = {
-  #   user_name: Rails.application.credentials.dig(:smtp, :user_name),
-  #   password: Rails.application.credentials.dig(:smtp, :password),
-  #   address: "smtp.example.com",
-  #   port: 587,
-  #   authentication: :plain
-  # }
+  # The only mail EUGLID sends is the Contact page's messages (FeedbackMailer),
+  # through the SMTP server in SMTP_ADDRESS. Unset, nothing is sent and the
+  # messages wait in feedback_messages (docs/DEPLOYMENT.md, "Feedback email").
+  smtp_port = ENV.fetch("SMTP_PORT", 587).to_i
+  config.action_mailer.perform_deliveries = ENV["SMTP_ADDRESS"].present?
+  config.action_mailer.raise_delivery_errors = true
+  config.action_mailer.delivery_method = :smtp
+  config.action_mailer.smtp_settings = {
+    address: ENV["SMTP_ADDRESS"],
+    port: smtp_port,
+    user_name: ENV["SMTP_USERNAME"].presence,
+    password: ENV["SMTP_PASSWORD"].presence,
+    authentication: (ENV.fetch("SMTP_AUTHENTICATION", "plain").to_sym if ENV["SMTP_USERNAME"].present?),
+    tls: (true if smtp_port == 465),
+    enable_starttls_auto: true,
+    open_timeout: 10,
+    read_timeout: 30
+  }.compact
 
   # Enable locale fallbacks for I18n (makes lookups for any locale fall back to
   # the I18n.default_locale when a translation cannot be found).

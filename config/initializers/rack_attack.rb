@@ -75,6 +75,16 @@ Rack::Attack.throttle(
   JobSubmitterKey.generate(req.remote_ip) if req.get? && req.path.match?(%r{\A/api/genes/\d+/protein_structure\z})
 end
 
+# The Contact page's form (FeedbackMessagesController): a person sends a few
+# messages, a script many.
+Rack::Attack.throttle(
+  "feedback/client",
+  limit:  ENV.fetch("RACK_ATTACK_FEEDBACK_LIMIT", 5).to_i.clamp(1, 1_000),
+  period: ENV.fetch("RACK_ATTACK_FEEDBACK_PERIOD", 3_600).to_i.clamp(1, 86_400).seconds
+) do |req|
+  JobSubmitterKey.generate(req.remote_ip) if req.post? && req.path == "/feedback"
+end
+
 # --- Responses ---------------------------------------------------------------
 Rack::Attack.throttled_responder = lambda do |req|
   retry_after = (req.env["rack.attack.match_data"] || {})[:period] || 60
