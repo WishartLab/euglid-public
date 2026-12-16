@@ -5,6 +5,8 @@ class CleanupOldJobsJob
   # Two sweeps, because the two kinds of submission are owned differently — see
   # JobRetention for the reasoning and the environment overrides.
   def perform
+    SubmissionDeletion.resume!
+
     reaped = {
       anonymous: reap!(Job.where(user_id: nil), JobRetention.anonymous_window),
       account: reap!(Job.where.not(user_id: nil), JobRetention.account_window)

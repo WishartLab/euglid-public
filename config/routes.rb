@@ -66,6 +66,12 @@ Rails.application.routes.draw do
   get    "share",              to: "shared_jobs#show",   as: :shared_job
   post   "share/access",       to: "shared_jobs#access", as: :shared_job_access
 
+  # The submitter's own link back to an anonymous submission, shown from the
+  # moment it is submitted (JobPrivateLink). Same fragment-to-cookie handoff.
+  get  "jobs/:job_id/private_link", to: "private_links#show", as: :job_private_link
+  get  "open",                      to: "private_links#open", as: :open_submission
+  post "open/access",               to: "private_links#access", as: :open_submission_access
+
   # Comparative genome results page. The pair_id is "ACC_A-ACC_B"; the
   # constraint is required because accessions contain dots that Rails would
   # otherwise treat as a format separator. The controller canonicalises by
@@ -74,7 +80,8 @@ Rails.application.routes.draw do
       constraints: { pair_id: %r{[^/]+} }
 
   # Job tracking page
-  get "jobs/:job_id", to: "jobs#show", as: :job_status
+  get    "jobs/:job_id", to: "jobs#show", as: :job_status
+  delete "jobs/:job_id", to: "jobs#destroy"
 
   # Admin-only tooling. The lambda restricts these mounts to signed-in users
   # whose `admin` flag is set; everyone else gets a 404 from the route matcher.

@@ -170,7 +170,7 @@ RSpec.describe "Job read authorization", type: :request do
       post "/api/jobs/file",
            params: { selected_file: gzip_upload(
              Rails.root.join("spec/fixtures/variants/giab_trio_designed.vcf"), original_filename: "giab_trio_designed.vcf.gz"
-           ) }
+           ), data_use_confirmed: true }
     end
 
     it "binds the job to the account when the submitter is signed in" do

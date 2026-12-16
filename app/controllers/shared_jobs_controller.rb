@@ -16,16 +16,6 @@ class SharedJobsController < ApplicationController
     end
 
     JobShareAccess.new(cookies).grant!(share)
-    render json: { path: destination_for(share.job) }
-  end
-
-  private
-
-  def destination_for(job)
-    if job.file?
-      results_path(job.job_id)
-    else
-      variant_path(job.job_id)
-    end
+    render json: { path: result_path_for(share.job) }
   end
 end

@@ -106,7 +106,7 @@ module JobArtifacts
   # directory found `merge` and removed nothing.
   def upload_dir(job)
     path = job.genome_file_path
-    return accession_dir(job) if path.blank?
+    return unrecorded_upload_dir(job) if path.blank?
 
     dir = File.dirname(path)
     dir = File.dirname(dir) if %w[norm merge].include?(File.basename(dir))
@@ -120,14 +120,18 @@ module JobArtifacts
     File.directory?(moved) ? moved : dir
   end
 
-  # A FASTA submission named by accession has its directory before it has a
-  # genome: the download lands there first (GenomeAccessionFetch), and a
-  # submission cancelled or expired meanwhile must still lose it. Only for such
-  # a job, and only the directory named for it under uploads_root.
-  def accession_dir(job)
-    return nil unless job.genome_accession.present? && job.job_id.to_s.match?(/\Ajob_[0-9a-f]+\z/)
+  # The directory of a job that records no path. It is named for the job under
+  # uploads_root, and exists before there is a path to record:
+  #   - a trio sent as three files records none until they are merged, so one that
+  #     failed or was cancelled before that left its three VCFs behind;
+  #   - a FASTA submission named by accession downloads there first
+  #     (GenomeAccessionFetch), and may be cancelled or expire meanwhile;
+  #   - a server stopped in the middle of an upload recorded nothing.
+  def unrecorded_upload_dir(job)
+    return nil unless job.job_id.to_s.match?(/\Ajob_[0-9a-f]+\z/)
 
     dir = uploads_root.join(job.job_id).to_s
-    File.directory?(dir) ? dir : nil
+    dir if File.directory?(dir)
   end
+  private_class_method :unrecorded_upload_dir
 end

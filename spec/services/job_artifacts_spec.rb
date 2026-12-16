@@ -25,8 +25,6 @@ RSpec.describe JobArtifacts do
     FileUtils.mkdir_p(@shared.join(job.job_id))
     File.write(@shared.join(job.job_id, "ncbi-GCF_000146045.2.zip.partial.zip"), "PK")
 
-    expect(described_class.upload_dir(job)).to be_nil
-
     job.genome_accession = "GCF_000146045.2"
     expect(described_class.upload_dir(job)).to eq(@shared.join(job.job_id).to_s)
     expect(described_class.remove!(job)).to be(true)
@@ -59,6 +57,21 @@ RSpec.describe JobArtifacts do
     expect(described_class.locate(job.genome_file_path, job)).to eq(job.genome_file_path)
     expect(described_class.locate("/nowhere/else.vcf.gz", job)).to eq("/nowhere/else.vcf.gz")
     expect(described_class.locate(nil, job)).to be_nil
+  end
+
+  # Three files are merged before any path is recorded, so a trio that failed or
+  # was cancelled before that left its VCFs behind when the job was removed.
+  it "finds and removes the directory of a trio that never recorded a path" do
+    job.job_type = :vcf_file
+    FileUtils.mkdir_p(@shared.join(job.job_id))
+    File.write(@shared.join(job.job_id, "proband.vcf.gz"), "x")
+    FileUtils.mkdir_p(@shared.join("job_another"))
+
+    expect(described_class.upload_dir(job)).to eq(@shared.join(job.job_id).to_s)
+    expect(described_class.remove!(job)).to be(true)
+    expect(@shared.children.map { |dir| dir.basename.to_s }).to eq([ "job_another" ])
+    expect(described_class.upload_dir(job)).to be_nil
+    expect(described_class.upload_dir(Job.new(job_id: "../uploads"))).to be_nil
   end
 
   it "still refuses a path outside a job's own uploads directory" do

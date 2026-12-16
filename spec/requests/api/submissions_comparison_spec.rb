@@ -99,35 +99,72 @@ RSpec.describe "Api::Submissions comparison", type: :request do
     expect(response).to have_http_status(:not_found)
   end
 
-  it "serves the comparison JSON when present" do
-    FileUtils.mkdir_p(dir)
-    File.write(dir.join("comparison.json"), '{"format":"cgview-comparative-v1"}')
+  describe "the comparison and its metadata" do
+    let(:token) { SecureRandom.urlsafe_base64(32) }
+    let(:metadata) do
+      { software_versions: { minimap2: "2.28-r1209", miniprot: nil },
+        pipeline_parameters: { preset: "asm20", gene_projection: { min_coverage: 0.9 } } }
+    end
 
-    get "/api/uploads/#{job_id}/comparison"
+    before do
+      Job.create!(job_id: job_id, job_type: :file, status: :completed,
+                  claim_digest: Digest::SHA256.hexdigest(token))
+      FileUtils.mkdir_p(dir)
+    end
 
-    expect(response).to have_http_status(:ok)
-    expect(response.body).to include("cgview-comparative-v1")
-  end
+    def write_artifacts!
+      File.write(dir.join("comparison.json"), '{"format":"cgview-comparative-v1"}')
+      File.write(dir.join("comparison.metadata.json"), metadata.to_json)
+    end
 
-  it "serves saved method versions and parameters from the small metadata artifact" do
-    FileUtils.mkdir_p(dir)
-    metadata = { software_versions: { minimap2: "2.28-r1209", miniprot: nil },
-                 pipeline_parameters: { preset: "asm20", gene_projection: { min_coverage: 0.9 } } }
-    File.write(dir.join("comparison.metadata.json"), metadata.to_json)
+    # Both were served to anyone holding the job id until 2026-12.
+    it "answers a stranger as if the submission did not exist" do
+      write_artifacts!
 
-    get "/api/uploads/#{job_id}/comparison/metadata"
-    expect(response).to have_http_status(:ok)
-    expect(response.parsed_body).to eq(metadata.deep_stringify_keys)
-  end
+      %w[comparison comparison/metadata].each do |path|
+        get "/api/uploads/#{job_id}/#{path}"
+        expect(response).to have_http_status(:not_found)
+        expect(response.body).not_to include("cgview-comparative-v1", "minimap2")
+      end
 
-  it "reports missing historical method metadata as unavailable" do
-    get "/api/uploads/#{job_id}/comparison/metadata"
-    expect(response).to have_http_status(:not_found)
-  end
+      claim_as! # another browser, with submissions of its own
+      %w[comparison comparison/metadata].each do |path|
+        get "/api/uploads/#{job_id}/#{path}"
+        expect(response).to have_http_status(:not_found)
+      end
+    end
 
-  it "404s when the comparison artifact is absent" do
-    get "/api/uploads/#{job_id}/comparison"
-    expect(response).to have_http_status(:not_found)
+    it "serves both to the submitter, uncached" do
+      write_artifacts!
+      claim_as!(token)
+
+      get "/api/uploads/#{job_id}/comparison"
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("cgview-comparative-v1")
+      expect(response.headers["Cache-Control"]).to include("no-store")
+
+      get "/api/uploads/#{job_id}/comparison/metadata"
+      expect(response).to have_http_status(:ok)
+      expect(response.parsed_body).to eq(metadata.deep_stringify_keys)
+      expect(response.headers["Cache-Control"]).to include("no-store")
+    end
+
+    it "serves the published example to everyone" do
+      write_artifacts!
+      allow(ExampleResult).to receive(:public_job?).and_return(true)
+
+      get "/api/uploads/#{job_id}/comparison"
+      expect(response).to have_http_status(:ok)
+    end
+
+    it "404s for the submitter when an artifact is absent, as for results saved before it was written" do
+      claim_as!(token)
+
+      %w[comparison comparison/metadata].each do |path|
+        get "/api/uploads/#{job_id}/#{path}"
+        expect(response).to have_http_status(:not_found)
+      end
+    end
   end
 
   it "404s for a job_id that fails the safe-name guard" do

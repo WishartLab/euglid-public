@@ -97,7 +97,7 @@ RSpec.describe "Job API security guards", type: :request do
         original_filename: "variants.zip"
       )
 
-      post "/api/jobs/file", params: { selected_file: upload }, headers: { "REMOTE_ADDR" => ip }
+      post "/api/jobs/file", params: { selected_file: upload, data_use_confirmed: true }, headers: { "REMOTE_ADDR" => ip }
 
       expect(response).to have_http_status(:unprocessable_content)
       expect(response.parsed_body["error"]).to start_with("variants.zip is not compressed.")

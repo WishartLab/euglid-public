@@ -58,6 +58,7 @@ class Api::JobsController < Api::BaseController
   # rather than implying a deletion.
   def forget
     job_claim.forget!
+    job_link_access.forget!
     head :no_content
   end
 
@@ -159,6 +160,9 @@ class Api::JobsController < Api::BaseController
     end
     if genome_file.present? && vcf_file.present?
       return render_error("Provide only ONE of genome_file or selected_file")
+    end
+    if genome_file.blank? && !data_use_confirmed?
+      return render_error(DATA_USE_UNCONFIRMED, status: :unprocessable_content)
     end
 
     # Copy-number and structural-variant VCFs that join the run: one list beside a
@@ -635,9 +639,20 @@ class Api::JobsController < Api::BaseController
     render json: job_json(job), status: :created
   rescue => e
     Rails.logger.error("create_trio_from_files failed: #{e.class}: #{e.message}")
+    JobArtifacts.remove!(job) if job
     job&.destroy
     render json: { error: "Unable to create the job. Please try again or contact an administrator." },
            status: :internal_server_error
+  end
+
+  # A human VCF is accepted only with the submitter's statement that it is
+  # de-identified and theirs to upload: the form's checkbox, or the same parameter
+  # from a script. A genome can identify a person whatever the file is called, so
+  # the statement is asked for and never assumed. Checked before anything is stored.
+  DATA_USE_UNCONFIRMED = "Confirm that the VCF is de-identified and that you have permission to upload it: " \
+                         "tick the box on the form, or send data_use_confirmed=true.".freeze
+  def data_use_confirmed?
+    ActiveModel::Type::Boolean.new.cast(params[:data_use_confirmed]) == true
   end
 
   # Whether the submitter says the samples were called together. Absent means

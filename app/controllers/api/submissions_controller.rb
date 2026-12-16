@@ -12,11 +12,15 @@ class Api::SubmissionsController < Api::BaseController
 
   # GET /api/uploads/:job_id/comparison
   def comparison
+    return unless authorize_job_read!(Job.find_by(job_id: params[:job_id]))
+
     serve(params[:job_id], "comparison.json")
   end
 
   # GET /api/uploads/:job_id/comparison/metadata
   def comparison_metadata
+    return unless authorize_job_read!(Job.find_by(job_id: params[:job_id]))
+
     serve(params[:job_id], "comparison.metadata.json")
   end
 

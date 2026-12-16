@@ -5,7 +5,7 @@
 # `job_id` is 48 bits of entropy, which is a speed bump, not a control. This is
 # the single predicate all of them ask.
 #
-# Five ways in, in descending durability:
+# Six ways in, in descending durability:
 #
 #   public result  a configured, completed demonstration job, or the stored
 #                  run of a sample input (PublicResults). Read-only: this
@@ -20,6 +20,9 @@
 #                  so a GIAB demo still needs no account. Per-browser, so it
 #                  survives a change of network and — unlike the IP fingerprint
 #                  it replaced — is not shared with everyone behind the same NAT.
+#   private link   the same ownership as a URL (JobPrivateLink), so an anonymous
+#                  submitter who cleared their cookies or changed computer can
+#                  get back. Grants what the claim token grants, for one job.
 #   share link     an owner-created, expiring, revocable read-only capability.
 #                  Opening it exchanges the bearer URL for an encrypted cookie;
 #                  it never grants confirm, cancel, or another share link.
@@ -55,7 +58,9 @@ module JobAuthorization
     return false if PublicResults.public_job?(job)
     return true if job.user_id.present? && job.user_id == current_user&.id
 
-    job.claim_digest.present? && job.claim_digest == job_claim.digest
+    return true if job.claim_digest.present? && job.claim_digest == job_claim.digest
+
+    job_link_access.authorizes?(job)
   end
 
   # What a visitor sees when a job page will not open for them. It is the same
@@ -65,7 +70,8 @@ module JobAuthorization
   def job_unavailable_message
     "This job cannot be opened here: it was submitted from another browser or account, " \
       "or it has been deleted. A submission opens only in the browser or account that " \
-      "submitted it, or through a share link its submitter creates with Share on the results page. " \
+      "submitted it, through its private link, or through a share link its submitter creates with " \
+      "Share on the results page. " \
       "#{JobRetention.sentence}"
   end
 
@@ -73,8 +79,17 @@ module JobAuthorization
     @job_claim ||= JobClaim.new(cookies)
   end
 
+  def job_link_access
+    @job_link_access ||= JobLinkAccess.new(cookies)
+  end
+
   def job_share_access
     @job_share_access ||= JobShareAccess.new(cookies)
+  end
+
+  # Where a finished submission's results are read.
+  def result_path_for(job)
+    job.file? ? results_path(job.job_id) : variant_path(job.job_id)
   end
 
   # Result and status pages contain private submitted data. The share bootstrap
@@ -98,6 +113,9 @@ module JobAuthorization
     scopes << Job.where(user_id: current_user.id) if current_user
     digest = job_claim.digest
     scopes << Job.where(claim_digest: digest) if digest.present?
+    # Opened here through their private links (JobPrivateLink.available?).
+    linked = job_link_access.ids
+    scopes << Job.where(id: linked, user_id: nil).where.not(claim_digest: nil) if linked.any?
     return Job.none if scopes.empty?
 
     Job.where(id: scopes.map { |scope| scope.select(:id) }.reduce(:or))

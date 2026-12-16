@@ -17,7 +17,7 @@ RSpec.describe "Variant upload routing", type: :request do
   end
 
   def post_variant(name, params = {})
-    post "/api/jobs/file", params: { selected_file: upload(name) }.merge(params)
+    post "/api/jobs/file", params: { selected_file: upload(name), data_use_confirmed: true }.merge(params)
   end
 
   after do
@@ -47,6 +47,31 @@ RSpec.describe "Variant upload routing", type: :request do
     end
   end
 
+  # A genome can identify a person whatever the file is called, so the submitter
+  # says it is de-identified and theirs to upload; the server does not take the
+  # form's word for having asked.
+  describe "the statement that the file is de-identified and may be uploaded" do
+    it "is required of a single VCF and of a trio, before anything is stored" do
+      trio = { proband_file: upload("p.vcf.gz"), mother_file: upload("m.vcf.gz"), father_file: upload("f.vcf.gz") }
+
+      [ { selected_file: upload("a.vcf.gz") }, { selected_file: upload("a.vcf.gz"), data_use_confirmed: "false" },
+        { selected_file: upload("a.vcf.gz"), data_use_confirmed: "" }, trio ].each do |params|
+        expect { post "/api/jobs/file", params: params }.not_to change(Job, :count)
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.parsed_body["error"]).to include("de-identified", "data_use_confirmed=true")
+      end
+    end
+
+    it "is not asked of a genome" do
+      allow(FileAnnotationJob).to receive(:perform_async)
+      genome = gzip_upload(Rails.root.join("spec/fixtures/tiny_genome.fasta"), original_filename: "genome.fasta.gz")
+
+      post "/api/jobs/file", params: { genome_file: genome }
+
+      expect(response).to have_http_status(:created)
+    end
+  end
+
   describe "the upload limit" do
     # The fixture is a few kilobytes, so a limit just under it exercises the check
     # without writing a large file.
@@ -59,7 +84,8 @@ RSpec.describe "Variant upload routing", type: :request do
 
     def post_trio(names = %w[proband.vcf.gz mother.vcf.gz father.vcf.gz])
       post "/api/jobs/file", params: {
-        proband_file: upload(names[0]), mother_file: upload(names[1]), father_file: upload(names[2])
+        proband_file: upload(names[0]), mother_file: upload(names[1]), father_file: upload(names[2]),
+        data_use_confirmed: true
       }
     end
 
@@ -112,7 +138,7 @@ RSpec.describe "Variant upload routing", type: :request do
       expect(response.parsed_body["error"]).to include("VCFs are accepted compressed only")
 
       disguised = Rack::Test::UploadedFile.new(fixture, "text/plain", original_filename: "named.vcf.gz")
-      expect { post "/api/jobs/file", params: { selected_file: disguised } }.not_to change(Job, :count)
+      expect { post "/api/jobs/file", params: { selected_file: disguised, data_use_confirmed: true } }.not_to change(Job, :count)
       expect(response).to have_http_status(:unprocessable_content)
       expect(response.parsed_body["error"]).to eq(
         "named.vcf.gz is not compressed. VCFs are accepted compressed only: " \
@@ -124,7 +150,7 @@ RSpec.describe "Variant upload routing", type: :request do
       disguised = Rack::Test::UploadedFile.new(fixture, "text/plain", original_filename: "mother.vcf.gz")
       expect do
         post "/api/jobs/file", params: { proband_file: upload("proband.vcf.gz"), mother_file: disguised,
-                                         father_file: upload("father.vcf.gz") }
+                                         father_file: upload("father.vcf.gz"), data_use_confirmed: true }
       end.not_to change(Job, :count)
       expect(response.parsed_body["error"]).to start_with("mother.vcf.gz is not compressed.")
 
@@ -136,7 +162,8 @@ RSpec.describe "Variant upload routing", type: :request do
 
       expect do
         post "/api/jobs/file", params: { proband_file: upload("proband.vcf.gz"), mother_file: upload("mother.vcf.gz"),
-                                         father_file: upload("father.vcf.gz"), father_mitochondrial_file: bed }
+                                         father_file: upload("father.vcf.gz"), father_mitochondrial_file: bed,
+                                         data_use_confirmed: true }
       end.not_to change(Job, :count)
       expect(response.parsed_body["error"]).to start_with("s.cnv.vcf is not a VCF")
     end
@@ -144,7 +171,7 @@ RSpec.describe "Variant upload routing", type: :request do
     it "takes the one VCF out of a ZIP, ignoring an index and macOS metadata beside it" do
       zip = zip_upload({ "calls/sample.vcf" => File.binread(fixture), "calls/sample.vcf.tbi" => "index",
                          "__MACOSX/calls/._sample.vcf" => "metadata" }, original_filename: "calls.zip")
-      post "/api/jobs/file", params: { selected_file: zip }
+      post "/api/jobs/file", params: { selected_file: zip, data_use_confirmed: true }
 
       expect(response).to have_http_status(:created)
       path = Job.last.genome_file_path
@@ -154,7 +181,7 @@ RSpec.describe "Variant upload routing", type: :request do
 
     it "keeps a .vcf.gz inside a ZIP compressed" do
       zip = zip_upload({ "sample.vcf.gz" => ActiveSupport::Gzip.compress(File.binread(fixture)) }, original_filename: "calls.zip")
-      post "/api/jobs/file", params: { selected_file: zip }
+      post "/api/jobs/file", params: { selected_file: zip, data_use_confirmed: true }
 
       expect(response).to have_http_status(:created)
       path = Job.last.genome_file_path
@@ -164,16 +191,16 @@ RSpec.describe "Variant upload routing", type: :request do
 
     it "refuses a ZIP with two VCFs or none, and one that is not gzip inside, leaving no job" do
       two = zip_upload({ "a.vcf" => "x", "b.vcf.gz" => "y" }, original_filename: "two.zip")
-      expect { post "/api/jobs/file", params: { selected_file: two } }.not_to change(Job, :count)
+      expect { post "/api/jobs/file", params: { selected_file: two, data_use_confirmed: true } }.not_to change(Job, :count)
       expect(response).to have_http_status(:unprocessable_content)
       expect(response.parsed_body["error"]).to eq("two.zip holds more than one VCF (a.vcf, b.vcf.gz). Put one VCF in each archive.")
 
       none = zip_upload({ "readme.txt" => "x" }, original_filename: "none.zip")
-      expect { post "/api/jobs/file", params: { selected_file: none } }.not_to change(Job, :count)
+      expect { post "/api/jobs/file", params: { selected_file: none, data_use_confirmed: true } }.not_to change(Job, :count)
       expect(response.parsed_body["error"]).to eq("No VCF (.vcf or .vcf.gz) was found inside none.zip.")
 
       fake = zip_upload({ "sample.vcf.gz" => File.binread(fixture) }, original_filename: "fake.zip")
-      expect { post "/api/jobs/file", params: { selected_file: fake } }.not_to change(Job, :count)
+      expect { post "/api/jobs/file", params: { selected_file: fake, data_use_confirmed: true } }.not_to change(Job, :count)
       expect(response.parsed_body["error"]).to eq("sample.vcf.gz inside fake.zip is named .gz but is not gzip-compressed.")
     end
 
@@ -191,7 +218,8 @@ RSpec.describe "Variant upload routing", type: :request do
     before { allow(VariantIngestJob).to receive(:perform_async) }
 
     def trio_params(extra = {})
-      { proband_file: upload("proband.vcf.gz"), mother_file: upload("mother.vcf.gz"), father_file: upload("father.vcf.gz") }.merge(extra)
+      { proband_file: upload("proband.vcf.gz"), mother_file: upload("mother.vcf.gz"), father_file: upload("father.vcf.gz"),
+        data_use_confirmed: true }.merge(extra)
     end
 
     it "records a GRCh37 declaration, which is the liftover being asked for" do

@@ -17,7 +17,8 @@ class DeployReadiness
   # last check also adds the predictions to the results, minutes for a mammal;
   # cut short, a later check adds them again (HelixerPollJob::MERGE_GUARD).
   HOUSEKEEPING = [
-    *%w[SelectParkedReferencesJob CleanupOldJobsJob ReferenceComparisonPollJob ReferenceComparisonCancelJob],
+    *%w[SelectParkedReferencesJob CleanupOldJobsJob ReferenceComparisonPollJob ReferenceComparisonCancelJob
+        SubmissionDeletionJob],
     *HelixerPrediction::WORKERS
   ].freeze
   # Reference builds an administrator started from a rake task.

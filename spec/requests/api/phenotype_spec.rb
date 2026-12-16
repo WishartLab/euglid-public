@@ -65,7 +65,7 @@ RSpec.describe "Patient phenotype", type: :request do
 
     def submit(terms)
       allow(VariantIngestJob).to receive(:perform_async)
-      post "/api/jobs/file", params: { selected_file: upload, phenotype_terms: terms }
+      post "/api/jobs/file", params: { selected_file: upload, phenotype_terms: terms, data_use_confirmed: true }
     end
 
     after { Job.find_each { |j| FileUtils.rm_rf(Rails.root.join("data", "uploads", j.job_id)) } }
