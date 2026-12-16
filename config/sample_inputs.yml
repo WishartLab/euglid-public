@@ -1,0 +1,83 @@
+# Sample inputs offered beside each submission form: public data that anyone
+# can load into the form with one click, or download, to try a submission
+# without data of their own. SampleInputs reads this file.
+#
+# The files live in public/examples (a Capistrano linked directory, outside
+# git), and nginx serves them as static files at /examples/<file>. A form
+# offers its sample only when the file is there with exactly `bytes` bytes, so
+# a missing or half-copied file hides the button instead of breaking a
+# submission. `bundle exec rake samples:verify` checks each file's size and
+# sha256. To change a sample, copy the new file into public/examples, then
+# update file, bytes and sha256 here in the same change.
+#
+# `minutes` is the time from submission to results measured on production with
+# an empty queue, rounded up: yeast 1.9 min (2026-12-15, twice; the supervisor's
+# test on 2026-12-16 took about 3 min with the upload), CEPH trio 3.1-3.3 min,
+# Arabidopsis 1.1-2.4 min. The forms and both tutorials read it from here.
+#
+# `example_note`, when given, says how the finished example run beside the
+# sample differs from what the sample gives; the panel shows it under its
+# "View example results" button.
+#
+# A submission of a sample's unchanged file with the stored run's settings opens
+# that sample's stored run instead of running (SampleReplay, `rake
+# samples:store`); `minutes` is then the time of a full run.
+
+fasta:
+  file: yeast_ySR127_GCA_001051215.1.zip
+  bytes: 3826991
+  sha256: df5b6c4326aba8c09b46441c0edbf2e20098c321f156e3122784bc6337c055af
+  title: Baker's yeast genome
+  description: >-
+    Saccharomyces cerevisiae strain ySR127 (GenBank GCA_001051215.1, 12 Mbp),
+    as the NCBI Datasets download packages it.
+  source: NCBI Datasets
+  source_url: https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_001051215.1/
+  minutes: 3
+  example_note: >-
+    The example results are another baker's yeast assembly (GenBank
+    GCA_002058095.1), so their numbers differ from what this sample gives.
+
+human_vcf:
+  file: ceph_trio_chr20_planted_kcnq2.vcf.gz
+  bytes: 17374940
+  sha256: 4f0e433a3e8676b7e37a24aee52656d20b4e67bac76253251c487231c410b97d
+  title: CEPH trio, chromosome 20
+  description: >-
+    The public 1000 Genomes CEPH family (NA12878 and her parents NA12891 and
+    NA12892), chromosome 20 only, GRCh38, with one known pathogenic KCNQ2
+    variant (ClinVar 21767, c.1658G>A) planted de novo in NA12878. Loading it
+    also fills in the family roles and five HPO terms for an epileptic
+    encephalopathy.
+  source: 1000 Genomes Project and ClinVar
+  source_url: https://www.internationalgenome.org/data-portal/sample/NA12878
+  minutes: 4
+  example_note: >-
+    The example results are the same family's whole genome, so they hold more
+    variants and candidates than this chromosome 20 sample gives.
+  # Applied by the form after it reads the file's header.
+  samples:
+    NA12878: { role: proband, sex: female, affected: affected }
+    NA12891: { role: father, sex: male, affected: unaffected }
+    NA12892: { role: mother, sex: female, affected: unaffected }
+  phenotype_terms:
+    - { term_id: "HP:0001250", name: Seizure }
+    - { term_id: "HP:0001263", name: Global developmental delay }
+    - { term_id: "HP:0001252", name: Hypotonia }
+    - { term_id: "HP:0200134", name: Epileptic encephalopathy }
+    - { term_id: "HP:0010851", name: EEG with burst suppression }
+
+eukaryote_vcf:
+  file: arabidopsis_1001genomes_200k_sites.vcf.gz
+  bytes: 1590534
+  sha256: a385b4674691d9ea02b7af0f66e38779f3dcb5e76748bd5d90e3d9df224b3752
+  title: Arabidopsis variant sites
+  description: >-
+    200,000 sites from the 1001 Genomes Project as Ensembl Plants release 116
+    distributes them for Arabidopsis thaliana TAIR10 (sites only, no
+    genotypes). Loading it also selects the matching reference.
+  source: Ensembl Plants 116
+  source_url: https://plants.ensembl.org/Arabidopsis_thaliana/Info/Index
+  minutes: 3
+  # The form selects the ready reference bundle with this assembly.
+  reference_accession: GCF_000001735.4

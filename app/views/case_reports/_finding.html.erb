@@ -1,0 +1,84 @@
+<% annotation = finding["annotation"] || {} %>
+<% assessment = finding["assessment"] %>
+<div class="finding">
+  <h3><%= finding["gene"] || "Variant" %> — <%= report_variant(finding) %></h3>
+
+  <div class="two">
+    <div>
+      <h4>The reviewer's classification</h4>
+      <% if assessment %>
+        <p><span class="class"><%= report_class(assessment["classification"]) %></span><% if Array(assessment["criteria"]).any? %> · <span class="mono"><%= assessment["criteria"].join(" ") %></span><% end %></p>
+        <% if assessment["condition"].present? %><p class="small">Condition: <%= assessment["condition"] %><%= assessment["inheritance_asserted"].present? ? " (#{report_words(assessment["inheritance_asserted"])})" : "" %></p><% end %>
+        <% if assessment["rationale"].present? %><p class="small"><%= assessment["rationale"] %></p><% end %>
+        <% if assessment["overrides_combination"] %><p class="small muted">The reviewer departed from the <%= report_class(assessment["combined_classification"]) %> these criteria combine to, for the reason above.</p><% end %>
+        <p class="small muted"><%= [assessment["author"], report_date(assessment["asserted_at"])].compact.join(", ") %></p>
+      <% else %>
+        <p class="muted">Not classified by a reviewer.</p>
+      <% end %>
+    </div>
+    <div>
+      <h4>EUGLID's suggestion</h4>
+      <% if annotation["acmg_classification"] %>
+        <p><%= report_class(annotation["acmg_classification"]) %> · <span class="mono"><%= (annotation["acmg_evidence"] || {}).map { |code, e| report_criterion(code, e.is_a?(Hash) ? e["strength"] : nil) }.join(" ") %></span></p>
+      <% elsif annotation["cnv_classification"] %>
+        <p><%= report_class(annotation["cnv_classification"]) %> · ClinGen CNV score <%= annotation["cnv_score"] %></p>
+      <% else %>
+        <p class="muted">No classification suggested.</p>
+      <% end %>
+      <% if (spec = annotation["acmg_specification"]) %>
+        <p class="small">Under the <%= spec["panel"] %> specification for <%= spec["gene"] %> (<%= Array(spec["ids"]).join(", ") %>)<%= Array(spec["changes"]).any? ? ": " + spec["changes"].map { |c| "#{c["code"]} #{c["action"]}" }.join(", ") : "" %>.</p>
+      <% end %>
+      <p class="small muted">A suggestion for a reviewer, not a classification.</p>
+    </div>
+  </div>
+
+  <h4>Genotypes</h4>
+  <table>
+    <tr><th>Sample</th><th>Role</th><th>Zygosity</th><th>Genotype</th><th>Depth</th><th>GQ</th><th>Allele fraction</th></tr>
+    <% Array(finding["calls"]).each do |call| %>
+      <tr><td><%= call["sample"] %></td><td><%= report_words(call["pedigree_role"]) %></td><td><%= report_words(call["zygosity"]) %></td>
+          <td class="mono"><%= call["genotype"] %></td><td><%= call["depth"] %></td><td><%= call["genotype_quality"] %></td>
+          <td><%= call["vaf"] ? format("%.2f", call["vaf"].to_f) : "" %></td></tr>
+    <% end %>
+  </table>
+  <p class="small">Inheritance: <%= report_words(finding["inheritance"]).presence || "not derived" %><% if finding["comp_het"] %>; one of a compound heterozygous pair (<%= report_words(finding.dig("comp_het", "status")) %>)<% end %>.</p>
+
+  <h4>Evidence</h4>
+  <table class="kv">
+    <% if annotation["vep_consequence"] || annotation["effect"] %>
+      <tr><th>Consequence</th><td><%= report_words(annotation["vep_consequence"] || annotation["effect"]) %><%= annotation["vep_transcript"].present? ? " · #{annotation["vep_transcript"]}" : "" %><%= annotation["vep_mane_select"].present? ? " (MANE Select)" : "" %><%= annotation["vep_exon"].present? ? " · exon #{annotation["vep_exon"]}" : "" %></td></tr>
+    <% end %>
+    <% if annotation["gnomad_exome_all"].nil? && annotation["gnomad_genome_all"].nil? %>
+      <tr><th>gnomAD v4.1</th><td>absent from exomes and genomes<%= annotation["gnomad_exome_filter"].present? || annotation["gnomad_genome_filter"].present? ? " (site filtered: #{[annotation["gnomad_exome_filter"], annotation["gnomad_genome_filter"]].compact.uniq.join(", ")})" : "" %></td></tr>
+    <% else %>
+      <tr><th>gnomAD v4.1</th><td>exomes <%= report_frequency(annotation["gnomad_exome_all"]) %>, genomes <%= report_frequency(annotation["gnomad_genome_all"]) %>; highest group <%= report_frequency([annotation["gnomad_exome_af_grpmax"], annotation["gnomad_genome_af_grpmax"]].compact.map(&:to_f).max) %>; filtering AF <%= report_frequency([annotation["gnomad_exome_faf95_max"], annotation["gnomad_genome_faf95_max"]].compact.map(&:to_f).max) %>; homozygotes <%= annotation["gnomad_exome_nhomalt"].to_i + annotation["gnomad_genome_nhomalt"].to_i %></td></tr>
+    <% end %>
+    <% if annotation["internal_cohort_size"] %>
+      <tr><th>This pipeline's runs</th><td><%= annotation["internal_carrier_count"].to_i %> carrier(s) among <%= annotation["internal_cohort_size"] %> samples</td></tr>
+    <% end %>
+    <tr><th>ClinVar</th><td><% if annotation["clinvar_clnsig"] %><%= report_words(annotation["clinvar_clnsig"]) %><%= report_stars(annotation["clinvar_review_stars"]) %><%= annotation["clinvar_variation_id"] ? " · variation #{annotation["clinvar_variation_id"]}" : "" %><% if Array(annotation["clinvar_conditions"]).any? %><br><span class="small"><%= Array(annotation["clinvar_conditions"]).first(4).join("; ") %></span><% end %><% else %>not in ClinVar when annotated<% end %></td></tr>
+    <% predictors = { "REVEL" => annotation["revel_score"], "CADD" => annotation["cadd_phred"], "AlphaMissense" => annotation["alphamissense_pred"], "SpliceAI" => annotation["spliceai_ds_max"] }.compact %>
+    <% if predictors.any? %><tr><th>Predictors</th><td><%= predictors.map { |name, value| "#{name} #{value}" }.join(" · ") %></td></tr><% end %>
+    <% if annotation["exomiser_rank"] %>
+      <tr><th>Exomiser</th><td>rank <%= annotation["exomiser_rank"] %>, combined score <%= annotation["exomiser_score"] %><%= annotation.dig("exomiser_disease", "name") ? " · #{annotation.dig("exomiser_disease", "name")}" : "" %><%= annotation["exomiser_moi"].present? ? " (#{annotation["exomiser_moi"]})" : "" %></td></tr>
+    <% end %>
+    <% if annotation["cnv_kind"] %><tr><th>Copy number</th><td><%= annotation["cnv_kind"] %>, <%= number_with_delimiter(annotation["cnv_length"]) %> bp<%= annotation["cnv_gene_symbols"].present? ? " · #{annotation["cnv_gene_symbols"].to_s.split(";").first(12).join(", ")}" : "" %></td></tr><% end %>
+    <% if annotation["annotsv_sv_type"] %><tr><th>Structural (AnnotSV)</th><td><%= annotation["annotsv_breakend"] ? "breakend pair read as " : "" %><%= annotation["annotsv_sv_type"] %><%= annotation["annotsv_acmg_class"] ? " · class #{annotation["annotsv_acmg_class"]}" : "" %><%= Array(annotation["annotsv_genes"]).any? ? " · " + annotation["annotsv_genes"].first(6).map { |g| g["gene"] }.join(", ") : "" %></td></tr><% end %>
+    <% if annotation["str_status"] %><tr><th>Repeat (stranger)</th><td><%= report_words(annotation["str_status"]) %> at <%= annotation["str_locus"] %>, <%= annotation["str_repeat_units"] %> repeats (normal up to <%= annotation["str_normal_max"] %>, pathogenic from <%= annotation["str_pathologic_min"] %>) · <%= annotation["str_disease"] %></td></tr><% end %>
+  </table>
+
+  <% if (change = finding["clinvar_change"]) && change["kind"] != "restated" %>
+    <div class="warn">ClinVar has changed since the run was annotated: now <%= change.dig("now", "classification") ? report_words(change.dig("now", "classification")) : "absent" %>, was <%= change.dig("was", "classification") ? report_words(change.dig("was", "classification")) : "absent" %>.</div>
+  <% end %>
+
+  <h4>Is this the cause?</h4>
+  <% if Array(finding["cause_summary"]).any? %>
+    <table>
+      <% finding["cause_summary"].each do |point| %>
+        <tr class="point"><td style="width: 32%"><%= point["title"] %></td><td style="width: 14%"><span class="chip <%= point["status"] %>"><%= CaseReportsHelper::POINT_LABEL[point["status"]] || point["status"] %></span></td><td class="small"><%= point["text"] %></td></tr>
+      <% end %>
+    </table>
+  <% else %>
+    <p class="small muted">Not computed<%= summary_unavailable ? ": #{summary_unavailable}" : "" %>.</p>
+  <% end %>
+</div>

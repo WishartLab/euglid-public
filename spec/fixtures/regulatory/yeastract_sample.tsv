@@ -1,0 +1,4 @@
+TF_Systematic	TF_Standard	Target_Systematic	Target_Standard	Regulation	PMIDs
+YGL073W	HSF1	YAL005C	SSA1	positive	1234567
+YGL073W	HSF1	YBL075C	SSA3	positive	1234567;2345678
+YOL108C	INO4	YJR059W	PTK2	negative	3456789

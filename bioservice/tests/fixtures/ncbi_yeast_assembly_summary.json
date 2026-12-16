@@ -1,0 +1,119 @@
+{
+ "reports": [
+  {
+   "accession": "GCF_000146045.2",
+   "additional_submitters": [
+    {
+     "bioproject_accession": "PRJNA43747",
+     "chr_name": "MT",
+     "genbank_accession": "KP263414.1",
+     "molecule_type": "Mitochondrion",
+     "refseq_accession": "NC_001224.1",
+     "submitter": "Saccharomyces Genome Database"
+    }
+   ],
+   "annotation_info": {
+    "busco": {
+     "busco_lineage": "saccharomycetes_odb10",
+     "busco_ver": "5.7.1",
+     "complete": 0.99438465,
+     "duplicated": 0.021993449,
+     "fragmented": 0.0028076742,
+     "missing": 0.0028076742,
+     "single_copy": 0.9723912,
+     "total_count": "2137"
+    },
+    "name": "SGD R64-5-1",
+    "provider": "SGD",
+    "release_date": "2026-07-10",
+    "stats": {
+     "gene_counts": {
+      "non_coding": 438,
+      "protein_coding": 6021,
+      "pseudogene": 18,
+      "total": 6477
+     }
+    },
+    "status": "Full Annotation"
+   },
+   "assembly_info": {
+    "assembly_level": "Complete Genome",
+    "assembly_name": "R64",
+    "assembly_status": "current",
+    "assembly_type": "haploid",
+    "bioproject_accession": "PRJNA43747",
+    "blast_url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PAGE_TYPE=BlastSearch&PROG_DEF=blastn&BLAST_SPEC=GDH_GCF_000146045.2",
+    "paired_assembly": {
+     "accession": "GCA_000146045.2",
+     "annotation_name": "SGD R64-5-1",
+     "differences": "Added chromosome MT",
+     "only_refseq": "chromosome MT",
+     "refseq_genbank_are_different": true,
+     "status": "current"
+    },
+    "refseq_category": "reference genome",
+    "release_date": "2014-12-17",
+    "submitter": "Saccharomyces Genome Database",
+    "synonym": "sacCer3"
+   },
+   "assembly_stats": {
+    "atgc_count": "12071326",
+    "contig_l50": 6,
+    "contig_n50": 924431,
+    "gc_count": "4623000",
+    "gc_percent": 38.5,
+    "number_of_component_sequences": 16,
+    "number_of_contigs": 16,
+    "number_of_organelles": 1,
+    "number_of_scaffolds": 16,
+    "scaffold_l50": 6,
+    "scaffold_n50": 924431,
+    "total_number_of_chromosomes": 16,
+    "total_sequence_length": "12071326",
+    "total_ungapped_length": "12071326"
+   },
+   "average_nucleotide_identity": {
+    "best_ani_match": {
+     "ani": 99.33,
+     "assembly": "GCA_900178425.1",
+     "assembly_coverage": 93.65,
+     "category": "type",
+     "organism_name": "Saccharomyces cerevisiae",
+     "type_assembly_coverage": 92.96
+    },
+    "category": "category_na",
+    "comment": "na",
+    "match_status": "species_match",
+    "submitted_ani_match": {
+     "ani": 99.33,
+     "assembly": "GCA_900178425.1",
+     "assembly_coverage": 93.65,
+     "category": "type",
+     "organism_name": "Saccharomyces cerevisiae",
+     "type_assembly_coverage": 92.96
+    },
+    "submitted_organism": "Saccharomyces cerevisiae S288C",
+    "submitted_species": "Saccharomyces cerevisiae",
+    "taxonomy_check_status": "OK"
+   },
+   "current_accession": "GCF_000146045.2",
+   "organelle_info": [
+    {
+     "description": "Mitochondrion",
+     "submitter": "Saccharomyces Genome Database",
+     "total_seq_length": "85779"
+    }
+   ],
+   "organism": {
+    "infraspecific_names": {
+     "strain": "S288C"
+    },
+    "organism_name": "Saccharomyces cerevisiae S288C",
+    "tax_id": 559292
+   },
+   "paired_accession": "GCA_000146045.2",
+   "source_database": "SOURCE_DATABASE_REFSEQ"
+  }
+ ],
+ "total_count": 1
+}

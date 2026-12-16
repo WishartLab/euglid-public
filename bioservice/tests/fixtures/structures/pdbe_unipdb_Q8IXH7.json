@@ -1,0 +1,248 @@
+{
+ "Q8IXH7": {
+  "sequence": "MAGAVPGAIMDEDYYGSAAEWGDEADGGQQEDDSGEGEDDAEVQQECLHKFSTRDYIMEPSIFNTLKRYFQAGGSPENVIQLLSENYTAVAQTVNLLAEWLIQTGVEPVQVQETVENHLKSLLIKHFDPRKADSIFTEEGETPAWLEQMIAHTTWRDLFYKLAEAHPDCLMLNFTVKLISDAGYQGEITSVSTACQQLEVFSRVLRTSLATILDGGEENLEKNLPEFAKMVCHGEHTYLFAQAMMSVLAQEEQGGSAVRRIAQEVQRFAQEKGHDASQITLALGTAASYPRACQALGAMLSKGALNPADITVLFKMFTSMDPPPVELIRVPAFLDLFMQSLFKPGARINQDHKHKYIHILAYAASVVETWKKNKRVSINKDELKSTSKAVETVHNLCCNENKGASELVAELSTLYQCIRFPVVAMGVLKWVDWTVSEPRYFQLQTDHTPVHLALLDEISTCHQLLHPQVLQLLVKLFETEHSQLDVMEQLELKKTLLDRMVHLLSRGYVLPVVSYIRKCLEKLDTDISLIRYFVTEVLDVIAPPYTSDFVQLFLPILENDSIAGTIKTEGEHDPVTEFIAHCKSNFIMVN",
+  "length": 590,
+  "dataType": "UNIPDB",
+  "data": [
+   {
+    "name": "5l3x",
+    "accession": "5l3x",
+    "dataType": "bestChain",
+    "entityId": 2,
+    "bestChainId": "B",
+    "residues": [
+     {
+      "startIndex": 186,
+      "endIndex": 401,
+      "startCode": "GLY",
+      "endCode": "ASN",
+      "indexType": "UNIPROT",
+      "observed": "Y"
+     },
+     {
+      "startIndex": 402,
+      "endIndex": 403,
+      "startCode": "LYS",
+      "endCode": "GLY",
+      "indexType": "UNIPROT",
+      "observed": "N"
+     },
+     {
+      "startIndex": 404,
+      "endIndex": 444,
+      "startCode": "ALA",
+      "endCode": "GLN",
+      "indexType": "UNIPROT",
+      "observed": "Y"
+     },
+     {
+      "startIndex": 445,
+      "endIndex": 448,
+      "startCode": "THR",
+      "endCode": "THR",
+      "indexType": "UNIPROT",
+      "observed": "N"
+     },
+     {
+      "startIndex": 449,
+      "endIndex": 522,
+      "startCode": "PRO",
+      "endCode": "LYS",
+      "indexType": "UNIPROT",
+      "observed": "Y"
+     },
+     {
+      "startIndex": 523,
+      "endIndex": 523,
+      "startCode": "LEU",
+      "endCode": "LEU",
+      "indexType": "UNIPROT",
+      "observed": "N"
+     },
+     {
+      "startIndex": 524,
+      "endIndex": 563,
+      "startCode": "ASP",
+      "endCode": "ALA",
+      "indexType": "UNIPROT",
+      "observed": "Y"
+     },
+     {
+      "startIndex": 564,
+      "endIndex": 572,
+      "startCode": "GLY",
+      "endCode": "HIS",
+      "indexType": "UNIPROT",
+      "observed": "N"
+     },
+     {
+      "startIndex": 573,
+      "endIndex": 590,
+      "startCode": "ASP",
+      "endCode": "ASN",
+      "indexType": "UNIPROT",
+      "observed": "Y"
+     }
+    ],
+    "additionalData": {
+     "resolution": 2.75,
+     "ligandCount": 1,
+     "entityCount": 2,
+     "experiment": "X-ray diffraction",
+     "title": "Crystal structure of negative elongation factor subcomplex NELF-AC",
+     "residueCount": 389,
+     "nonPolyTypes": [],
+     "unobservedRegionsPresent": true,
+     "rankingScore": 1275.0
+    }
+   },
+   {
+    "name": "8uis",
+    "accession": "8uis",
+    "dataType": "bestChain",
+    "entityId": 4,
+    "bestChainId": "W",
+    "residues": [
+     {
+      "startIndex": 1,
+      "endIndex": 187,
+      "startCode": "MET",
+      "endCode": "GLU",
+      "indexType": "UNIPROT",
+      "observed": "N"
+     },
+     {
+      "startIndex": 188,
+      "endIndex": 401,
+      "startCode": "ILE",
+      "endCode": "ASN",
+      "indexType": "UNIPROT",
+      "observed": "Y"
+     },
+     {
+      "startIndex": 402,
+      "endIndex": 403,
+      "startCode": "LYS",
+      "endCode": "GLY",
+      "indexType": "UNIPROT",
+      "observed": "N"
+     },
+     {
+      "startIndex": 404,
+      "endIndex": 444,
+      "startCode": "ALA",
+      "endCode": "GLN",
+      "indexType": "UNIPROT",
+      "observed": "Y"
+     },
+     {
+      "startIndex": 445,
+      "endIndex": 448,
+      "startCode": "THR",
+      "endCode": "THR",
+      "indexType": "UNIPROT",
+      "observed": "N"
+     },
+     {
+      "startIndex": 449,
+      "endIndex": 522,
+      "startCode": "PRO",
+      "endCode": "LYS",
+      "indexType": "UNIPROT",
+      "observed": "Y"
+     },
+     {
+      "startIndex": 523,
+      "endIndex": 523,
+      "startCode": "LEU",
+      "endCode": "LEU",
+      "indexType": "UNIPROT",
+      "observed": "N"
+     },
+     {
+      "startIndex": 524,
+      "endIndex": 563,
+      "startCode": "ASP",
+      "endCode": "ALA",
+      "indexType": "UNIPROT",
+      "observed": "Y"
+     },
+     {
+      "startIndex": 564,
+      "endIndex": 572,
+      "startCode": "GLY",
+      "endCode": "HIS",
+      "indexType": "UNIPROT",
+      "observed": "N"
+     },
+     {
+      "startIndex": 573,
+      "endIndex": 584,
+      "startCode": "ASP",
+      "endCode": "SER",
+      "indexType": "UNIPROT",
+      "observed": "Y"
+     },
+     {
+      "startIndex": 585,
+      "endIndex": 590,
+      "startCode": "ASN",
+      "endCode": "ASN",
+      "indexType": "UNIPROT",
+      "observed": "N"
+     }
+    ],
+    "additionalData": {
+     "resolution": 3.23,
+     "ligandCount": 2,
+     "entityCount": 19,
+     "experiment": "Electron Microscopy",
+     "title": "Structure of transcription complex Pol II-DSIF-NELF-TFIIS",
+     "residueCount": 381,
+     "nonPolyTypes": [
+      "D",
+      "R"
+     ],
+     "unobservedRegionsPresent": true,
+     "rankingScore": -780.0
+    }
+   },
+   {
+    "name": "8jj6",
+    "accession": "8jj6",
+    "dataType": "bestChain",
+    "entityId": 2,
+    "bestChainId": "C",
+    "residues": [
+     {
+      "startIndex": 36,
+      "endIndex": 36,
+      "startCode": "GLU",
+      "endCode": "GLU",
+      "indexType": "UNIPROT",
+      "observed": "N"
+     },
+     {
+      "startIndex": 37,
+      "endIndex": 182,
+      "startCode": "GLY",
+      "endCode": "ALA",
+      "indexType": "UNIPROT",
+      "observed": "Y"
+     }
+    ],
+    "additionalData": {
+     "resolution": 2.72,
+     "ligandCount": 0,
+     "entityCount": 3,
+     "experiment": "X-ray diffraction",
+     "title": "Structure of the NELF-BCE complex",
+     "residueCount": 146,
+     "nonPolyTypes": [],
+     "unobservedRegionsPresent": true,
+     "rankingScore": -929.0
+    }
+   }
+  ]
+ }
+}

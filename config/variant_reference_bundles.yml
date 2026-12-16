@@ -1,0 +1,65 @@
+# The first other-eukaryote variant bundles EUGLID built (C6): model organisms,
+# major crops and livestock, and the species the European Variation Archive
+# publishes clustered variants for. `rake variants:references:add_all` builds the
+# rest of the complete genomes, asking for EVA everywhere.
+#
+# `eva: true` attaches EVA's release for the paired GenBank assembly as the
+# bundle's `eva` catalogue, where EVA has one for that exact assembly; the
+# importer says when it has not. Build with
+# `rake variants:references:add_curated` (docs/RAKE_TASKS.md).
+bundles:
+  # Fungi and protists
+  - { accession: GCF_000146045.2, name: Saccharomyces cerevisiae S288C, eva: true }
+  - { accession: GCF_000002945.2, name: Schizosaccharomyces pombe, eva: true }
+  - { accession: GCF_000182965.3, name: Candida albicans SC5314, eva: true }
+  - { accession: GCF_000002655.1, name: Aspergillus fumigatus Af293, eva: true }
+  - { accession: GCF_000182925.2, name: Neurospora crassa OR74A }
+  - { accession: GCF_000004695.1, name: Dictyostelium discoideum AX4, eva: true }
+  - { accession: GCF_000002765.6, name: Plasmodium falciparum 3D7, eva: true }
+  - { accession: GCF_000002445.2, name: Trypanosoma brucei brucei TREU927 }
+  - { accession: GCF_000006565.2, name: Toxoplasma gondii ME49 }
+  - { accession: GCF_000002595.2, name: Chlamydomonas reinhardtii }
+  # Invertebrates
+  - { accession: GCF_000002985.6, name: Caenorhabditis elegans, eva: true }
+  - { accession: GCF_000001215.4, name: Drosophila melanogaster, eva: true }
+  - { accession: GCF_943734735.2, name: Anopheles gambiae, eva: true }
+  - { accession: GCF_002204515.2, name: Aedes aegypti, eva: true }
+  - { accession: GCF_003254395.2, name: Apis mellifera, eva: true }
+  - { accession: GCF_031307605.1, name: Tribolium castaneum, eva: true }
+  - { accession: GCF_030269925.1, name: Bombyx mori }
+  - { accession: GCF_932526225.1, name: Nematostella vectensis }
+  # Vertebrates
+  - { accession: GCF_052040795.2, name: Danio rerio, eva: true }
+  - { accession: GCF_053564925.1, name: Oryzias latipes }
+  - { accession: GCF_000004195.4, name: Xenopus tropicalis }
+  - { accession: GCF_016699485.2, name: Gallus gallus, eva: true }
+  - { accession: GCF_905368555.1, name: Meleagris gallopavo, eva: true }
+  - { accession: GCF_000001635.27, name: Mus musculus, eva: true }
+  - { accession: GCF_036323735.1, name: Rattus norvegicus, eva: true }
+  - { accession: GCF_964237555.1, name: Oryctolagus cuniculus, eva: true }
+  - { accession: GCF_002263795.3, name: Bos taurus, eva: true }
+  - { accession: GCF_054392235.1, name: Sus scrofa, eva: true }
+  - { accession: GCF_016772045.2, name: Ovis aries, eva: true }
+  - { accession: GCF_001704415.2, name: Capra hircus, eva: true }
+  - { accession: GCF_041296265.1, name: Equus caballus, eva: true }
+  - { accession: GCF_011100685.1, name: Canis lupus familiaris, eva: true }
+  - { accession: GCF_018350175.1, name: Felis catus, eva: true }
+  - { accession: GCF_049350105.2, name: Macaca mulatta, eva: true }
+  - { accession: GCF_028858775.2, name: Pan troglodytes, eva: true }
+  - { accession: GCF_013265735.2, name: Oncorhynchus mykiss, eva: true }
+  - { accession: GCF_001858045.2, name: Oreochromis niloticus, eva: true }
+  # Plants
+  - { accession: GCF_000001735.4, name: Arabidopsis thaliana, eva: true }
+  - { accession: GCF_034140825.1, name: Oryza sativa Japonica Group, eva: true }
+  - { accession: GCF_902167145.1, name: Zea mays, eva: true }
+  - { accession: GCF_000004515.6, name: Glycine max, eva: true }
+  - { accession: GCF_036512215.1, name: Solanum lycopersicum, eva: true }
+  - { accession: GCF_000003195.3, name: Sorghum bicolor, eva: true }
+  - { accession: GCF_030704535.1, name: Vitis vinifera, eva: true }
+  - { accession: GCF_003473485.1, name: Medicago truncatula, eva: true }
+  - { accession: GCF_020379485.1, name: Brassica napus, eva: true }
+  - { accession: GCF_000002775.5, name: Populus trichocarpa, eva: true }
+  - { accession: GCF_904849725.1, name: Hordeum vulgare subsp. vulgare, eva: true }
+  - { accession: GCF_042453785.1, name: Malus domestica, eva: true }
+  - { accession: GCF_000263155.2, name: Setaria italica, eva: true }
+  - { accession: GCF_000002425.5, name: Physcomitrium patens }

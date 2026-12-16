@@ -1,0 +1,280 @@
+# Bibliography, not a deployment inventory. Runtime versions and data releases
+# belong to the saved result/receipt, never to the current upstream website.
+groups:
+  - name: Genome data and visualization
+    sources:
+      - name: NCBI RefSeq and Datasets
+        use: Reference assemblies, sequences, gene models and assembly reports.
+        citation: NCBI citation guidance; cite the versioned assembly accession and its annotation release.
+        url: https://www.ncbi.nlm.nih.gov/books/NBK50679/
+        release: Assembly-specific; use the accession and annotation release shown with the genome.
+      - name: UniProtKB and UniParc
+        use: Protein identifiers, sequences and functional annotations on reference genes.
+        citation: UniProt Consortium publications and citation guidance.
+        url: https://www.uniprot.org/help/publications
+      - name: Gene Ontology
+        use: Functional terms associated with gene annotations.
+        citation: Gene Ontology Consortium citation policy, including the original paper and current knowledgebase paper.
+        url: https://geneontology.org/docs/go-citation-policy/
+      - name: InterPro
+        use: Protein domain and family annotations, including member-database matches.
+        citation: InterPro publications and member-database attribution.
+        url: https://www.ebi.ac.uk/interpro/about/
+      - name: CGView.js
+        use: Interactive genome maps, using EUGLID's customized fork.
+        citation: CGView.js project documentation and attribution.
+        url: https://js.cgview.ca/
+        release: Customized fork; upstream releases alone do not identify the EUGLID viewer.
+  - name: Assembly comparison and protein similarity
+    sources:
+      - name: sourmash
+        use: FASTA sketches and reference ranking by sequence similarity.
+        citation: sourmash publications and citation guidance.
+        url: https://sourmash.readthedocs.io/en/latest/publications.html
+      - name: minimap2
+        use: Nucleotide alignment of an uploaded assembly to its selected reference.
+        citation: "Li (2018). Minimap2: pairwise alignment for nucleotide sequences."
+        url: https://doi.org/10.1093/bioinformatics/bty191
+      - name: miniprot
+        use: Protein-to-genome evidence for transferred candidate genes.
+        citation: Li (2023). Protein-to-genome alignment with miniprot.
+        url: https://doi.org/10.1093/bioinformatics/btad014
+      - name: sourmash branchwater
+        use: Scoring an uploaded assembly against every reference sketch, and the prokaryotic contamination screen.
+        citation: Irber, Pierce-Ward and Brown (2022). Sourmash branchwater enables lightweight petabyte-scale sequence search.
+        url: https://doi.org/10.1101/2022.11.02.514947
+      - name: compleasm
+        use: Completeness of an uploaded assembly and of its reference, from conserved single-copy marker genes.
+        citation: "Huang and Li (2023). compleasm: a faster and more accurate reimplementation of BUSCO."
+        url: https://doi.org/10.1093/bioinformatics/btad595
+      - name: OrthoDB and BUSCO lineage datasets
+        use: The odb12 marker-gene sets that completeness is scored against (eukaryota, fungi, metazoa or embryophyta).
+        citation: "Tegenfeldt et al. (2025). OrthoDB and BUSCO update: annotation of orthologs with wider sampling of genomes."
+        url: https://doi.org/10.1093/nar/gkae987
+        release: The result's completeness section names the dataset and its release.
+      - name: HMMER
+        use: Profile HMM searches within compleasm's marker-gene assessment.
+        citation: Eddy (2011). Accelerated profile HMM searches.
+        url: https://doi.org/10.1371/journal.pcbi.1002195
+      - name: Genome Taxonomy Database (GTDB)
+        use: Species representatives of bacteria and archaea for the prokaryotic contamination screen.
+        citation: "Parks et al. (2025). GTDB release 10: a complete and systematic taxonomy for 715 230 bacterial and 17 245 archaeal genomes."
+        url: https://doi.org/10.1093/nar/gkaf1040
+        release: The result's contamination section names the GTDB release it searched.
+      - name: MMseqs2
+        use: Within-assembly protein sequence similarity.
+        citation: Steinegger and Söding (2017). MMseqs2 enables sensitive protein sequence searching for the analysis of massive data sets.
+        url: https://doi.org/10.1038/nbt.3988
+  - name: Protein structures
+    sources:
+      - name: Protein Data Bank (wwPDB) and PDBe
+        use: Experimental structures that resolve a variant's residue, chosen through PDBe's per-protein entry list.
+        citation: "wwPDB consortium (2019). Protein Data Bank: the single global archive for 3D macromolecular structure data."
+        url: https://doi.org/10.1093/nar/gky949
+        release: Entry-specific; the entry ID and fetch date are shown with each structure.
+      - name: SIFTS
+        use: Residue-level mapping between PDB chains and UniProt sequences, from PDBe's updated mmCIF files.
+        citation: "Dana et al. (2019). SIFTS: updated Structure Integration with Function, Taxonomy and Sequences resource."
+        url: https://doi.org/10.1093/nar/gky1114
+      - name: AlphaFold Protein Structure Database
+        use: Predicted structures of a variant's protein, with per-residue pLDDT and predicted aligned error.
+        citation: "Jumper et al. (2021). Highly accurate protein structure prediction with AlphaFold; Varadi et al. (2024). AlphaFold Protein Structure Database in 2024."
+        url: https://doi.org/10.1093/nar/gkad1011
+        release: Model-specific; the model ID and its version are shown with each structure.
+      - name: Mol*
+        use: The 3D structure view in the variant evidence panel.
+        citation: "Sehnal et al. (2021). Mol* Viewer: modern web app for 3D visualization and analysis of large biomolecular structures."
+        url: https://doi.org/10.1093/nar/gkab314
+  - name: Accuracy benchmark comparators
+    sources:
+      - name: Liftoff
+        use: Compared with EUGLID's gene transfer on the methods and validation page; not part of the pipeline.
+        citation: "Shumate and Salzberg (2021). Liftoff: accurate mapping of gene annotations."
+        url: https://doi.org/10.1093/bioinformatics/btaa1016
+      - name: LiftOn
+        use: Compared with EUGLID's gene transfer on the methods and validation page; not part of the pipeline.
+        citation: Chao et al. (2025). Combining DNA and protein alignments to improve genome annotation with LiftOn.
+        url: https://doi.org/10.1101/gr.279620.124
+  - name: Variant annotation tools
+    sources:
+      - name: SAMtools and BCFtools
+        use: Reference sequence access and variant normalization and processing.
+        citation: Danecek et al. (2021). Twelve years of SAMtools and BCFtools.
+        url: https://doi.org/10.1093/gigascience/giab008
+      - name: HTSlib
+        use: Indexed access to sequence and variant files, including tabix and bgzip.
+        citation: Bonfield et al. (2021). HTSlib, a C library for high-throughput sequencing data.
+        url: https://doi.org/10.1093/gigascience/giab007
+      - name: ANNOVAR
+        use: Human gene consequences when configured, and supported annotated-table inputs.
+        citation: Wang, Li and Hakonarson (2010). ANNOVAR, functional annotation of genetic variants from next-generation sequencing data.
+        url: https://annovar.openbioinformatics.org/en/latest/#reference
+        terms: Free for personal, academic and non-profit use only; commercial use needs a licence from QIAGEN. EUGLID runs it on its server and does not redistribute it.
+      - name: Ensembl VEP
+        use: Human transcript consequences when the VEP stage and cache are configured.
+        citation: McLaren et al. (2016). The Ensembl Variant Effect Predictor.
+        url: https://doi.org/10.1186/s13059-016-0974-4
+        release: Tool and cache releases depend on the run; use its annotation receipt.
+        terms: Open source (Apache 2.0).
+      - name: SnpEff and SnpSift
+        use: Other-eukaryote transcript consequences and optional variant-catalog annotations.
+        citation: Cingolani et al. (2012), SnpEff and SnpSift papers; cite the tools used by your run.
+        url: https://pcingola.github.io/SnpEff/#citing-snpeff-snpsift
+        release: Tool versions and reference annotation are recorded in the selected bundle and result manifest.
+  - name: Human variant catalogs and gene evidence
+    sources:
+      - name: ClinVar
+        use: Submitted variant classifications, review status and supporting evidence.
+        citation: NCBI ClinVar data-use and citation guidance.
+        url: https://www.ncbi.nlm.nih.gov/clinvar/docs/maintenance_use/
+        terms: Public; NCBI asks that ClinVar be cited. Submitters' classifications are their own.
+      - name: gnomAD
+        use: Population frequencies, structural variation, constraint and other configured gene-level evidence.
+        citation: gnomAD publications; cite the dataset and release used by your analysis.
+        url: https://gnomad.broadinstitute.org/about
+        terms: Summary data released without restriction on use; cite gnomAD.
+      - name: dbNSFP
+        use: Precomputed variant scores and conservation annotations; available fields depend on the configured catalog.
+        citation: dbNSFP publications; also cite the original predictors used in your analysis.
+        url: https://www.dbnsfp.org/
+        release: dbNSFP 5.4a (the academic branch).
+        terms: CC BY-NC-ND 4.0, for academic and non-commercial use. The academic branch carries predictors (CADD, REVEL, PolyPhen-2, VEST and others) that the commercial branch leaves out, each under its own provider's terms.
+      - name: dbSNP
+        use: Known variant identifiers where the catalog is configured.
+        citation: NCBI database citation guidance for dbSNP.
+        url: https://support.nlm.nih.gov/knowledgebase/article/KA-03391/en-us
+      - name: Human Phenotype Ontology
+        use: Phenotype terms and gene/disease phenotype associations.
+        citation: Human Phenotype Ontology publications and attribution.
+        url: https://hpo.jax.org/
+        terms: Free to use with acknowledgement, the file's version shown, and its content unaltered. EUGLID shows the HPO release in each run's receipt.
+      - name: Mondo Disease Ontology
+        use: Disease identifiers and ontology relationships.
+        citation: Mondo documentation and citation guidance.
+        url: https://mondo.monarchinitiative.org/
+        terms: CC BY 4.0.
+      - name: GenCC
+        use: Submitted gene-disease validity evidence.
+        citation: Gene Curation Coalition publications and attribution.
+        url: https://thegencc.org/
+        terms: CC0 1.0.
+      - name: ClinGen
+        use: Gene-disease validity, dosage sensitivity and curated interpretation evidence.
+        citation: ClinGen resource publications; cite the relevant curation and guidelines used.
+        url: https://clinicalgenome.org/
+        terms: CC0 1.0 for ClinGen's curated data.
+      - name: Gene2Phenotype
+        use: Gene-disease and inheritance evidence.
+        citation: Gene2Phenotype publications and dataset attribution.
+        url: https://www.ebi.ac.uk/gene2phenotype/
+      - name: Clinical Genomic Database
+        use: Gene-level disease and inheritance information.
+        citation: Clinical Genomic Database publication and attribution.
+        url: https://research.nhgri.nih.gov/CGD/
+      - name: Database of Genomic Variants
+        use: Population structural-variant overlap when configured.
+        citation: DGV publications and dataset attribution.
+        url: https://dgv.tcag.ca/dgv/app/home
+      - name: DECIPHER
+        use: Population copy-number catalog overlap when configured.
+        citation: DECIPHER citation and data-use guidance.
+        url: https://www.deciphergenomics.org/about
+        terms: Shown only as overlap evidence for an uploaded copy-number call; EUGLID offers no download of DECIPHER's catalog. Check DECIPHER's current data-access terms before reusing it.
+      - name: UCSC Genome Browser resources
+        use: Configured genomic context and conservation tracks.
+        citation: UCSC citation guidance; also cite each underlying track's source.
+        url: https://genome.ucsc.edu/cite.html
+  - name: Variant effect predictors
+    sources:
+      - name: CADD
+        use: Deleteriousness score, one of the computational lines behind PP3 and BP4.
+        citation: "Schubach et al. (2024). CADD v1.7: using protein language models, regulatory CNNs and other nucleotide-level scores to improve genome-wide variant predictions."
+        url: https://doi.org/10.1093/nar/gkad989
+        terms: Free for non-commercial use; commercial use needs a licence from UW CoMotion.
+      - name: REVEL
+        use: Missense pathogenicity score, one of the computational lines behind PP3 and BP4.
+        citation: "Ioannidis et al. (2016). REVEL: an ensemble method for predicting the pathogenicity of rare missense variants."
+        url: https://doi.org/10.1016/j.ajhg.2016.08.016
+        terms: Left out of dbNSFP's commercial branch; treat as non-commercial.
+      - name: SpliceAI
+        use: Precomputed splice-altering delta scores (masked, hg38), read at ClinGen's calibrated cut-offs for PP3, BP4 and BP7.
+        citation: "Jaganathan et al. (2019). Predicting splicing from primary sequence with deep learning."
+        url: https://doi.org/10.1016/j.cell.2018.12.015
+        release: The run's annotation receipt names the files and their dates.
+        terms: Precomputed scores free for academic and not-for-profit use; other use needs a licence from Illumina.
+      - name: AlphaMissense
+        use: Missense pathogenicity prediction, one of the computational lines behind PP3 and BP4.
+        citation: "Cheng et al. (2023). Accurate proteome-wide missense variant effect prediction with AlphaMissense."
+        url: https://doi.org/10.1126/science.adg7492
+        terms: Predictions under CC BY 4.0.
+  - name: Regulatory evidence
+    sources:
+      - name: TFLink
+        use: Transcription factor–target relationships; for zebrafish, fly, worm and rat also genome-wide binding (GTRD ChIP-seq) from its large-scale set.
+        citation: TFLink publications and attribution.
+        url: https://tflink.net/
+      - name: TRRUST
+        use: Curated human and mouse transcriptional regulatory relationships.
+        citation: TRRUST publications and attribution.
+        url: https://www.grnpedia.org/trrust/
+      - name: CollecTRI
+        use: Literature-signed human TF–target pairs, and the same network carried to mouse and rat by orthology (labelled inferred).
+        citation: "Müller-Dott et al. (2023). Expanding the coverage of regulons from high-confidence prior knowledge for accurate estimation of transcription factor activities."
+        url: https://doi.org/10.1093/nar/gkad841
+        release: The CollecTRI network as OmniPath serves it, downloaded 30 November 2026 (human; mouse and rat by orthology).
+        terms: CC BY 4.0 for the CollecTRI release; OmniPath's build combines resources under their own licences.
+      - name: Gene Ontology annotations (regulation)
+        use: Signed TF–target pairs where a curated annotation to a regulation-of-transcription or activator/repressor term names the regulated gene (has_input), for human, mouse, rat, fly, worm, yeast and zebrafish.
+        citation: "Gene Ontology Consortium (2023). The Gene Ontology knowledgebase in 2023."
+        url: https://doi.org/10.1093/genetics/iyad031
+        terms: CC BY 4.0.
+      - name: JASPAR 2026
+        use: Transcription-factor motifs (sequence logos) and JASPAR's TF class and family labels, on the regulation gene view.
+        citation: JASPAR publications and citation guidance.
+        url: https://jaspar.elixir.no/about/
+        release: JASPAR2026.sqlite, CORE collection, latest version of each matrix.
+        terms: CC BY 4.0.
+      - name: TFLink binding sites
+        use: Where a transcription factor binds (human small-scale, mouse lifted to GRCm39, fly and worm), shown as a track in the regulation gene view.
+        citation: TFLink publications and attribution.
+        url: https://tflink.net/
+        terms: TFLink states no licence; its fly sites from REDfly are CC BY-NC-ND 4.0.
+      - name: CIS-BP 3.10
+        use: Transcription-factor families (DNA-binding domains) for every factor CIS-BP lists, and motifs for factors JASPAR has none for, measured or inferred from a similar binding domain, on the regulation gene view.
+        citation: "Weirauch et al. (2014). Determination and inference of eukaryotic transcription factor sequence specificity."
+        url: https://doi.org/10.1016/j.cell.2014.08.009
+        release: CIS-BP build 3.10, species archives (TF_Information.txt and PWMs); TRANSFAC-licensed motifs are not included.
+        terms: Freely available; cite the publication.
+      - name: GTRD
+        use: Arabidopsis and fission yeast TF–target pairs from ChIP-seq peak clusters in gene promoters (binding only, unsigned).
+        citation: "Kolmykov et al. (2021). GTRD: an integrated view of transcription regulation."
+        url: https://doi.org/10.1093/nar/gkaa1057
+        terms: Free for non-commercial use with citation.
+      - name: goatools
+        use: GO enrichment of each transcription factor's targets (regulation gene view).
+        citation: "Klopfenstein et al. (2018). GOATOOLS: A Python library for Gene Ontology analyses."
+        url: https://doi.org/10.1038/s41598-018-28948-z
+        terms: BSD 2-Clause.
+      - name: Cytoscape.js
+        use: The partner network in the regulation gene view.
+        citation: "Franz et al. (2016). Cytoscape.js: a graph theory library for visualisation and analysis."
+        url: https://doi.org/10.1093/bioinformatics/btv557
+        terms: MIT.
+      - name: CrossMap
+        use: Lifts TFLink's mouse binding sites from mm10 to GRCm39.
+        citation: "Zhao et al. (2014). CrossMap: a versatile tool for coordinate conversion between genome assemblies."
+        url: https://doi.org/10.1093/bioinformatics/btt730
+      - name: OmniPath
+        use: Serves CollecTRI for human, mouse and rat, including the orthology translation.
+        citation: "Türei et al. (2021). Integrated intra- and intercellular signaling knowledge for multicellular omics analysis."
+        url: https://doi.org/10.15252/msb.20209923
+      - name: YEASTRACT+
+        use: S. cerevisiae transcription factor–target pairs with binding evidence, with the expression evidence behind them.
+        citation: "Coutinho et al. (2026). YEASTRACT+: the 2026 update with focus on global quantitative transcription regulation data and metabolic engineering applications."
+        url: https://doi.org/10.1093/nar/gkag1121
+        terms: Cite YEASTRACT+ wherever its data is shown; no republishing that competes with YEASTRACT+.
+      - name: ENCODE
+        use: Human candidate cis-regulatory elements and supporting regulatory tracks.
+        citation: ENCODE publications and track-specific experiment accessions.
+        url: https://www.encodeproject.org/
+        release: The reference browser uses ENCODE4 cCRE tracks; individual tracks carry their own provenance.

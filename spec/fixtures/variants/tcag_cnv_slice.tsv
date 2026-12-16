@@ -1,0 +1,7 @@
+#CHROM	start	end	cnv_type	size	algorithm	cnv_state	num_exon	gene_egID	Gene_symbol	Exon_symbol	OMIM_Morbid	erds_50percOverlap	cnvnator_50percOverlap	DGV_percFreq	NEWGS01_C:Zygosity	NEWGS01_C:CN	NEWGS01_M:Zygosity	NEWGS01_M:CN	NEWGS01_F:Zygosity	NEWGS01_F:CN
+chr18	34699615	34836543	DEL	136929	ERDS,CNVnator	loss	4	.	CELF4	CELF4_exon1	.	0.0	0.0	.	het	1	ref	2	ref	2
+chr1	176933985	176934334	DEL	350	ERDS	loss	1	.	ASTN1	ASTN1_exon5	.	0.02	0.01	.	het	1	ref	2	ref	2
+chr2	178525989	178830802	DUP	304814	CNVnator	gain	12	.	TTN	TTN_exon190	Muscular dystrophy	0.31	0.28	4.2	het	3	het	3	ref	2
+chr7	117480025	117668665	DEL	188640	ERDS,CNVnator	loss	9	.	CFTR	CFTR_exon3	Cystic fibrosis	0.0	0.0	.	het	1	ref	2	het	1
+chr16	15737102	15771088	DEL	33986	ERDS	loss	3	.	NDE1	.	Microhydranencephaly	0.05	0.04	.	het	1	het	1	ref	2
+chrX	31119220	31180475	DEL	61255	ERDS,CNVnator	loss	7	.	DMD	DMD_exon45	Muscular dystrophy, Duchenne type	0.0	0.0	.	hom	0	het	1	ref	2

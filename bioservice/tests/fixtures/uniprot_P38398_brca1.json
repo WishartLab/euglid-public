@@ -1,0 +1,1550 @@
+{
+ "entryType": "UniProtKB reviewed (Swiss-Prot)",
+ "primaryAccession": "P38398",
+ "uniProtkbId": "BRCA1_HUMAN",
+ "proteinExistence": "1: Evidence at protein level",
+ "proteinDescription": {
+  "recommendedName": {
+   "fullName": {
+    "value": "Breast cancer type 1 susceptibility protein"
+   },
+   "ecNumbers": [
+    {
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "10500182"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12887909"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12890688"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16818604"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "18056443"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "20351172"
+      }
+     ],
+     "value": "2.3.2.27"
+    }
+   ]
+  },
+  "alternativeNames": [
+   {
+    "fullName": {
+     "value": "RING finger protein 53"
+    }
+   },
+   {
+    "fullName": {
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000305"
+      }
+     ],
+     "value": "RING-type E3 ubiquitin transferase BRCA1"
+    }
+   }
+  ]
+ },
+ "genes": [
+  {
+   "geneName": {
+    "value": "BRCA1"
+   },
+   "synonyms": [
+    {
+     "value": "RNF53"
+    }
+   ]
+  }
+ ],
+ "sequence": {
+  "value": "MDLSALRVEEVQNVINAMQKILECPICLELIKEPVSTKCDHIFCKFCMLKLLNQKKGPSQCPLCKNDITKRSLQESTRFSQLVEELLKIICAFQLDTGLEYANSYNFAKKENNSPEHLKDEVSIIQSMGYRNRAKRLLQSEPENPSLQETSLSVQLSNLGTVRTLRTKQRIQPQKTSVYIELGSDSSEDTVNKATYCSVGDQELLQITPQGTRDEISLDSAKKAACEFSETDVTNTEHHQPSNNDLNTTEKRAAERHPEKYQGSSVSNLHVEPCGTNTHASSLQHENSSLLLTKDRMNVEKAEFCNKSKQPGLARSQHNRWAGSKETCNDRRTPSTEKKVDLNADPLCERKEWNKQKLPCSENPRDTEDVPWITLNSSIQKVNEWFSRSDELLGSDDSHDGESESNAKVADVLDVLNEVDEYSGSSEKIDLLASDPHEALICKSERVHSKSVESNIEDKIFGKTYRKKASLPNLSHVTENLIIGAFVTEPQIIQERPLTNKLKRKRRPTSGLHPEDFIKKADLAVQKTPEMINQGTNQTEQNGQVMNITNSGHENKTKGDSIQNEKNPNPIESLEKESAFKTKAEPISSSISNMELELNIHNSKAPKKNRLRRKSSTRHIHALELVVSRNLSPPNCTELQIDSCSSSEEIKKKKYNQMPVRHSRNLQLMEGKEPATGAKKSNKPNEQTSKRHDSDTFPELKLTNAPGSFTKCSNTSELKEFVNPSLPREEKEEKLETVKVSNNAEDPKDLMLSGERVLQTERSVESSSISLVPGTDYGTQESISLLEVSTLGKAKTEPNKCVSQCAAFENPKGLIHGCSKDNRNDTEGFKYPLGHEVNHSRETSIEMEESELDAQYLQNTFKVSKRQSFAPFSNPGNAEEECATFSAHSGSLKKQSPKVTFECEQKEENQGKNESNIKPVQTVNITAGFPVVGQKDKPVDNAKCSIKGGSRFCLSSQFRGNETGLITPNKHGLLQNPYRIPPLFPIKSFVKTKCKKNLLEENFEEHSMSPEREMGNENIPSTVSTISRNNIRENVFKEASSSNINEVGSSTNEVGSSINEIGSSDENIQAELGRNRGPKLNAMLRLGVLQPEVYKQSLPGSNCKHPEIKKQEYEEVVQTVNTDFSPYLISDNLEQPMGSSHASQVCSETPDDLLDDGEIKEDTSFAENDIKESSAVFSKSVQKGELSRSPSPFTHTHLAQGYRRGAKKLESSEENLSSEDEELPCFQHLLFGKVNNIPSQSTRHSTVATECLSKNTEENLLSLKNSLNDCSNQVILAKASQEHHLSEETKCSASLFSSQCSELEDLTANTNTQDPFLIGSSKQMRHQSESQGVGLSDKELVSDDEERGTGLEENNQEEQSMDSNLGEAASGCESETSVSEDCSGLSSQSDILTTQQRDTMQHNLIKLQQEMAELEAVLEQHGSQPSNSYPSIISDSSALEDLRNPEQSTSEKAVLTSQKSSEYPISQNPEGLSADKFEVSADSSTSKNKEPGVERSSPSKCPSLDDRWYMHSCSGSLQNRNYPSQEELIKVVDVEEQQLEESGPHDLTETSYLPRQDLEGTPYLESGISLFSDDPESDPSEDRAPESARVGNIPSSTSALKVPQLKVAESAQSPAAAHTTDTAGYNAMEESVSREKPELTASTERVNKRMSMVVSGLTPEEFMLVYKFARKHHITLTNLITEETTHVVMKTDAEFVCERTLKYFLGIAGGKWVVSYFWVTQSIKERKMLNEHDFEVRGDVVNGRNHQGPKRARESQDRKIFRGLEICCYGPFTNMPTDQLEWMVQLCGASVVKELSSFTLGTGVHPIVVVQPDAWTEDNGFHAIGQMCEAPVVTREWVLDSVALYQCQELDTYLIPQIPHSHY",
+  "length": 1863,
+  "molWeight": 207721,
+  "crc64": "89C6D83FF56312AF",
+  "md5": "E40F752DEDF675E2F7C99142EBB2607A"
+ },
+ "keywords": [
+  {
+   "id": "KW-0002",
+   "category": "Technical term",
+   "name": "3D-structure"
+  },
+  {
+   "id": "KW-0007",
+   "category": "PTM",
+   "name": "Acetylation"
+  },
+  {
+   "id": "KW-0010",
+   "category": "Molecular function",
+   "name": "Activator"
+  },
+  {
+   "id": "KW-0024",
+   "category": "Coding sequence diversity",
+   "name": "Alternative initiation"
+  }
+ ],
+ "comments": [
+  {
+   "texts": [
+    {
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "10500182"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "10724175"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "11836499"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12183412"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12887909"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12890688"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "14976165"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16326698"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16818604"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "17525340"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "18056443"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "19261748"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "19369211"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "20160719"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "20351172"
+      }
+     ],
+     "value": "E3 ubiquitin-protein ligase that specifically mediates the formation of 'Lys-6'-linked polyubiquitin chains and plays a central role in DNA repair by facilitating cellular responses to DNA damage (PubMed:10500182, PubMed:12887909, PubMed:12890688, PubMed:14976165, PubMed:16818604, PubMed:17525340, PubMed:19261748). It is unclear whether it also mediates the formation of other types of polyubiquitin chains (PubMed:12890688). The BRCA1-BARD1 heterodimer coordinates a diverse range of cellular pathways such as DNA damage repair, ubiquitination and transcriptional regulation to maintain genomic stability (PubMed:12890688, PubMed:14976165, PubMed:20351172). Regulates centrosomal microtubule nucleation (PubMed:18056443). Required for appropriate cell cycle arrests after ionizing irradiation in both the S-phase and the G2 phase of the cell cycle (PubMed:10724175, PubMed:11836499, PubMed:12183412, PubMed:19261748). Required for FANCD2 targeting to sites of DNA damage (PubMed:12887909). Inhibits lipid synthesis by binding to inactive phosphorylated ACACA and preventing its dephosphorylation (PubMed:16326698). Contributes to homologous recombination repair (HRR) via its direct interaction with PALB2, fine-tunes recombinational repair partly through its modulatory role in the PALB2-dependent loading of BRCA2-RAD51 repair machinery at DNA breaks (PubMed:19369211). Component of the BRCA1-RBBP8 complex which regulates CHEK1 activation and controls cell cycle G2/M checkpoints on DNA damage via BRCA1-mediated ubiquitination of RBBP8 (PubMed:16818604). Acts as a transcriptional activator (PubMed:20160719)"
+    }
+   ],
+   "commentType": "FUNCTION"
+  },
+  {
+   "commentType": "CATALYTIC ACTIVITY",
+   "reaction": {
+    "name": "S-ubiquitinyl-[E2 ubiquitin-conjugating enzyme]-L-cysteine + [acceptor protein]-L-lysine = [E2 ubiquitin-conjugating enzyme]-L-cysteine + N(6)-ubiquitinyl-[acceptor protein]-L-lysine.",
+    "ecNumber": "2.3.2.27",
+    "evidences": [
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "10500182"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "12887909"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "12890688"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "16818604"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "18056443"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "20351172"
+     }
+    ]
+   }
+  },
+  {
+   "texts": [
+    {
+     "value": "Protein modification; protein ubiquitination"
+    }
+   ],
+   "commentType": "PATHWAY"
+  },
+  {
+   "texts": [
+    {
+     "evidences": [
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "10724175"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "10783165"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "11239454"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "11301010"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "11573085"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "11739404"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "11751867"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "11836499"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "11877377"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12360400"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12419185"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "12890688"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "14636569"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "14976165"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "15096610"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "15133502"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "15456891"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16101277"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16326698"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16698035"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "16818604"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "17525340"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "17643121"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "17643122"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "18452305"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "19261746"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "19261748"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "19261749"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "19369211"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "20159462"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "20160719"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "20351172"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "21473589"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "21673012"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "23086937"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "23269703"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "24316840"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "26778126"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "26807646"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "28319063"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "34552057"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "9528852"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "9662397"
+      },
+      {
+       "evidenceCode": "ECO:0000269",
+       "source": "PubMed",
+       "id": "9811458"
+      }
+     ],
+     "value": "Heterodimer with BARD1 (PubMed:11573085, PubMed:12890688, PubMed:14976165). Part of the BRCA1-associated genome surveillance complex (BASC), which contains BRCA1, MSH2, MSH6, MLH1, ATM, BLM, PMS2 and the MRE11-RAD50-NBN protein (MRN) complex (PubMed:10783165). This association could be a dynamic process changing throughout the cell cycle and within subnuclear domains (PubMed:10783165). Component of the BRCA1-A complex, at least composed of BRCA1, BARD1, UIMC1/RAP80, ABRAXAS1, BRCC3/BRCC36, BABAM2 and BABAM1/NBA1 (PubMed:19261746, PubMed:19261748, PubMed:19261749, PubMed:20351172). Interacts (via the BRCT domains) with ABRAXAS1 (phosphorylated form); this is important for recruitment to sites of DNA damage (PubMed:17525340, PubMed:17643121, PubMed:17643122, PubMed:23269703, PubMed:24316840, PubMed:26778126). Can form a heterotetramer with two molecules of ABRAXAS1 (phosphorylated form) (PubMed:26778126). Component of the BRCA1-RBBP8 complex (PubMed:16101277). Interacts (via the BRCT domains) with RBBP8 ('Ser-327' phosphorylated form); the interaction ubiquitinates RBBP8, regulates CHEK1 activation, and involves RBBP8 in BRCA1-dependent G2/M checkpoint control on DNA damage (PubMed:16818604, PubMed:9811458). Associates with RNA polymerase II holoenzyme (PubMed:9662397). Interacts with SMC1A, NELFB, DCLRE1C, CLSPN (PubMed:11739404, PubMed:11877377, PubMed:15096610, PubMed:15456891). Interacts with CHEK1, CHEK2, BAP1, BRCC3, UBXN1 and PCLAF (PubMed:10724175, PubMed:11836499, PubMed:14636569, PubMed:20351172, PubMed:21673012). Interacts (via BRCT domains) with BRIP1 (phosphorylated form) (PubMed:11301010, PubMed:15133502, PubMed:21473589). Interacts with FANCD2 (ubiquitinated form) (PubMed:11239454). Interacts with H2AX (phosphorylated on 'Ser-140') (PubMed:12419185). Interacts (via the BRCT domains) with ACACA (phosphorylated form); the interaction prevents dephosphorylation of ACACA (PubMed:12360400, PubMed:16326698, PubMed:16698035, PubMed:18452305). Part of a BRCA complex containing BRCA1, BRCA2 and PALB2 (PubMed:19369211). Interacts directly with PALB2; the interaction is essential for its function in HRR (PubMed:19369211, PubMed:28319063). Interacts directly with BRCA2; the interaction occurs only in the presence of PALB2 which serves as the bridging protein (PubMed:19369211). Interacts (via the BRCT domains) with LMO4; the interaction represses the transcriptional activity of BRCA1 (PubMed:11751867). Interacts (via the BRCT domains) with CCAR2 (via N-terminus); the interaction represses the transcriptional activator activity of BRCA1 (PubMed:20160719). Interacts with EXD2 (PubMed:26807646). Interacts (via C-terminus) with DHX9; this interaction is direct and links BRCA1 to the RNA polymerase II holoenzyme (PubMed:9662397). Interacts with DNA helicase ZGRF1; the interaction is increased following DNA damage induction (PubMed:34552057). Interacts with FBXO44; this interaction mediates BRCA1 ubiquitination and subsequent degradation (PubMed:23086937)"
+    }
+   ],
+   "commentType": "SUBUNIT"
+  },
+  {
+   "commentType": "SUBCELLULAR LOCATION",
+   "note": {
+    "texts": [
+     {
+      "evidences": [
+       {
+        "evidenceCode": "ECO:0000269",
+        "source": "PubMed",
+        "id": "20160719"
+       },
+       {
+        "evidenceCode": "ECO:0000269",
+        "source": "PubMed",
+        "id": "26778126"
+       }
+      ],
+      "value": "Localizes at sites of DNA damage at double-strand breaks (DSBs); recruitment to DNA damage sites is mediated by ABRAXAS1 and the BRCA1-A complex (PubMed:26778126). Translocated to the cytoplasm during UV-induced apoptosis (PubMed:20160719)"
+     }
+    ]
+   },
+   "subcellularLocations": [
+    {
+     "location": {
+      "evidences": [
+       {
+        "evidenceCode": "ECO:0000269",
+        "source": "PubMed",
+        "id": "15133502"
+       },
+       {
+        "evidenceCode": "ECO:0000269",
+        "source": "PubMed",
+        "id": "17525340"
+       },
+       {
+        "evidenceCode": "ECO:0000269",
+        "source": "PubMed",
+        "id": "20160719"
+       },
+       {
+        "evidenceCode": "ECO:0000269",
+        "source": "PubMed",
+        "id": "21144835"
+       },
+       {
+        "evidenceCode": "ECO:0000269",
+        "source": "PubMed",
+        "id": "26778126"
+       },
+       {
+        "evidenceCode": "ECO:0000269",
+        "source": "PubMed",
+        "id": "9528852"
+       }
+      ],
+      "value": "Nucleus",
+      "id": "SL-0191"
+     }
+    },
+    {
+     "location": {
+      "evidences": [
+       {
+        "evidenceCode": "ECO:0000269",
+        "source": "PubMed",
+        "id": "23269703"
+       },
+       {
+        "evidenceCode": "ECO:0000269",
+        "source": "PubMed",
+        "id": "25472942"
+       },
+       {
+        "evidenceCode": "ECO:0000269",
+        "source": "PubMed",
+        "id": "26778126"
+       }
+      ],
+      "value": "Chromosome",
+      "id": "SL-0468"
+     }
+    },
+    {
+     "location": {
+      "evidences": [
+       {
+        "evidenceCode": "ECO:0000269",
+        "source": "PubMed",
+        "id": "20160719"
+       }
+      ],
+      "value": "Cytoplasm",
+      "id": "SL-0086"
+     }
+    }
+   ]
+  },
+  {
+   "commentType": "SUBCELLULAR LOCATION",
+   "molecule": "Isoform 3",
+   "subcellularLocations": [
+    {
+     "location": {
+      "value": "Cytoplasm",
+      "id": "SL-0086"
+     }
+    }
+   ]
+  },
+  {
+   "commentType": "ALTERNATIVE PRODUCTS",
+   "events": [
+    "Alternative splicing",
+    "Alternative initiation"
+   ],
+   "isoforms": [
+    {
+     "name": {
+      "value": "1"
+     },
+     "isoformIds": [
+      "P38398-1"
+     ],
+     "isoformSequenceStatus": "Displayed"
+    },
+    {
+     "name": {
+      "value": "2"
+     },
+     "isoformIds": [
+      "P38398-2"
+     ],
+     "sequenceIds": [
+      "VSP_047891"
+     ],
+     "isoformSequenceStatus": "Described"
+    },
+    {
+     "name": {
+      "value": "3"
+     },
+     "synonyms": [
+      {
+       "value": "Delta11b"
+      }
+     ],
+     "isoformIds": [
+      "P38398-3"
+     ],
+     "sequenceIds": [
+      "VSP_035399",
+      "VSP_043797"
+     ],
+     "isoformSequenceStatus": "Described"
+    },
+    {
+     "name": {
+      "value": "4"
+     },
+     "synonyms": [
+      {
+       "value": "DeltaBRCA1(17aa)"
+      }
+     ],
+     "isoformIds": [
+      "P38398-4"
+     ],
+     "sequenceIds": [
+      "VSP_035396"
+     ],
+     "isoformSequenceStatus": "Described"
+    },
+    {
+     "name": {
+      "value": "5"
+     },
+     "synonyms": [
+      {
+       "value": "Delta11"
+      },
+      {
+       "value": "Delta772-3095"
+      }
+     ],
+     "isoformIds": [
+      "P38398-5"
+     ],
+     "sequenceIds": [
+      "VSP_035398"
+     ],
+     "isoformSequenceStatus": "Described"
+    },
+    {
+     "name": {
+      "value": "6"
+     },
+     "isoformIds": [
+      "P38398-6"
+     ],
+     "sequenceIds": [
+      "VSP_035399",
+      "VSP_043797",
+      "VSP_043798"
+     ],
+     "isoformSequenceStatus": "Described"
+    },
+    {
+     "name": {
+      "value": "7"
+     },
+     "isoformIds": [
+      "P38398-7"
+     ],
+     "sequenceIds": [
+      "VSP_055404"
+     ],
+     "isoformSequenceStatus": "Described"
+    },
+    {
+     "name": {
+      "value": "8"
+     },
+     "isoformIds": [
+      "P38398-8"
+     ],
+     "sequenceIds": [
+      "VSP_057569"
+     ],
+     "isoformSequenceStatus": "Described"
+    }
+   ]
+  },
+  {
+   "texts": [
+    {
+     "value": "Isoform 1 and isoform 3 are widely expressed. Isoform 3 is reduced or absent in several breast and ovarian cancer cell lines"
+    }
+   ],
+   "commentType": "TISSUE SPECIFICITY"
+  },
+  {
+   "commentType": "DISEASE",
+   "disease": {
+    "diseaseId": "Breast cancer",
+    "diseaseAccession": "DI-02602",
+    "acronym": "BC",
+    "description": "A common malignancy originating from breast epithelial tissue. Breast neoplasms can be distinguished by their histologic pattern. Invasive ductal carcinoma is by far the most common type. Breast cancer is etiologically and genetically heterogeneous. Important genetic factors have been indicated by familial occurrence and bilateral involvement. Mutations at more than one locus can be involved in different families or even in the same case.",
+    "diseaseCrossReference": {
+     "database": "MIM",
+     "id": "114480"
+    },
+    "evidences": [
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "10323242"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "11114888"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "11301010"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "12427738"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "12442275"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "12938098"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "14722926"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "15133502"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "18285836"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "21473589"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "23867111"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "28364669"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "7545954"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "7894491"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "7894493"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "7939630"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "8554067"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "8723683"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "8776600"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "8807330"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "9482581"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "9609997"
+     },
+     {
+      "evidenceCode": "ECO:0000269",
+      "source": "PubMed",
+      "id": "9760198"
+     }
+    ]
+   },
+   "note": {
+    "texts": [
+     {
+      "value": "Disease susceptibility is associated with variants affecting the gene represented in this entry. Mutations in BRCA1 are thought to be responsible for 45% of inherited breast cancer. Moreover, BRCA1 carriers have a 4-fold increased risk of colon cancer, whereas male carriers face a 3-fold increased risk of prostate cancer. Cells lacking BRCA1 show defects in DNA repair by homologous recombination"
+     }
+    ]
+   }
+  }
+ ],
+ "features": [
+  {
+   "type": "Chain",
+   "location": {
+    "start": {
+     "value": 1,
+     "modifier": "EXACT"
+    },
+    "end": {
+     "value": 1863,
+     "modifier": "EXACT"
+    }
+   },
+   "description": "Breast cancer type 1 susceptibility protein",
+   "featureId": "PRO_0000055830",
+   "evidences": []
+  },
+  {
+   "type": "Domain",
+   "location": {
+    "start": {
+     "value": 1642,
+     "modifier": "EXACT"
+    },
+    "end": {
+     "value": 1736,
+     "modifier": "EXACT"
+    }
+   },
+   "description": "BRCT 1",
+   "evidences": [
+    {
+     "evidenceCode": "ECO:0000255",
+     "source": "PROSITE-ProRule",
+     "id": "PRU00033"
+    }
+   ]
+  },
+  {
+   "type": "Domain",
+   "location": {
+    "start": {
+     "value": 1756,
+     "modifier": "EXACT"
+    },
+    "end": {
+     "value": 1855,
+     "modifier": "EXACT"
+    }
+   },
+   "description": "BRCT 2",
+   "evidences": [
+    {
+     "evidenceCode": "ECO:0000255",
+     "source": "PROSITE-ProRule",
+     "id": "PRU00033"
+    }
+   ]
+  },
+  {
+   "type": "Zinc finger",
+   "location": {
+    "start": {
+     "value": 24,
+     "modifier": "EXACT"
+    },
+    "end": {
+     "value": 65,
+     "modifier": "EXACT"
+    }
+   },
+   "description": "RING-type",
+   "evidences": [
+    {
+     "evidenceCode": "ECO:0000255",
+     "source": "PROSITE-ProRule",
+     "id": "PRU00175"
+    }
+   ]
+  }
+ ],
+ "uniProtKBCrossReferences": [
+  {
+   "database": "RefSeq",
+   "id": "NP_001394512.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407583.1"
+    }
+   ],
+   "isoformId": "P38398-7"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001394514.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407585.1"
+    }
+   ],
+   "isoformId": "P38398-7"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001394522.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407593.1"
+    }
+   ],
+   "isoformId": "P38398-1"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001394523.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407594.1"
+    }
+   ],
+   "isoformId": "P38398-1"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001394525.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407596.1"
+    }
+   ],
+   "isoformId": "P38398-1"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001394526.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407597.1"
+    }
+   ],
+   "isoformId": "P38398-1"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001394527.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407598.1"
+    }
+   ],
+   "isoformId": "P38398-1"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001394531.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407602.1"
+    }
+   ],
+   "isoformId": "P38398-1"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001394532.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407603.1"
+    }
+   ],
+   "isoformId": "P38398-1"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001394534.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407605.1"
+    }
+   ],
+   "isoformId": "P38398-1"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001394621.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407692.1"
+    }
+   ],
+   "isoformId": "P38398-8"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001394623.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407694.1"
+    }
+   ],
+   "isoformId": "P38398-8"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001394624.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407695.1"
+    }
+   ],
+   "isoformId": "P38398-8"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001394625.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407696.1"
+    }
+   ],
+   "isoformId": "P38398-8"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001394626.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407697.1"
+    }
+   ],
+   "isoformId": "P38398-8"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001394627.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407698.1"
+    }
+   ],
+   "isoformId": "P38398-8"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001394653.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407724.1"
+    }
+   ],
+   "isoformId": "P38398-8"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001394654.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407725.1"
+    }
+   ],
+   "isoformId": "P38398-8"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001394655.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407726.1"
+    }
+   ],
+   "isoformId": "P38398-8"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001394656.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407727.1"
+    }
+   ],
+   "isoformId": "P38398-8"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001394657.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407728.1"
+    }
+   ],
+   "isoformId": "P38398-8"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001394658.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407729.1"
+    }
+   ],
+   "isoformId": "P38398-8"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001394659.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407730.1"
+    }
+   ],
+   "isoformId": "P38398-8"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001394660.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407731.1"
+    }
+   ],
+   "isoformId": "P38398-8"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001394922.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001407993.1"
+    }
+   ],
+   "isoformId": "P38398-3"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001395347.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001408418.1"
+    }
+   ],
+   "isoformId": "P38398-5"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001395348.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001408419.1"
+    }
+   ],
+   "isoformId": "P38398-5"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_001395349.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_001408420.1"
+    }
+   ],
+   "isoformId": "P38398-5"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_009225.1",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_007294.4"
+    }
+   ],
+   "isoformId": "P38398-1"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_009228.2",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_007297.4"
+    }
+   ],
+   "isoformId": "P38398-8"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_009229.2",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_007298.4"
+    }
+   ],
+   "isoformId": "P38398-3"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_009230.2",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_007299.4"
+    }
+   ],
+   "isoformId": "P38398-6"
+  },
+  {
+   "database": "RefSeq",
+   "id": "NP_009231.2",
+   "properties": [
+    {
+     "key": "NucleotideSequenceId",
+     "value": "NM_007300.4"
+    }
+   ],
+   "isoformId": "P38398-7"
+  },
+  {
+   "database": "PDB",
+   "id": "1JM7",
+   "properties": [
+    {
+     "key": "Method",
+     "value": "NMR"
+    },
+    {
+     "key": "Resolution",
+     "value": "-"
+    },
+    {
+     "key": "Chains",
+     "value": "A=1-110"
+    }
+   ]
+  },
+  {
+   "database": "PDB",
+   "id": "1JNX",
+   "properties": [
+    {
+     "key": "Method",
+     "value": "X-ray"
+    },
+    {
+     "key": "Resolution",
+     "value": "2.50 A"
+    },
+    {
+     "key": "Chains",
+     "value": "X=1646-1859"
+    }
+   ]
+  },
+  {
+   "database": "AlphaFoldDB",
+   "id": "P38398",
+   "properties": [
+    {
+     "key": "Description",
+     "value": "-"
+    }
+   ]
+  },
+  {
+   "database": "GeneID",
+   "id": "672",
+   "properties": [
+    {
+     "key": "Description",
+     "value": "-"
+    }
+   ]
+  },
+  {
+   "database": "MANE-Select",
+   "id": "ENST00000357654.9",
+   "properties": [
+    {
+     "key": "ProteinId",
+     "value": "ENSP00000350283.3"
+    },
+    {
+     "key": "RefSeqNucleotideId",
+     "value": "NM_007294.4"
+    },
+    {
+     "key": "RefSeqProteinId",
+     "value": "NP_009225.1"
+    }
+   ]
+  },
+  {
+   "database": "InterPro",
+   "id": "IPR011364",
+   "properties": [
+    {
+     "key": "EntryName",
+     "value": "BRCA1"
+    }
+   ]
+  },
+  {
+   "database": "InterPro",
+   "id": "IPR031099",
+   "properties": [
+    {
+     "key": "EntryName",
+     "value": "BRCA1-associated"
+    }
+   ]
+  },
+  {
+   "database": "InterPro",
+   "id": "IPR025994",
+   "properties": [
+    {
+     "key": "EntryName",
+     "value": "BRCA1_serine_dom"
+    }
+   ]
+  },
+  {
+   "database": "InterPro",
+   "id": "IPR001357",
+   "properties": [
+    {
+     "key": "EntryName",
+     "value": "BRCT_dom"
+    }
+   ]
+  },
+  {
+   "database": "Pfam",
+   "id": "PF00533",
+   "properties": [
+    {
+     "key": "EntryName",
+     "value": "BRCT"
+    },
+    {
+     "key": "MatchStatus",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "database": "Pfam",
+   "id": "PF12820",
+   "properties": [
+    {
+     "key": "EntryName",
+     "value": "BRCT_assoc"
+    },
+    {
+     "key": "MatchStatus",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "database": "Pfam",
+   "id": "PF00097",
+   "properties": [
+    {
+     "key": "EntryName",
+     "value": "zf-C3HC4"
+    },
+    {
+     "key": "MatchStatus",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "database": "GO",
+   "id": "GO:0071681",
+   "properties": [
+    {
+     "key": "GoTerm",
+     "value": "P:cellular response to indole-3-methanol"
+    },
+    {
+     "key": "GoEvidenceType",
+     "value": "IDA:UniProtKB"
+    }
+   ]
+  },
+  {
+   "database": "GO",
+   "id": "GO:0071479",
+   "properties": [
+    {
+     "key": "GoTerm",
+     "value": "P:cellular response to ionizing radiation"
+    },
+    {
+     "key": "GoEvidenceType",
+     "value": "IMP:ComplexPortal"
+    }
+   ]
+  },
+  {
+   "database": "GO",
+   "id": "GO:0003684",
+   "properties": [
+    {
+     "key": "GoTerm",
+     "value": "F:damaged DNA binding"
+    },
+    {
+     "key": "GoEvidenceType",
+     "value": "IEA:Ensembl"
+    }
+   ]
+  },
+  {
+   "database": "GO",
+   "id": "GO:0003677",
+   "properties": [
+    {
+     "key": "GoTerm",
+     "value": "F:DNA binding"
+    },
+    {
+     "key": "GoEvidenceType",
+     "value": "TAS:ProtInc"
+    }
+   ]
+  },
+  {
+   "database": "GO",
+   "id": "GO:0070531",
+   "properties": [
+    {
+     "key": "GoTerm",
+     "value": "C:BRCA1-A complex"
+    },
+    {
+     "key": "GoEvidenceType",
+     "value": "IDA:UniProtKB"
+    }
+   ]
+  },
+  {
+   "database": "GO",
+   "id": "GO:0070532",
+   "properties": [
+    {
+     "key": "GoTerm",
+     "value": "C:BRCA1-B complex"
+    },
+    {
+     "key": "GoEvidenceType",
+     "value": "IPI:ComplexPortal"
+    }
+   ]
+  },
+  {
+   "database": "GO",
+   "id": "GO:0001741",
+   "properties": [
+    {
+     "key": "GoTerm",
+     "value": "C:XY body"
+    },
+    {
+     "key": "GoEvidenceType",
+     "value": "IEA:Ensembl"
+    }
+   ]
+  }
+ ]
+}

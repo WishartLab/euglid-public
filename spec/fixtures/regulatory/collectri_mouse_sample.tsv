@@ -1,0 +1,3 @@
+source	target	source_genesymbol	target_genesymbol	is_directed	is_stimulation	is_inhibition	consensus_direction	consensus_stimulation	consensus_inhibition	sources	references	extra_attrs	ncbi_tax_id_source	ncbi_tax_id_target
+P02340	P39689	Trp53	Cdkn1a	True	False	True	True	False	True	CollecTRI	CollecTRI:888	{"CollecTRI_sign_decision": ["default activation", "PMID"]}	10090	10090
+P01108	P70376	Myc	Tert	True	True	False	True	True	False	CollecTRI	CollecTRI:999	{"CollecTRI_sign_decision": "default activation"}	10090	10090

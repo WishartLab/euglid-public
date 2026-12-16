@@ -1,0 +1,101 @@
+name: euglid
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python=3.11
+
+  # Bioinformatics CLI + libraries (conda/bioconda only)
+  - ncbi-datasets-cli
+  - sourmash=4.8.*
+  - mmseqs2
+  - minimap2=2.28
+  # Spliced protein-to-genome alignment: the protein-level evidence track for
+  # FASTA submissions (reference proteins placed on the upload).
+  - miniprot=0.18
+  # Protein matching for `rake regulatory:build_pea_atlas` (pea genome v1a genes
+  # onto the browsed RefSeq assembly); not used by the service itself.
+  - diamond=2.2
+  - bcftools=1.21
+  - samtools=1.21
+  - htslib=1.21
+  - biopython
+  - pysam
+  - gffutils
+  - numpy
+  - pandas
+  - tqdm
+  - requests
+
+  # --- Variant annotation service -------------------------------------------
+  # The annotation stages are tabix seeks into the local GRCh38 catalogs, so the
+  # cost is dominated by record parsing rather than by anything numeric.
+  #
+  # cyvcf2 reads the gnomAD sites VCFs in-process: the Ruby implementation shelled
+  # out to `bcftools query` once per batch and parsed the TSV back as text, which
+  # is both a process spawn and a full re-serialisation per batch. pysam stays
+  # because it is what reads tabix over a plain TSV, which is how dbNSFP (508
+  # columns) is indexed - cyvcf2 only speaks VCF.
+  - cyvcf2
+  # Catalog projections are wide-table transforms: dbNSFP is 508 columns of which
+  # 42 are kept, gnomAD 415 INFO fields of which 10 are. Polars streams these
+  # without materialising the frame; pandas does not.
+  - polars
+  - pyarrow
+  # Other-eukaryote results are Parquet tables queried in-process
+  # (variants/eukaryote_tables.py): filters, pages, map density and gene tracks.
+  - python-duckdb=1.4
+  # Interval overlap for the CNV/structural track. Not used by the SNV path.
+  - bedtools
+  # ANNOVAR is a Perl program. It runs off system perl today, but the pipeline's
+  # whole claim is that a run names exactly what produced it, so pin the
+  # interpreter alongside everything else it shells out to.
+  - perl
+
+  # --- Variant (mutant) protein models --------------------------------------
+  # A candidate's substitution is built on its wild-type structure and both are
+  # relaxed alike (PDBFixer to substitute and complete atoms, OpenMM with
+  # Amber14 and GBn2 implicit solvent to relax around the residue); see
+  # docs/ARCHITECTURE.md, "Protein structures". CPU only. OpenMM is LGPL-3.0,
+  # used unmodified as a library; PDBFixer is MIT.
+  - openmm=8.6
+  - pdbfixer=1.9
+  # PDBFixer 1.9 imports pkg_resources, which setuptools 81 removed.
+  - setuptools<81
+
+  # Test runner
+  - pytest=8.*
+
+  # pip deps (everything not on conda-forge/bioconda)
+  - pip
+  - pip:
+      # FastAPI service
+      - fastapi==0.115.6
+      - uvicorn[standard]==0.32.1
+      - pydantic==2.10.3
+      - pydantic-settings==2.7.0
+      - python-dotenv==1.0.1
+      - python-multipart==0.0.19
+
+      # HTTP client (async, for Rails callbacks)
+      - httpx==0.28.1
+
+      # Bioinformatics helpers not on conda channels
+      - pyfaidx==0.8.1.3
+      - vcfparser==0.2.2
+
+      # Annotation responses are NDJSON, one record per allele, millions per run.
+      # orjson serialises them several times faster than the stdlib and emits
+      # bytes directly, which is what the streaming response wants.
+      - orjson==3.10.12
+
+# Deliberately absent: no PostgreSQL driver. The annotation service receives an
+# opaque key per locus and echoes it back, so it never resolves an allele
+# identity, never holds a schema, and cannot drift from one. Every write stays in
+# ActiveRecord. Adding psycopg here would quietly remove that guarantee.
+#
+# Also absent: hail. The gnomAD all-sites AN tables need it, but it pulls a JVM
+# and Spark to serve one coverage flag per locus. If those tables are ever
+# needed, install hail once in a throwaway env, export a compact BED/tabix
+# projection, and keep it out of the runtime.

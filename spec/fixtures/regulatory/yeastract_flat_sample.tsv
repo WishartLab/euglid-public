@@ -1,0 +1,14 @@
+TFgene	TForf	TGgene	TGorf	Pubmedid	Strain	EvidenceCode	EvidenceExperiment	AssociationType	EnvironmentalGroup	EnvironmentalSubgroup	EnvironmentalCondition	Log2FC
+HSF1	YGL073W	SSA1	YAL005C	111	S288C	Direct	ChIP-exo	N/A	Unstressed	Unstressed	YPD	
+HSF1	YGL073W	SSA1	YAL005C	222	BY4741	Indirect	RNA-seq analysis - WT vs TF Deletion	Positive	Heat	Heat	37C	1.2
+HSF1	YGL073W	MISS	YNL999W	111	S288C	Direct	Chip-on-chip	N/A	Unstressed	Unstressed	YPD	
+INO4	YOL108C	PTK2	YJR059W	444	BY4741	Indirect	Microarray analysis - WT vs TF Deletion	Negative	Unstressed	Unstressed	YPD	-0.8
+INO4	YOL108C	SSA1	YAL005C	333	S288C	Direct	EMSA	N/A	Unstressed	Unstressed	YPD	
+INO4	YOL108C	SSA1	YAL005C	333	S288C	Indirect	lacZ - wt vs mutant	Positive	Unstressed	Unstressed	YPD	
+INO4	YOL108C	SSA1	YAL005C	333	S288C	Indirect	lacZ - wt vs mutant	Negative	Nitrogen	Nitrogen	low N	
+GCN4	YEL009C	HIS4	YCL030C	777	S288C	Direct	ChIP-exo	N/A	Unstressed	Unstressed	YPD	
+GCN4	YEL009C	HIS4	YCL030C	777	S288C	Indirect	RNA-seq analysis - WT vs TF Deletion	Positive	Amino acid	Starvation	3-AT	2.1
+GCN4	YEL009C	HIS4	YCL030C	778	S288C	Indirect	RNA-seq analysis - WT vs TF Deletion	Positive	Amino acid	Starvation	3-AT	1.9
+GCN4	YEL009C	HIS4	YCL030C	779	S288C	Indirect	Microarray analysis - WT vs TF Deletion	Positive	Amino acid	Starvation	3-AT	1.4
+GCN4	YEL009C	HIS4	YCL030C	780	S288C	Indirect	Microarray analysis - WT vs TF Deletion	Positive	Unstressed	Unstressed	YPD	0.8
+GCN4	YEL009C	HIS4	YCL030C	781	S288C	Indirect	Microarray analysis - WT vs TF Deletion	Negative	Heat	Heat	37C	-0.3

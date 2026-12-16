@@ -1,0 +1,197 @@
+<%#
+  A run's research report (CaseReportRenderer): the preview in the browser and
+  the PDF WeasyPrint renders on the pipeline host. Self-contained: no scripts,
+  no external assets, so the renderer fetches nothing.
+%>
+<% report = @content["report"] || {} %>
+<% run = @content["run"] || {} %>
+<% status = @sign_off["status"] %>
+<% stage = report["stage"].to_s.capitalize %>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Research variant report — run <%= run["id"] %>, version <%= report["version"] %></title>
+<style>
+  @page {
+    size: A4; margin: 20mm 16mm 18mm 16mm;
+    @top-left { content: "EUGLID research variant report · run <%= run["id"] %>"; font: 7.5pt "DejaVu Sans", sans-serif; color: #555; }
+    @top-right { content: "<%= stage %> report, version <%= report["version"] %><%= status == "approved" ? "" : " · #{status == "submitted" ? "awaiting approval" : status}" %>"; font: 7.5pt "DejaVu Sans", sans-serif; color: #555; }
+    @bottom-left { content: "For research use only — not a clinical report"; font: 7.5pt "DejaVu Sans", sans-serif; color: #555; }
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 7.5pt "DejaVu Sans", sans-serif; color: #555; }
+  }
+  * { box-sizing: border-box; }
+  body { font-family: "DejaVu Sans", "Helvetica", sans-serif; font-size: 9pt; line-height: 1.38; color: #1a1f36; margin: 0; }
+  h1 { font-size: 17pt; margin: 0 0 2mm; color: #0f2a4a; }
+  h2 { font-size: 12pt; margin: 7mm 0 2mm; padding-bottom: 1mm; border-bottom: 1.2pt solid #0f2a4a; color: #0f2a4a; }
+  h3 { font-size: 10.5pt; margin: 5mm 0 1.5mm; color: #0f2a4a; }
+  h4 { font-size: 9pt; margin: 3mm 0 1mm; color: #33415c; }
+  p { margin: 1mm 0 2mm; }
+  .muted { color: #5b6478; }
+  .small { font-size: 8pt; }
+  .mono { font-family: "DejaVu Sans Mono", monospace; font-size: 8pt; }
+  .notice { border: 1pt solid #c9a227; background: #fff8e1; padding: 2.5mm 3mm; margin: 3mm 0; font-size: 8.5pt; }
+  .warn { border-left: 2.5pt solid #c9a227; background: #fffbea; padding: 1.5mm 3mm; margin: 2mm 0; font-size: 8.5pt; }
+  .conclusion { border-left: 2.5pt solid #0f2a4a; padding: 1mm 0 1mm 3mm; white-space: pre-wrap; }
+  table { width: 100%; border-collapse: collapse; margin: 1.5mm 0 2.5mm; }
+  th, td { text-align: left; vertical-align: top; padding: 1.1mm 1.6mm; border-bottom: 0.4pt solid #d7dbe4; }
+  th { font-size: 8pt; color: #33415c; background: #f2f4f8; font-weight: bold; }
+  table.kv th { width: 34%; background: none; font-weight: normal; color: #5b6478; }
+  tr, .point { break-inside: avoid; }
+  .finding { margin-top: 5mm; }
+  .finding + .finding { border-top: 0.6pt dashed #b7bdcb; padding-top: 2mm; }
+  .chip { display: inline-block; padding: 0.3mm 1.6mm; border-radius: 1.5mm; font-size: 7.5pt; font-weight: bold; }
+  .met { background: #dcf2e3; color: #1d6b38; }
+  .partial { background: #fdf0cf; color: #7a5a00; }
+  .against { background: #fbe0e0; color: #9b1c1c; }
+  .unknown { background: #eceef3; color: #4b5266; }
+  .class { font-weight: bold; }
+  .watermark { position: fixed; top: 40%; left: 0; width: 100%; text-align: center; font-size: 64pt; color: rgba(160, 30, 30, 0.10);
+               transform: rotate(-30deg); font-weight: bold; z-index: -1; }
+  .two { display: flex; gap: 6mm; } .two > div { flex: 1; }
+</style>
+</head>
+<body>
+<% unless status == "approved" %>
+  <div class="watermark"><%= status == "submitted" ? "AWAITING APPROVAL" : "DRAFT" %></div>
+<% end %>
+
+<h1>Research variant report</h1>
+<p class="muted">
+  <%= stage %> report · version <%= report["version"] %>
+  <% if status == "approved" %>· approved <%= report_date(@sign_off["approved_at"]) %><% elsif status == "submitted" %>· submitted <%= report_date(@sign_off["submitted_at"]) %>, awaiting approval<% else %>· draft, not submitted<% end %>
+  · run <%= run["id"] %> · job <span class="mono"><%= run["job_id"] %></span>
+</p>
+<div class="notice"><%= @content["research_use"] %></div>
+<% if report["amendment_reason"].present? %>
+  <div class="warn"><strong>Amended.</strong> This version replaces version <%= report["version"].to_i - 1 %>: <%= report["amendment_reason"] %></div>
+<% end %>
+
+<h2>The case</h2>
+<table class="kv">
+  <tr><th>Study design</th><td><%= report_words(run["study_design"]) %><%= run["joint_called"] ? ", jointly called" : "" %></td></tr>
+  <tr><th>Reference</th><td><%= run["assembly_accession"] %><%= run["variant_caller"].present? ? " · called with #{run["variant_caller"]}" : "" %></td></tr>
+  <tr><th>Samples</th><td><% Array(run["samples"]).each do |sample| %><div><%= report_sample_line(sample) %></div><% end %></td></tr>
+  <tr><th>Phenotype (HPO)</th><td>
+    <% if Array(run["phenotype"]).any? %>
+      <% run["phenotype"].each do |term| %><div><span class="mono"><%= term["term_id"] %></span> <%= term["name"] %></div><% end %>
+    <% else %><span class="muted">No phenotype was recorded.</span><% end %>
+  </td></tr>
+  <tr><th>Variants</th><td><%= number_with_delimiter(run.dig("counts", "variants")) %> loaded; <%= number_with_delimiter(run.dig("counts", "candidates")) %> surfaced as candidates<%= Array(run["passes"]).any? ? " by #{run["passes"].join(", ")}" : "" %></td></tr>
+  <tr><th>Annotated</th><td><%= report_date(run["created_at"]) %></td></tr>
+</table>
+
+<h2>Conclusion</h2>
+<% if report["conclusion"].present? %>
+  <div class="conclusion"><%= report["conclusion"] %></div>
+<% else %>
+  <p class="muted">No conclusion was written.</p>
+<% end %>
+<% if report["drafted_by"].present? %><p class="small muted">Written by <%= report["drafted_by"] %>.</p><% end %>
+
+<h2>Findings</h2>
+<% findings = Array(@content["findings"]) %>
+<% if findings.empty? %>
+  <p class="muted">No variant is reported as a finding.</p>
+<% else %>
+  <table>
+    <tr><th>Gene</th><th>Variant</th><th>Proband</th><th>Inheritance</th><th>Reviewer's class</th><th>EUGLID suggested</th></tr>
+    <% findings.each do |finding| %>
+      <tr>
+        <td><strong><%= finding["gene"] || "—" %></strong></td>
+        <td class="small"><%= report_variant(finding) %></td>
+        <td><%= report_zygosity(finding) %></td>
+        <td><%= report_words(finding["inheritance"]).presence || "—" %></td>
+        <td class="class"><%= finding["assessment"] ? report_class(finding.dig("assessment", "classification")) : "not classified" %></td>
+        <td class="small"><%= report_class(finding.dig("annotation", "acmg_classification") || finding.dig("annotation", "cnv_classification")) %></td>
+      </tr>
+    <% end %>
+  </table>
+
+  <% findings.each do |finding| %>
+    <%= render partial: "case_reports/finding", locals: { finding: finding, summary_unavailable: @content["cause_summary_unavailable"] } %>
+  <% end %>
+<% end %>
+
+<% others = Array(@content["other_findings"]) %>
+<% if others.any? %>
+  <h2>Other variants reviewed</h2>
+  <p class="small muted">Variants the reviewers considered and did not report as findings, with their classification.</p>
+  <table>
+    <tr><th>Gene</th><th>Variant</th><th>Proband</th><th>Reviewer's class</th><th>Rationale</th></tr>
+    <% others.each do |finding| %>
+      <tr>
+        <td><strong><%= finding["gene"] || "—" %></strong></td>
+        <td class="small"><%= report_variant(finding) %></td>
+        <td><%= report_zygosity(finding) %></td>
+        <td class="class"><%= finding["assessment"] ? report_class(finding.dig("assessment", "classification")) : "not classified" %></td>
+        <td class="small"><%= finding.dig("assessment", "rationale") %></td>
+      </tr>
+    <% end %>
+  </table>
+<% end %>
+
+<% homozygosity = @content["homozygosity"] %>
+<% if homozygosity %>
+  <h2>Runs of homozygosity and UPD</h2>
+  <% roh = homozygosity["roh"] || {} %>
+  <p><%= roh["regions"].to_i %> run<%= "s" unless roh["regions"].to_i == 1 %> of homozygosity of 1 Mb or more, <%= roh["autosomal_mb"] %> Mb in all (F<sub>ROH</sub> <%= roh["f_roh"] %>).
+  <% if homozygosity["upd_skipped"] %>UPD not assessed: <%= homozygosity["upd_skipped"] %>.<% elsif homozygosity["upd"].any? %><%= homozygosity["upd"].size %> region(s) of uniparental disomy:<% else %>No uniparental disomy found.<% end %></p>
+  <% if Array(homozygosity["upd"]).any? %>
+    <table><tr><th>Region</th><th>Origin</th><th>Type</th></tr>
+      <% homozygosity["upd"].each do |region| %><tr><td class="mono"><%= region["chrom"] %>:<%= number_with_delimiter(region["start"]) %>-<%= number_with_delimiter(region["end"]) %></td><td><%= region["origin"] %></td><td><%= region["type"] %></td></tr><% end %>
+    </table>
+  <% end %>
+<% end %>
+
+<% methods = @content["methods"] || {} %>
+<h2>How the run was made</h2>
+<p>EUGLID <%= methods["pipeline_version"].presence || "(version not recorded)" %>. Each stage, and the tool and data it read:</p>
+<table>
+  <tr><th>Stage</th><th>Status</th><th>Tool and data</th></tr>
+  <% Array(methods["stages"]).each do |stage_row| %>
+    <tr><td><%= report_words(stage_row["stage"]) %></td><td><%= stage_row["status"] %></td><td class="small"><%= stage_row["detail"] %></td></tr>
+  <% end %>
+</table>
+<% sources = methods.dig("catalogs", "annotation_sources") || {} %>
+<% if sources.any? %>
+  <h4>Annotation sources</h4>
+  <p class="small"><%= sources.map { |name, detail| [name, (detail.is_a?(Hash) ? detail["version"] || detail["detail"] : detail)].compact.join(" ") }.join(" · ") %></p>
+<% end %>
+
+<% limitations = @content["limitations"] || {} %>
+<h2>What this report does not cover</h2>
+<ul class="small">
+  <% Array(limitations["stages_not_run"]).each do |entry| %>
+    <li><strong><%= report_words(entry["stage"]) %></strong> <%= entry["status"] %>: <%= entry["reason"] %></li>
+  <% end %>
+  <li>ACMG/AMP criteria EUGLID does not compute, so a reviewer assessed them or they are absent: <%= (limitations["criteria_not_computed"] || {}).map { |code, why| "#{code} (#{why})" }.join("; ") %>.</li>
+  <li><%= limitations["structural"] %></li>
+  <li><%= limitations["secondary_findings"] %></li>
+  <% if (changes = limitations["clinvar_changes"]) %>
+    <li><strong>ClinVar has changed</strong> for <%= changes["count"] %> of the run's candidates since it was annotated (<%= changes["annotated_release"] || "release not recorded" %> to <%= changes["current_release"] %>); the evidence above is from the annotated release.</li>
+  <% end %>
+</ul>
+
+<h2>Sign-off</h2>
+<table class="kv">
+  <tr><th>Drafted by</th><td><%= @sign_off["drafted_by"] || "—" %></td></tr>
+  <tr><th>Submitted</th><td><%= report_date(@sign_off["submitted_at"]) %></td></tr>
+  <tr><th>Approved by</th><td><%= @sign_off["approved_by"] || (status == "approved" ? "—" : "not yet approved") %></td></tr>
+  <tr><th>Approved</th><td><%= report_date(@sign_off["approved_at"]) %></td></tr>
+  <tr><th>Content checksum</th><td class="mono"><%= @sign_off["content_sha256"] || "computed when submitted" %></td></tr>
+</table>
+<% previous = Array(report["previous"]) %>
+<% if previous.any? %>
+  <h4>Earlier versions</h4>
+  <table>
+    <tr><th>Version</th><th>Stage</th><th>Approved</th><th>Drafted / approved by</th><th>Why it was replaced</th></tr>
+    <% previous.each do |earlier| %>
+      <tr><td><%= earlier["version"] %></td><td><%= earlier["stage"] %></td><td><%= report_date(earlier["approved_at"]) %></td>
+          <td class="small"><%= [earlier["drafted_by"], earlier["approved_by"]].compact.join(" / ") %></td><td class="small"><%= earlier["amendment_reason"] %></td></tr>
+    <% end %>
+  </table>
+<% end %>
+<p class="small muted">Generated by EUGLID from the run's frozen content of <%= report_date(@content["built_at"]) %>. <%= @content["research_use"] %></p>
+</body>
+</html>

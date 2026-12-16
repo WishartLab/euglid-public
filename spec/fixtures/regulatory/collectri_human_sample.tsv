@@ -1,0 +1,7 @@
+source	target	source_genesymbol	target_genesymbol	is_directed	is_stimulation	is_inhibition	consensus_direction	consensus_stimulation	consensus_inhibition	sources	references	extra_attrs	ncbi_tax_id_source	ncbi_tax_id_target
+P04637	P38936	TP53	CDKN1A	True	True	False	True	True	False	CollecTRI;TRRUST	CollecTRI:111;CollecTRI2:222;TRRUST:333	{"CollecTRI_sign_decision": "PMID"}	9606	9606
+COMPLEX:P05412_P01100	P03956	JUN_FOS	MMP1	True	True	False	True	True	False	CollecTRI	CollecTRI:444	{"CollecTRI_sign_decision": "PMID"}	9606	9606
+P05412	P03956	JUN	MMP1	True	True	False	True	True	False	CollecTRI	CollecTRI2:555	{"CollecTRI_sign_decision": "default activation"}	9606	9606
+P01106	O14746	MYC	TERT	True	True	False	True	True	False	CollecTRI	CollecTRI:666	{"CollecTRI_sign_decision": "default activation"}	9606	9606
+Q01094	P24864	E2F1	CCNE1	True	True	True	True	True	True	CollecTRI;SIGNOR	CollecTRI:777;CollecTRI:778	{"CollecTRI_sign_decision": "PMID"}	9606	9606
+P08047	P04406	SP1	GAPDH	True	True	False	True	True	False	CollecTRI		{"CollecTRI_sign_decision": "regulon"}	9606	9606

@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "kind": "pilot",
+  "title": "Three fungal assemblies: pipeline pilot",
+  "assemblies": [
+    {
+      "accession": "GCF_000146045.2",
+      "role": "reference",
+      "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000146045.2/",
+      "annotation_release": "SGD R64-5-1; 2026-07-10",
+      "taxonomy": {
+        "species": "Saccharomyces cerevisiae",
+        "genus": "Saccharomyces",
+        "family": "Saccharomycetaceae"
+      },
+      "files": {
+        "fasta": {
+          "path": "../../../data/benchmarks/corpus/GCF_000146045.2/genomic.fna",
+          "sha256": "fe42735d3e6242f8c40b457a232940e34ef15eb4502717e54a34ed118face4c1"
+        },
+        "gff": {
+          "path": "../../../data/benchmarks/corpus/GCF_000146045.2/genomic.gff",
+          "sha256": "228ea6918fc034e80a34f87d30729c0a8caeb019861baef7d14878324a0d7b8c"
+        },
+        "proteins": {
+          "path": "../../../data/benchmarks/corpus/GCF_000146045.2/protein.faa",
+          "sha256": "a376bcbd87c6caa8c0d81c2b1feb2d04246b438023bab3ced3821a61db718aac"
+        }
+      },
+      "transfer_references": [],
+      "paired_accession": "GCA_000146045.2",
+      "assembly_level": "Complete Genome"
+    },
+    {
+      "accession": "GCF_000150505.1",
+      "role": "reference",
+      "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000150505.1/",
+      "annotation_release": "Annotation submitted by Broad Institute; 2023-12-29",
+      "taxonomy": {
+        "species": "Schizosaccharomyces octosporus",
+        "genus": "Schizosaccharomyces",
+        "family": "Schizosaccharomycetaceae"
+      },
+      "files": {
+        "fasta": {
+          "path": "../../../data/benchmarks/corpus/GCF_000150505.1/genomic.fna",
+          "sha256": "2f9aa9bf94417f2d2b5ded8962a6c893fbc3d2281a7b88c47980b537d08b2b28"
+        },
+        "gff": {
+          "path": "../../../data/benchmarks/corpus/GCF_000150505.1/genomic.gff",
+          "sha256": "d415eb686b4837b268aa1aaf8b2a9ff40dcd7d4515d0b37ff9da33fdd15d90db"
+        },
+        "proteins": {
+          "path": "../../../data/benchmarks/corpus/GCF_000150505.1/protein.faa",
+          "sha256": "4e2cf436b97e43ec1d816ca17cbb447a58f17d31cd4591e543c45208ca440696"
+        }
+      },
+      "transfer_references": [],
+      "paired_accession": "GCA_000150505.2",
+      "assembly_level": "Scaffold"
+    },
+    {
+      "accession": "GCF_000002945.2",
+      "role": "query",
+      "source_url": "https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000002945.2/",
+      "annotation_release": "Annotation submitted by PomBase; 2024-08-16",
+      "taxonomy": {
+        "species": "Schizosaccharomyces pombe",
+        "genus": "Schizosaccharomyces",
+        "family": "Schizosaccharomycetaceae"
+      },
+      "files": {
+        "fasta": {
+          "path": "../../../data/benchmarks/corpus/GCF_000002945.2/genomic.fna",
+          "sha256": "fc3a90996a09d653880aea616e235c878a3224eb678f9d5f099b9d4821b29762"
+        },
+        "gff": {
+          "path": "../../../data/benchmarks/corpus/GCF_000002945.2/genomic.gff",
+          "sha256": "97ef0f5f89be5ac1bd117b0cf65abcadaf142b51f8c49be23515633157f5851c"
+        },
+        "proteins": {
+          "path": "../../../data/benchmarks/corpus/GCF_000002945.2/protein.faa",
+          "sha256": "2b218e539506460bc254fc0a285fca08a46998088a4abd1dbe95b855ca4cee57"
+        }
+      },
+      "transfer_references": [
+        "GCF_000150505.1"
+      ],
+      "paired_accession": "GCA_000002945.3",
+      "assembly_level": "Chromosome"
+    }
+  ],
+  "limitations": [
+    "Only two candidate references and one query; top-5 cannot establish ranking accuracy.",
+    "The octosporus reference is scaffold-level and the query is chromosome-level; this is an operator pilot, not the proposed 30-genome held-out RefSeq study."
+  ]
+}

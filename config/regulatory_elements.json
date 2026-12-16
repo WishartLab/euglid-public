@@ -1,0 +1,62 @@
+{
+  "assembly": "GRCh38",
+  "accessions": [
+    "GCF_000001405.40"
+  ],
+  "source_snapshot": "2026-09-25",
+  "element_count": 2348854,
+  "sources": [
+    {
+      "id": "registry",
+      "label": "ENCODE4 integrated registry",
+      "kind": "integrated",
+      "url": "https://hgdownload.gi.ucsc.edu/gbdb/hg38/encode4/ccre/encodeCcreRegistry.bb",
+      "sha256": "b510ae8bf79f80aed52eaa256226c35c21ed3dbe1e30b60b6c20492e2df10cc3"
+    },
+    {
+      "id": "liver",
+      "label": "Right lobe of liver, female adult (53 years)",
+      "kind": "tissue",
+      "organ": "liver",
+      "donor": "ENCDO793LXB",
+      "url": "https://hgdownload.gi.ucsc.edu/gbdb/hg38/encode4/ccre/coreCollection/ENCFF020EPF_ENCFF917LFF_ENCFF764VSN_ENCFF005YBS.bb",
+      "assays": {
+        "DNase": "ENCFF020EPF",
+        "H3K4me3": "ENCFF917LFF",
+        "H3K27ac": "ENCFF764VSN",
+        "CTCF": "ENCFF005YBS"
+      },
+      "sha256": "5a68f562f41c59b59be907cf80dabd3a3c83cfafc218b44e8c75e8ebcfb6af95"
+    },
+    {
+      "id": "gm12878",
+      "label": "GM12878",
+      "kind": "cell_line",
+      "organ": "blood",
+      "donor": "ENCDO000AAK",
+      "url": "https://hgdownload.gi.ucsc.edu/gbdb/hg38/encode4/ccre/coreCollection/ENCFF428XFI_ENCFF280PUF_ENCFF469WVA_ENCFF644EEX.bb",
+      "assays": {
+        "DNase": "ENCFF428XFI",
+        "H3K4me3": "ENCFF280PUF",
+        "H3K27ac": "ENCFF469WVA",
+        "CTCF": "ENCFF644EEX"
+      },
+      "sha256": "b806c4513f4468e6a0d4d68e37cb799948d0e4da6efb6ec11ed722dac5b4740b"
+    },
+    {
+      "id": "k562",
+      "label": "K562",
+      "kind": "cell_line",
+      "organ": "blood",
+      "donor": "ENCDO000AAD",
+      "url": "https://hgdownload.gi.ucsc.edu/gbdb/hg38/encode4/ccre/coreCollection/ENCFF414OGC_ENCFF806YEZ_ENCFF849TDM_ENCFF736UDR.bb",
+      "assays": {
+        "DNase": "ENCFF414OGC",
+        "H3K4me3": "ENCFF806YEZ",
+        "H3K27ac": "ENCFF849TDM",
+        "CTCF": "ENCFF736UDR"
+      },
+      "sha256": "7d08d0d1308bb7735e6b79f2ccdd73d8d63e7e60283c028fb0c5458ae29b8b4b"
+    }
+  ]
+}

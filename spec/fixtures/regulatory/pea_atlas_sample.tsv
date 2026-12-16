@@ -1,0 +1,4 @@
+tf_gene_id	target_gene_id	tf_v1a	target_v1a	tf_family	mutual_rank	mutual_rank_centred	pearson_r	pearson_r_centred
+127123272	127128740	Psat1g083200	Psat3g204880	LBD	1.0	1.0	0.922	0.893
+127134038	127073705	Psat1g126560	Psat4g046280	MIKC_MADS	1.0	1.41	0.791	0.825
+

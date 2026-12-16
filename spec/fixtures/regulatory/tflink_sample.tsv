@@ -1,0 +1,4 @@
+UniprotID.TF	UniprotID.Target	Name.TF	Name.Target	GeneID.TF	GeneID.Target	Detection.method	PubmedID	Source.database
+P04637	P38936	TP53	CDKN1A	7157	1026	chromatin immunoprecipitation assay; reporter gene assay	8242752;9192633	TRRUST;ORegAnno
+P10275	P28324	AR	ELK4	367	2005	repression assay	22139423	HTRIdb
+P03372	-	ESR1		2099		luciferase reporter assay	18981479	TRRUST

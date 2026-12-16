@@ -1,0 +1,146 @@
+{
+  "run_id": 0,
+  "assembly": "GCF_000001405.40",
+  "loci": [
+    {
+      "key": 1,
+      "chrom": "chr1",
+      "pos": 6485330,
+      "ref": "A",
+      "alt": "T"
+    },
+    {
+      "key": 2,
+      "chrom": "chr1",
+      "pos": 16024780,
+      "ref": "A",
+      "alt": "G"
+    },
+    {
+      "key": 3,
+      "chrom": "chr1",
+      "pos": 16991787,
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "key": 4,
+      "chrom": "chr1",
+      "pos": 21884683,
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "key": 5,
+      "chrom": "chr1",
+      "pos": 49836955,
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "key": 6,
+      "chrom": "chr2",
+      "pos": 11602441,
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "key": 7,
+      "chrom": "chr2",
+      "pos": 12740513,
+      "ref": "C",
+      "alt": "A"
+    },
+    {
+      "key": 8,
+      "chrom": "chr2",
+      "pos": 13537566,
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "key": 9,
+      "chrom": "chr2",
+      "pos": 17931206,
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "key": 10,
+      "chrom": "chr2",
+      "pos": 20667362,
+      "ref": "G",
+      "alt": "GGGCGGCGGC"
+    },
+    {
+      "key": 11,
+      "chrom": "chr3",
+      "pos": 38002542,
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "key": 12,
+      "chrom": "chr3",
+      "pos": 44499299,
+      "ref": "TTC",
+      "alt": "T"
+    },
+    {
+      "key": 13,
+      "chrom": "chr5",
+      "pos": 149832947,
+      "ref": "C",
+      "alt": "A"
+    },
+    {
+      "key": 14,
+      "chrom": "chr22",
+      "pos": 44190606,
+      "ref": "G",
+      "alt": "A"
+    },
+    {
+      "key": 15,
+      "chrom": "chr22",
+      "pos": 41969678,
+      "ref": "G",
+      "alt": "GT"
+    },
+    {
+      "key": 16,
+      "chrom": "chr22",
+      "pos": 46620567,
+      "ref": "T",
+      "alt": "TAGGGGGC"
+    },
+    {
+      "key": 17,
+      "chrom": "chr2",
+      "pos": 20667362,
+      "ref": "G",
+      "alt": "GGGCGGCGGCGGCGGCGGC"
+    },
+    {
+      "key": 18,
+      "chrom": "chr2",
+      "pos": 119862630,
+      "ref": "C",
+      "alt": "T"
+    },
+    {
+      "key": 19,
+      "chrom": "chr1",
+      "pos": 11789415,
+      "ref": "G",
+      "alt": "C"
+    },
+    {
+      "key": 20,
+      "chrom": "chr10",
+      "pos": 35605632,
+      "ref": "G",
+      "alt": "A"
+    }
+  ]
+}

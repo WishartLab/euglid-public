@@ -1,0 +1,4 @@
+UniprotID.TF	UniprotID.Target	NCBI.GeneID.TF	NCBI.GeneID.Target	Name.TF	Name.Target	Detection.method	PubmedID	Organism	Source.database	Small-scale.evidence	TF.TFLink.ortho	TF.nonTFLink.ortho	Target.TFLink.ortho	Target.nonTFLink.ortho
+Q6P0E1	Q7ZVY2	30122	393728	sox2	agk	chromatin immunoprecipitation assay	27924024	Danio rerio	GTRD	No	-	-	-	-
+Q6P0E1	Q6DGY4	30122	436830	sox2	slc25a46	chromatin immunoprecipitation assay	27924024;29140464	Danio rerio	GTRD;ORegAnno	No	-	-	-	-
+P51571	Q7ZVY2	30481	393728	gata1a	agk	chromatin immunoprecipitation assay	27924024	Danio rerio	GTRD	Yes	-	-	-	-

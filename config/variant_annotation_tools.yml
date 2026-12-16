@@ -1,0 +1,103 @@
+# Which annotation tools apply to which reference genomes in the other-eukaryote
+# VCF pipeline (docs/VARIANT_PIPELINE.md, "Which tools apply to which genomes").
+# Read by VariantAnnotationTools; `rake variants:references:tool_plan` prints,
+# for every complete non-human genome, which of these would apply and why the
+# rest would not. Nothing here starts a tool.
+#
+#   status      in_pipeline: the bioservice runs it today.
+#               planned: listed for the report only. A planned tool never runs.
+#   required    true: the job fails when the tool fails.
+#               false: the job finishes without it, and the result records the
+#               tool as not run, with the reason.
+#   applies_to  all, or any of these (a genome matching one qualifies):
+#                 groups     TaxonGroups::GROUPS keys
+#                 taxa       NCBI taxon names, matched at any rank of the genome's lineage
+#                 taxon_ids  the genome's own NCBI taxid (genomes.organism_id), which is
+#                            the strain's where NCBI files the assembly under a strain
+#   needs       what only a built bundle can answer:
+#                 eva_release     EVA publishes a release for the paired GenBank assembly
+#                 protein_coding  the bundle's annotation has protein-coding transcripts
+#   source      where the tool or its data comes from, for the reviewer
+
+tools:
+  normalization:
+    name: bcftools norm
+    purpose: Split, left-align and check every allele against the bundle's reference FASTA
+    status: in_pipeline
+    required: true
+    applies_to: all
+    source: https://samtools.github.io/bcftools/
+
+  snpeff:
+    name: SnpEff
+    purpose: Transcript consequences against the bundle's own annotation
+    status: in_pipeline
+    required: true
+    applies_to: all
+    source: https://pcingola.github.io/SnpEff/
+
+  eva:
+    name: EVA known variants
+    purpose: rs IDs of variants already reported to the European Variation Archive, added by SnpSift
+    status: in_pipeline
+    required: false
+    applies_to: all
+    needs: [eva_release]
+    source: https://www.ebi.ac.uk/eva/
+
+  sift4g:
+    name: SIFT 4G
+    purpose: Whether a missense change is tolerated, from a database built on the bundle's own proteins
+    status: planned
+    required: false
+    applies_to: all
+    needs: [protein_coding]
+    source: https://doi.org/10.1038/nprot.2015.123
+
+  protein_language_model:
+    name: Protein language model (VESPA or ESM)
+    purpose: Missense effect scores from the protein sequence alone, without an alignment
+    status: planned
+    required: false
+    applies_to: all
+    needs: [protein_coding]
+    source: https://doi.org/10.1007/s00439-021-02411-y
+
+  plantcaduceus:
+    name: PlantCaduceus
+    purpose: DNA language model scores for coding and non-coding variants; trained on 16 flowering-plant genomes
+    status: planned
+    required: false
+    applies_to:
+      taxa: [Magnoliopsida]
+    source: https://github.com/plantcad/plantcad
+
+  gpn_brassicales:
+    name: GPN (gpn-brassicales)
+    purpose: DNA language model scores; trained on Arabidopsis thaliana and seven other Brassicales
+    status: planned
+    required: false
+    applies_to:
+      taxa: [Brassicales]
+    source: https://huggingface.co/songlab/gpn-brassicales
+
+  aragwas:
+    name: AraGWAS Catalog
+    purpose: Published SNP-trait associations from GWAS on the 1001 Genomes accessions
+    status: planned
+    required: false
+    applies_to:
+      taxon_ids: [3702]  # Arabidopsis thaliana
+    source: https://aragwas.1001genomes.org
+
+  alliance:
+    name: Alliance of Genome Resources
+    purpose: Curated alleles, phenotypes and disease models for each gene of the model organisms it covers
+    status: planned
+    required: false
+    applies_to:
+      # Mus musculus, Rattus norvegicus, Danio rerio, Drosophila melanogaster,
+      # Caenorhabditis elegans, Saccharomyces cerevisiae S288C, Xenopus laevis,
+      # Xenopus tropicalis (the human genome takes the human workbench).
+      taxon_ids: [10090, 10116, 7955, 7227, 6239, 559292, 8355, 8364]
+    source: https://www.alliancegenome.org

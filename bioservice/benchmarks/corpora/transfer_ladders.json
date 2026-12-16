@@ -1,0 +1,692 @@
+{
+ "title": "Annotation transfer across divergence: nine leave-one-out ladders and four same-species pairs",
+ "selection": "Each ladder's query is a complete RefSeq reference in EUGLID's catalogue. Each rung is the catalogue reference with the highest protein-sketch containment once the query's species, genus, family, order or class is left out (identification run of 26 October 2026), excluding partial builds (under 40% of their family's median size) and references over 1.5 Gb or 1.6x the query. A rung that repeats the previous one is listed once, at the narrower level. Approved by the project lead on 12 November 2026.",
+ "ladders": [
+  {
+   "query": "GCF_000146045.2",
+   "name": "Saccharomyces cerevisiae S288C",
+   "helixer_lineage": "fungi",
+   "rungs": [
+    {
+     "reference": "GCF_002079055.1",
+     "name": "Saccharomyces paradoxus",
+     "left_out": "species"
+    },
+    {
+     "reference": "GCF_000243375.1",
+     "name": "Torulaspora delbrueckii",
+     "left_out": "genus"
+    },
+    {
+     "reference": "GCF_020623625.1",
+     "name": "Saccharomycodes ludwigii",
+     "left_out": "family"
+    },
+    {
+     "reference": "GCF_000027005.1",
+     "name": "Komagataella phaffii GS115",
+     "left_out": "class"
+    }
+   ]
+  },
+  {
+   "query": "GCF_000001215.4",
+   "name": "Drosophila melanogaster",
+   "helixer_lineage": "invertebrate",
+   "rungs": [
+    {
+     "reference": "GCF_016746395.2",
+     "name": "Drosophila simulans",
+     "left_out": "species"
+    },
+    {
+     "reference": "GCF_958450345.1",
+     "name": "Calliphora vicina",
+     "left_out": "genus"
+    },
+    {
+     "reference": "GCF_031307605.1",
+     "name": "Tribolium castaneum",
+     "left_out": "order"
+    },
+    {
+     "reference": "GCF_022539665.2",
+     "name": "Daphnia carinata",
+     "left_out": "class"
+    }
+   ]
+  },
+  {
+   "query": "GCF_000001735.4",
+   "name": "Arabidopsis thaliana",
+   "helixer_lineage": "land_plant",
+   "rungs": [
+    {
+     "reference": "GCF_030686135.1",
+     "name": "Camelina sativa",
+     "left_out": "species"
+    },
+    {
+     "reference": "GCF_054855325.1",
+     "name": "Carica papaya",
+     "left_out": "family"
+    },
+    {
+     "reference": "GCF_019578655.1",
+     "name": "Ricinus communis",
+     "left_out": "order"
+    },
+    {
+     "reference": "GCF_000002425.5",
+     "name": "Physcomitrium patens",
+     "left_out": "class"
+    }
+   ]
+  },
+  {
+   "query": "GCF_034140825.1",
+   "name": "Oryza sativa Japonica Group",
+   "helixer_lineage": "land_plant",
+   "rungs": [
+    {
+     "reference": "GCF_000147395.1",
+     "name": "Oryza glaberrima",
+     "left_out": "species"
+    },
+    {
+     "reference": "GCF_958298935.1",
+     "name": "Phragmites australis",
+     "left_out": "genus"
+    },
+    {
+     "reference": "GCF_019914945.1",
+     "name": "Typha latifolia",
+     "left_out": "family"
+    },
+    {
+     "reference": "GCF_054393675.1",
+     "name": "Phoenix dactylifera",
+     "left_out": "order"
+    },
+    {
+     "reference": "GCF_000002425.5",
+     "name": "Physcomitrium patens",
+     "left_out": "class"
+    }
+   ]
+  },
+  {
+   "query": "GCF_052040795.2",
+   "name": "Danio rerio",
+   "helixer_lineage": "vertebrate",
+   "rungs": [
+    {
+     "reference": "GCF_903798145.1",
+     "name": "Danio aesculapii",
+     "left_out": "species"
+    },
+    {
+     "reference": "GCF_019924925.1",
+     "name": "Ctenopharyngodon idella",
+     "left_out": "genus"
+    },
+    {
+     "reference": "GCF_030463535.1",
+     "name": "Salminus brasiliensis",
+     "left_out": "order"
+    },
+    {
+     "reference": "GCF_951394365.1",
+     "name": "Tetrao urogallus",
+     "left_out": "class"
+    }
+   ]
+  },
+  {
+   "query": "GCF_016699485.2",
+   "name": "Gallus gallus",
+   "helixer_lineage": "vertebrate",
+   "rungs": [
+    {
+     "reference": "GCF_951394365.1",
+     "name": "Tetrao urogallus",
+     "left_out": "species"
+    },
+    {
+     "reference": "GCF_002078875.1",
+     "name": "Numida meleagris",
+     "left_out": "family"
+    },
+    {
+     "reference": "GCF_009819795.1",
+     "name": "Aythya fuligula",
+     "left_out": "order"
+    },
+    {
+     "reference": "GCF_027172205.1",
+     "name": "Podarcis raffonei",
+     "left_out": "class"
+    }
+   ]
+  },
+  {
+   "query": "GCF_000002985.6",
+   "name": "Caenorhabditis elegans",
+   "helixer_lineage": "invertebrate",
+   "rungs": [
+    {
+     "reference": "GCF_010183535.1",
+     "name": "Caenorhabditis remanei",
+     "left_out": "species"
+    },
+    {
+     "reference": "GCF_031761385.1",
+     "name": "Necator americanus",
+     "left_out": "genus"
+    },
+    {
+     "reference": "GCF_014466175.1",
+     "name": "Vespula pensylvanica",
+     "left_out": "order"
+    }
+   ]
+  },
+  {
+   "query": "GCF_000002765.6",
+   "name": "Plasmodium falciparum 3D7",
+   "helixer_lineage": null,
+   "rungs": [
+    {
+     "reference": "GCF_001601855.1",
+     "name": "Plasmodium reichenowi",
+     "left_out": "species"
+    },
+    {
+     "reference": "GCF_000691945.2",
+     "name": "Babesia microti strain RI",
+     "left_out": "genus"
+    },
+    {
+     "reference": "GCF_000006565.2",
+     "name": "Toxoplasma gondii ME49",
+     "left_out": "class"
+    }
+   ]
+  },
+  {
+   "query": "GCF_000001635.27",
+   "name": "Mus musculus",
+   "helixer_lineage": "vertebrate",
+   "rungs": [
+    {
+     "reference": "GCF_900095145.1",
+     "name": "Mus pahari",
+     "left_out": "species"
+    },
+    {
+     "reference": "GCF_011762505.2",
+     "name": "Arvicanthis niloticus",
+     "left_out": "genus"
+    },
+    {
+     "reference": "GCF_949786415.1",
+     "name": "Peromyscus eremicus",
+     "left_out": "family"
+    },
+    {
+     "reference": "GCF_041146395.1",
+     "name": "Eulemur rufifrons",
+     "left_out": "order"
+    },
+    {
+     "reference": "GCF_018139145.2",
+     "name": "Gymnogyps californianus",
+     "left_out": "class"
+    }
+   ]
+  }
+ ],
+ "same_species": [
+  {
+   "query": "GCA_002571405.2",
+   "reference": "GCF_000146045.2"
+  },
+  {
+   "query": "GCA_045517165.1",
+   "reference": "GCF_000146045.2"
+  },
+  {
+   "query": "GCA_001651475.1",
+   "reference": "GCF_000001735.4"
+  },
+  {
+   "query": "GCA_051989455.1",
+   "reference": "GCF_000001735.4"
+  }
+ ],
+ "taxonomy": {
+  "GCF_000001215.4": {
+   "kingdom": "Metazoa",
+   "phylum": "Arthropoda",
+   "class": "Insecta",
+   "order": "Diptera",
+   "family": "Drosophilidae",
+   "genus": "Drosophila",
+   "species": "Drosophila melanogaster"
+  },
+  "GCF_000001635.27": {
+   "kingdom": "Metazoa",
+   "phylum": "Chordata",
+   "class": "Mammalia",
+   "order": "Rodentia",
+   "family": "Muridae",
+   "genus": "Mus",
+   "species": "Mus musculus"
+  },
+  "GCF_000001735.4": {
+   "kingdom": "Viridiplantae",
+   "phylum": "Streptophyta",
+   "class": "Magnoliopsida",
+   "order": "Brassicales",
+   "family": "Brassicaceae",
+   "genus": "Arabidopsis",
+   "species": "Arabidopsis thaliana"
+  },
+  "GCF_000002425.5": {
+   "kingdom": "Viridiplantae",
+   "phylum": "Streptophyta",
+   "class": "Bryopsida",
+   "order": "Funariales",
+   "family": "Funariaceae",
+   "genus": "Physcomitrium",
+   "species": "Physcomitrium patens"
+  },
+  "GCF_000002765.6": {
+   "kingdom": null,
+   "phylum": "Apicomplexa",
+   "class": "Aconoidasida",
+   "order": "Haemosporida",
+   "family": "Plasmodiidae",
+   "genus": "Plasmodium",
+   "species": "Plasmodium falciparum 3D7"
+  },
+  "GCF_000002985.6": {
+   "kingdom": "Metazoa",
+   "phylum": "Nematoda",
+   "class": "Chromadorea",
+   "order": "Rhabditida",
+   "family": "Rhabditidae",
+   "genus": "Caenorhabditis",
+   "species": "Caenorhabditis elegans"
+  },
+  "GCF_000006565.2": {
+   "kingdom": null,
+   "phylum": "Apicomplexa",
+   "class": "Conoidasida",
+   "order": "Eucoccidiorida",
+   "family": "Sarcocystidae",
+   "genus": "Toxoplasma",
+   "species": "Toxoplasma gondii ME49"
+  },
+  "GCF_000027005.1": {
+   "kingdom": "Fungi",
+   "phylum": "Ascomycota",
+   "class": "Pichiomycetes",
+   "order": "Pichiales",
+   "family": "Pichiaceae",
+   "genus": "Komagataella",
+   "species": "Komagataella phaffii GS115"
+  },
+  "GCF_000146045.2": {
+   "kingdom": "Fungi",
+   "phylum": "Ascomycota",
+   "class": "Saccharomycetes",
+   "order": "Saccharomycetales",
+   "family": "Saccharomycetaceae",
+   "genus": "Saccharomyces",
+   "species": "Saccharomyces cerevisiae S288C"
+  },
+  "GCF_000147395.1": {
+   "kingdom": "Viridiplantae",
+   "phylum": "Streptophyta",
+   "class": "Magnoliopsida",
+   "order": "Poales",
+   "family": "Poaceae",
+   "genus": "Oryza",
+   "species": "Oryza glaberrima"
+  },
+  "GCF_000243375.1": {
+   "kingdom": "Fungi",
+   "phylum": "Ascomycota",
+   "class": "Saccharomycetes",
+   "order": "Saccharomycetales",
+   "family": "Saccharomycetaceae",
+   "genus": "Torulaspora",
+   "species": "Torulaspora delbrueckii"
+  },
+  "GCF_000691945.2": {
+   "kingdom": null,
+   "phylum": "Apicomplexa",
+   "class": "Aconoidasida",
+   "order": "Piroplasmida",
+   "family": "Babesiidae",
+   "genus": "Babesia",
+   "species": "Babesia microti strain RI"
+  },
+  "GCF_001601855.1": {
+   "kingdom": null,
+   "phylum": "Apicomplexa",
+   "class": "Aconoidasida",
+   "order": "Haemosporida",
+   "family": "Plasmodiidae",
+   "genus": "Plasmodium",
+   "species": "Plasmodium reichenowi"
+  },
+  "GCF_002078875.1": {
+   "kingdom": "Metazoa",
+   "phylum": "Chordata",
+   "class": "Aves",
+   "order": "Galliformes",
+   "family": "Numididae",
+   "genus": "Numida",
+   "species": "Numida meleagris"
+  },
+  "GCF_002079055.1": {
+   "kingdom": "Fungi",
+   "phylum": "Ascomycota",
+   "class": "Saccharomycetes",
+   "order": "Saccharomycetales",
+   "family": "Saccharomycetaceae",
+   "genus": "Saccharomyces",
+   "species": "Saccharomyces paradoxus"
+  },
+  "GCF_009819795.1": {
+   "kingdom": "Metazoa",
+   "phylum": "Chordata",
+   "class": "Aves",
+   "order": "Anseriformes",
+   "family": "Anatidae",
+   "genus": "Aythya",
+   "species": "Aythya fuligula"
+  },
+  "GCF_010183535.1": {
+   "kingdom": "Metazoa",
+   "phylum": "Nematoda",
+   "class": "Chromadorea",
+   "order": "Rhabditida",
+   "family": "Rhabditidae",
+   "genus": "Caenorhabditis",
+   "species": "Caenorhabditis remanei"
+  },
+  "GCF_011762505.2": {
+   "kingdom": "Metazoa",
+   "phylum": "Chordata",
+   "class": "Mammalia",
+   "order": "Rodentia",
+   "family": "Muridae",
+   "genus": "Arvicanthis",
+   "species": "Arvicanthis niloticus"
+  },
+  "GCF_014466175.1": {
+   "kingdom": "Metazoa",
+   "phylum": "Arthropoda",
+   "class": "Insecta",
+   "order": "Hymenoptera",
+   "family": "Vespidae",
+   "genus": "Vespula",
+   "species": "Vespula pensylvanica"
+  },
+  "GCF_016699485.2": {
+   "kingdom": "Metazoa",
+   "phylum": "Chordata",
+   "class": "Aves",
+   "order": "Galliformes",
+   "family": "Phasianidae",
+   "genus": "Gallus",
+   "species": "Gallus gallus"
+  },
+  "GCF_016746395.2": {
+   "kingdom": "Metazoa",
+   "phylum": "Arthropoda",
+   "class": "Insecta",
+   "order": "Diptera",
+   "family": "Drosophilidae",
+   "genus": "Drosophila",
+   "species": "Drosophila simulans"
+  },
+  "GCF_018139145.2": {
+   "kingdom": "Metazoa",
+   "phylum": "Chordata",
+   "class": "Aves",
+   "order": "Accipitriformes",
+   "family": "Cathartidae",
+   "genus": "Gymnogyps",
+   "species": "Gymnogyps californianus"
+  },
+  "GCF_019578655.1": {
+   "kingdom": "Viridiplantae",
+   "phylum": "Streptophyta",
+   "class": "Magnoliopsida",
+   "order": "Malpighiales",
+   "family": "Euphorbiaceae",
+   "genus": "Ricinus",
+   "species": "Ricinus communis"
+  },
+  "GCF_019914945.1": {
+   "kingdom": "Viridiplantae",
+   "phylum": "Streptophyta",
+   "class": "Magnoliopsida",
+   "order": "Poales",
+   "family": "Typhaceae",
+   "genus": "Typha",
+   "species": "Typha latifolia"
+  },
+  "GCF_019924925.1": {
+   "kingdom": "Metazoa",
+   "phylum": "Chordata",
+   "class": "Actinopteri",
+   "order": "Cypriniformes",
+   "family": "Xenocyprididae",
+   "genus": "Ctenopharyngodon",
+   "species": "Ctenopharyngodon idella"
+  },
+  "GCF_020623625.1": {
+   "kingdom": "Fungi",
+   "phylum": "Ascomycota",
+   "class": "Saccharomycetes",
+   "order": "Saccharomycodales",
+   "family": "Saccharomycodaceae",
+   "genus": "Saccharomycodes",
+   "species": "Saccharomycodes ludwigii"
+  },
+  "GCF_022539665.2": {
+   "kingdom": "Metazoa",
+   "phylum": "Arthropoda",
+   "class": "Branchiopoda",
+   "order": "Diplostraca",
+   "family": "Daphniidae",
+   "genus": "Daphnia",
+   "species": "Daphnia carinata"
+  },
+  "GCF_027172205.1": {
+   "kingdom": "Metazoa",
+   "phylum": "Chordata",
+   "class": "Lepidosauria",
+   "order": "Squamata",
+   "family": "Lacertidae",
+   "genus": "Podarcis",
+   "species": "Podarcis raffonei"
+  },
+  "GCF_030463535.1": {
+   "kingdom": "Metazoa",
+   "phylum": "Chordata",
+   "class": "Actinopteri",
+   "order": "Characiformes",
+   "family": "Bryconidae",
+   "genus": "Salminus",
+   "species": "Salminus brasiliensis"
+  },
+  "GCF_030686135.1": {
+   "kingdom": "Viridiplantae",
+   "phylum": "Streptophyta",
+   "class": "Magnoliopsida",
+   "order": "Brassicales",
+   "family": "Brassicaceae",
+   "genus": "Camelina",
+   "species": "Camelina sativa"
+  },
+  "GCF_031307605.1": {
+   "kingdom": "Metazoa",
+   "phylum": "Arthropoda",
+   "class": "Insecta",
+   "order": "Coleoptera",
+   "family": "Tenebrionidae",
+   "genus": "Tribolium",
+   "species": "Tribolium castaneum"
+  },
+  "GCF_031761385.1": {
+   "kingdom": "Metazoa",
+   "phylum": "Nematoda",
+   "class": "Chromadorea",
+   "order": "Rhabditida",
+   "family": "Ancylostomatidae",
+   "genus": "Necator",
+   "species": "Necator americanus"
+  },
+  "GCF_034140825.1": {
+   "kingdom": "Viridiplantae",
+   "phylum": "Streptophyta",
+   "class": "Magnoliopsida",
+   "order": "Poales",
+   "family": "Poaceae",
+   "genus": "Oryza",
+   "species": "Oryza sativa Japonica Group"
+  },
+  "GCF_041146395.1": {
+   "kingdom": "Metazoa",
+   "phylum": "Chordata",
+   "class": "Mammalia",
+   "order": "Primates",
+   "family": "Lemuridae",
+   "genus": "Eulemur",
+   "species": "Eulemur rufifrons"
+  },
+  "GCF_052040795.2": {
+   "kingdom": "Metazoa",
+   "phylum": "Chordata",
+   "class": "Actinopteri",
+   "order": "Cypriniformes",
+   "family": "Danionidae",
+   "genus": "Danio",
+   "species": "Danio rerio"
+  },
+  "GCF_054393675.1": {
+   "kingdom": "Viridiplantae",
+   "phylum": "Streptophyta",
+   "class": "Magnoliopsida",
+   "order": "Arecales",
+   "family": "Arecaceae",
+   "genus": "Phoenix",
+   "species": "Phoenix dactylifera"
+  },
+  "GCF_054855325.1": {
+   "kingdom": "Viridiplantae",
+   "phylum": "Streptophyta",
+   "class": "Magnoliopsida",
+   "order": "Brassicales",
+   "family": "Caricaceae",
+   "genus": "Carica",
+   "species": "Carica papaya"
+  },
+  "GCF_900095145.1": {
+   "kingdom": "Metazoa",
+   "phylum": "Chordata",
+   "class": "Mammalia",
+   "order": "Rodentia",
+   "family": "Muridae",
+   "genus": "Mus",
+   "species": "Mus pahari"
+  },
+  "GCF_903798145.1": {
+   "kingdom": "Metazoa",
+   "phylum": "Chordata",
+   "class": "Actinopteri",
+   "order": "Cypriniformes",
+   "family": "Danionidae",
+   "genus": "Danio",
+   "species": "Danio aesculapii"
+  },
+  "GCF_949786415.1": {
+   "kingdom": "Metazoa",
+   "phylum": "Chordata",
+   "class": "Mammalia",
+   "order": "Rodentia",
+   "family": "Cricetidae",
+   "genus": "Peromyscus",
+   "species": "Peromyscus eremicus"
+  },
+  "GCF_951394365.1": {
+   "kingdom": "Metazoa",
+   "phylum": "Chordata",
+   "class": "Aves",
+   "order": "Galliformes",
+   "family": "Phasianidae",
+   "genus": "Tetrao",
+   "species": "Tetrao urogallus"
+  },
+  "GCF_958298935.1": {
+   "kingdom": "Viridiplantae",
+   "phylum": "Streptophyta",
+   "class": "Magnoliopsida",
+   "order": "Poales",
+   "family": "Poaceae",
+   "genus": "Phragmites",
+   "species": "Phragmites australis"
+  },
+  "GCF_958450345.1": {
+   "kingdom": "Metazoa",
+   "phylum": "Arthropoda",
+   "class": "Insecta",
+   "order": "Diptera",
+   "family": "Calliphoridae",
+   "genus": "Calliphora",
+   "species": "Calliphora vicina"
+  },
+  "GCA_002571405.2": {
+   "kingdom": "Fungi",
+   "phylum": "Ascomycota",
+   "class": "Saccharomycetes",
+   "order": "Saccharomycetales",
+   "family": "Saccharomycetaceae",
+   "genus": "Saccharomyces",
+   "species": "Saccharomyces cerevisiae S288C"
+  },
+  "GCA_045517165.1": {
+   "kingdom": "Fungi",
+   "phylum": "Ascomycota",
+   "class": "Saccharomycetes",
+   "order": "Saccharomycetales",
+   "family": "Saccharomycetaceae",
+   "genus": "Saccharomyces",
+   "species": "Saccharomyces cerevisiae S288C"
+  },
+  "GCA_001651475.1": {
+   "kingdom": "Viridiplantae",
+   "phylum": "Streptophyta",
+   "class": "Magnoliopsida",
+   "order": "Brassicales",
+   "family": "Brassicaceae",
+   "genus": "Arabidopsis",
+   "species": "Arabidopsis thaliana"
+  },
+  "GCA_051989455.1": {
+   "kingdom": "Viridiplantae",
+   "phylum": "Streptophyta",
+   "class": "Magnoliopsida",
+   "order": "Brassicales",
+   "family": "Brassicaceae",
+   "genus": "Arabidopsis",
+   "species": "Arabidopsis thaliana"
+  }
+ }
+}

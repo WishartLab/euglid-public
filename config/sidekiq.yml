@@ -1,0 +1,15 @@
+---
+# Preserve at least two interactive worker threads even if an environment
+# accidentally configures concurrency=1. Whole-genome variant annotation is
+# served by its own bounded capsule in config/initializers/sidekiq.rb.
+concurrency: <%= [ENV.fetch("SIDEKIQ_CONCURRENCY", 5).to_i, 2].max %>
+queues:
+  - critical
+  - default
+  - genome_processing
+  - low
+# Admin/rake-triggered reference builds (e.g. `rake genomes:add_reference`,
+# `genomes:ref_annotations`, `genomes:annotate_incomplete`) run on the dedicated
+# "bulk" capsule defined in config/initializers/sidekiq.rb, which serves the
+# genome_processing_bulk queue at low concurrency (SIDEKIQ_BULK_CONCURRENCY,
+# default 1) so bulk reference builds never tie up the interactive thread pool.
