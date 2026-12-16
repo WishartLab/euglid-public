@@ -200,6 +200,45 @@ class Settings(BaseSettings):
     signature_copies: bool = True
     signature_copies_min_free_bytes: int = 20_000_000_000
 
+    # Helixer de novo gene prediction (services/helixer_queue.py,
+    # tools/helixer.py): each prediction is one Hugging Face Job on a GPU,
+    # running the lab's helixer_parallel.py in the published Helixer image.
+    # Without a token and a namespace this service answers "unavailable"
+    # rather than running anything (docs/FASTA_PIPELINE.md, "Helixer gene
+    # prediction"; docs/DEPLOYMENT.md, "Helixer on Hugging Face Jobs").
+    #   hf_token                  a fine-grained token of that account: start and
+    #                             manage Jobs, create repos (its bucket)
+    #   helixer_hf_namespace      the account the Jobs run and are billed under
+    #   helixer_hf_bucket         the private bucket holding the lab's script and
+    #                             the models (assets/) and each run's files
+    #                             (runs/); default <namespace>/euglid-helixer
+    #   helixer_hf_image          the Helixer image, pinned by digest (0.3.7)
+    #   helixer_hf_wrapper_sha256 the lab's helixer_parallel.py; a Job refuses
+    #                             any other file
+    #   helixer_hf_flavors        GPU types to try, in order
+    #   helixer_hf_wait_minutes   how long one may take to start before the
+    #                             next is tried (the last keeps waiting)
+    #   helixer_hf_timeout        a Job's limit, as Hugging Face takes it
+    #   helixer_hf_post_jobs      post-processing jobs; default the type's
+    #                             vCPUs minus 4, as the lab's script does
+    #   helixer_gpu_slots         Jobs running at once (each is billed)
+    #   helixer_worker            "inline" runs the queue in this service,
+    #                             "external" leaves it to helixer_worker.py,
+    #                             "off" runs none
+    hf_token: str | None = None
+    helixer_hf_namespace: str | None = None
+    helixer_hf_bucket: str | None = None
+    helixer_hf_image: str = ("gglyptodon/helixer-docker@sha256:"
+                             "ed798e8470876a7ed237c3727bd5df40acd602ceadcb3a9c4e0bfecfca5e648e")
+    helixer_hf_wrapper_sha256: str = "ac5d534c9b3545fde64097c4705bb8e77491b190f2478ffb2b6941c00ca8c00d"
+    helixer_hf_flavors: str = "a10g-large,a100-large,l40sx1"
+    helixer_hf_wait_minutes: float = 15
+    helixer_hf_timeout: str = "12h"
+    helixer_hf_post_jobs: int | None = None
+    helixer_gpu_slots: int = 2
+    helixer_worker: str = "inline"
+    helixer_queue_dir: Path | None = None
+
     def model_post_init(self, __context) -> None:
         # Resolve any relative overrides (e.g. `DATA_DIR=./scratch` in .env)
         # against the Rails root so they don't depend on the bioservice's cwd.
@@ -215,7 +254,8 @@ class Settings(BaseSettings):
         elif not self.reference_fasta_path.is_absolute():
             self.reference_fasta_path = (_RAILS_ROOT / self.reference_fasta_path).resolve()
 
-        for attr in ("variant_catalog_root", "annovar_root", "comparison_queue_dir", "variant_reference_dir"):
+        for attr in ("variant_catalog_root", "annovar_root", "comparison_queue_dir", "helixer_queue_dir",
+                     "variant_reference_dir"):
             value = getattr(self, attr)
             if value is not None and not Path(value).is_absolute():
                 setattr(self, attr, (_RAILS_ROOT / value).resolve())

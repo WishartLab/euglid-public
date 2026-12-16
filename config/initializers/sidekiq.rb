@@ -13,6 +13,8 @@ Sidekiq.configure_server do |config|
   # a job dies rather than now, because app classes cannot be autoloaded while
   # the app is still initializing.
   config.death_handlers << ->(job_hash, error) { SubmissionFailure.finalize!(job_hash, error) }
+  # A Helixer worker out of retries ends its prediction; the job stands.
+  config.death_handlers << ->(job_hash, error) { HelixerPrediction.worker_died!(job_hash, error) }
 
   # Admin/rake-triggered reference builds (genomes:ref_annotations ASYNC=1 and
   # friends) run on their own capsule so they don't claim the interactive
@@ -43,6 +45,17 @@ Sidekiq.configure_server do |config|
   config.capsule("fasta_comparison") do |cap|
     cap.concurrency = ENV.fetch("SIDEKIQ_COMPARISON_CONCURRENCY", 1).to_i.clamp(1, 4)
     cap.queues = %w[fasta_comparison]
+  end
+
+  # Helixer de novo predictions run as Hugging Face Jobs, which the Helixer
+  # service queues and follows (bioservice/services/helixer_queue.py). This
+  # capsule only queues them there, checks on them and, when one finishes,
+  # waits for the pipeline host to add its predictions to the results, a few
+  # minutes for a mammal (HelixerPredictionJob, HelixerPollJob,
+  # HelixerCancelJob). Two threads, so one such wait does not hold up the checks.
+  config.capsule("helixer") do |cap|
+    cap.concurrency = ENV.fetch("SIDEKIQ_HELIXER_CONCURRENCY", 2).to_i.clamp(1, 4)
+    cap.queues = %w[helixer]
   end
 
   # One connection per thread across every capsule (plus the heartbeat), not

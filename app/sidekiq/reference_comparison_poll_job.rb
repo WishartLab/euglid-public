@@ -122,21 +122,20 @@ class ReferenceComparisonPollJob
   def reclaim_inputs(job)
     cleanup_reference_input(job)
 
-    # The uploaded FASTA is dead weight now: it was read by the scan, the
-    # sourmash sketch, minimap2, miniprot and compleasm, and by nothing
-    # afterwards. comparison.json is self-contained, so the results page keeps
-    # working. Only on success — a failed comparison must keep the input so it
-    # can be retried.
-    begin
-      if JobArtifacts.purge_upload_fasta!(job)
-        job.update!(upload_purged_at: Time.current)
-        logger.info("Reference comparison #{job.job_id}: reclaimed the uploaded FASTA")
-      end
-    rescue => e
-      # Cleanup is best-effort after successful artifact creation. A filesystem
-      # cleanup problem must not turn a valid comparison back into a failed job.
-      logger.warn("Reference comparison #{job.job_id}: upload cleanup failed: #{e.message}")
+    # The comparison is done with the uploaded FASTA: the scan, the sourmash
+    # sketch, minimap2, miniprot and compleasm have read it. comparison.json is
+    # self-contained, so the results page keeps working. Only on success — a
+    # failed comparison must keep the input so it can be retried. Helixer reads
+    # it too, to send it to Hugging Face and when its predictions are added; while it
+    # runs the FASTA stays, and HelixerPollJob reclaims it once it ends.
+    unless HelixerPrediction.comparison_released!(job)
+      return logger.info("Reference comparison #{job.job_id}: keeping the uploaded FASTA for Helixer")
     end
+
+    JobArtifacts.reclaim_upload!(job)
+  rescue => e
+    # A cleanup problem must not turn a valid comparison back into a failed job.
+    logger.warn("Reference comparison #{job.job_id}: upload cleanup failed: #{e.message}")
   end
 
   # The first attempt that fails runs again; the last fails the job, with the

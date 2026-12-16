@@ -28,6 +28,8 @@ os.environ.setdefault("BRANCHWATER_SOURMASH", str(_HERE / "no-branchwater-in-tes
 # Tests that start the app (TestClient) must not start a comparison worker on
 # the real queue; test_comparison_queue.py runs the queue on its own directory.
 os.environ.setdefault("COMPARISON_WORKER", "external")
+# Nor a Helixer worker (test_helixer_queue.py runs that queue on its own directory).
+os.environ.setdefault("HELIXER_WORKER", "off")
 
 # The FASTA-pipeline tests that drive real sourmash/minimap2/miniprot skip when
 # a binary is absent, which is right on a laptop and a silent loss of coverage

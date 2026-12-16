@@ -27,6 +27,8 @@ from pipelines import (
     gene_records,
     gene_structures,
     gene_xrefs,
+    helixer_merge,
+    helixer_prediction,
     tidy_map,
     reference_genome,
     sourmash_signature,
@@ -56,6 +58,9 @@ from schemas import (
     ComparativeJobRequest,
     ComparativeJobResponse,
     ComparisonSubmissionRequest,
+    HelixerMergeRequest,
+    HelixerMergeResult,
+    HelixerSubmissionRequest,
     FileAnnotationRequest,
     AssemblyMetadataRequest,
     AssemblyMetadataResult,
@@ -99,9 +104,9 @@ from schemas import (
     StructuralRequest,
     StructuralResult,
 )
-from services import comparison_queue, upload_copies
+from services import comparison_queue, helixer_queue, upload_copies
 from services.VCFileParser import VCFileProcessor
-from tools import denovo_gate, exomiser, homozygosity, relatedness, report_pdf, structural
+from tools import denovo_gate, exomiser, helixer, homozygosity, relatedness, report_pdf, structural
 from tools.NCBIDatasets import (
     AssemblyUnavailable,
     fetch_genome_summaries_batch,
@@ -163,6 +168,13 @@ async def lifespan(app: FastAPI):
         logger.info("Submission comparisons run in this service (queue %s)", comparison_queue.queue_dir())
     else:
         logger.info("Submission comparisons run in comparison_worker.py (queue %s)", comparison_queue.queue_dir())
+    # Helixer predictions (each a Hugging Face Job) are started and followed
+    # inline, in helixer_worker.py where that is its own unit, or nowhere
+    # ("off") on a host that only queues them.
+    if settings.helixer_worker == "inline":
+        threading.Thread(target=helixer_queue.work, args=(worker_stop, helixer_prediction.run_prediction),
+                         name="helixer-worker", daemon=True).start()
+        logger.info("Helixer predictions run in this service (queue %s)", helixer_queue.queue_dir())
     yield
     worker_stop.set()
     logger.info("Bio service shutting down")
@@ -708,6 +720,79 @@ def cancel_submission_comparison(job_id: str, x_bio_service_secret: str | None =
         return comparison_queue.cancel(job_id)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/helixer/submissions", status_code=202)
+def queue_helixer_prediction(
+    req: HelixerSubmissionRequest,
+    x_bio_service_secret: str | None = Header(default=None),
+) -> dict:
+    """Queue Helixer for one FASTA submission and answer at once with its
+    state; see services/helixer_queue.py. Without a Hugging Face token and
+    account, or for a lineage Helixer has no model for, it answers
+    ``unavailable`` with the reason and queues nothing. Rails'
+    HelixerPredictionJob queues it and HelixerPollJob polls
+    GET /helixer/submissions/{job_id}."""
+    _require_secret(x_bio_service_secret)
+    try:
+        directory = helixer_prediction.upload_dir(req.out_dir, req.job_id)
+        helixer_prediction.upload_fasta(req.upload_fasta_path, directory)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    try:
+        helixer.check(req.lineage)
+    except helixer.Unavailable as exc:
+        return {"job_id": req.job_id, "attempt": req.attempt, "state": "unavailable", "reason": str(exc)}
+    request = dict(job_id=req.job_id, upload_fasta_path=req.upload_fasta_path, lineage=req.lineage,
+                   out_dir=str(directory), species=req.species or req.job_id)
+    try:
+        helixer_queue.enqueue(req.job_id, request, attempt=req.attempt)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return helixer_queue.status(req.job_id)
+
+
+@app.get("/helixer/submissions/{job_id}")
+def helixer_prediction_status(job_id: str, x_bio_service_secret: str | None = Header(default=None)) -> dict:
+    """A Helixer prediction's state: queued (with how many must finish first),
+    running (with whether its worker is alive and its step on Hugging Face),
+    completed (with its result), failed (with its error), cancelled, or
+    unknown."""
+    _require_secret(x_bio_service_secret)
+    try:
+        return helixer_queue.status(job_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/helixer/submissions/{job_id}/cancel")
+def cancel_helixer_prediction(job_id: str, x_bio_service_secret: str | None = Header(default=None)) -> dict:
+    """Cancel a Helixer prediction and answer with its state. One still queued
+    never runs; one running is stopped within a few seconds, with its Hugging
+    Face Job."""
+    _require_secret(x_bio_service_secret)
+    try:
+        return helixer_queue.cancel(job_id)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/helixer/health")
+def helixer_health(x_bio_service_secret: str | None = Header(default=None)) -> dict:
+    """What Helixer would run with: the Hugging Face account, bucket, image and
+    the lab's script, each GPU type with its price, each lineage model and
+    whether it is usable, what stops it running, and the queue (rake
+    helixer:check prints it)."""
+    _require_secret(x_bio_service_secret)
+    return {**helixer.installation(), "worker": settings.helixer_worker, "queue": helixer_queue.counts()}
+
+
+@app.post("/process/helixer-merge", response_model=HelixerMergeResult)
+def process_helixer_merge(req: HelixerMergeRequest, x_bio_service_secret: str | None = Header(default=None)):
+    """Add a finished Helixer prediction to a completed comparison's results
+    (pipelines/helixer_merge.py). Running it again gives the same files."""
+    _require_secret(x_bio_service_secret)
+    return helixer_merge.run(req)
 
 
 @app.post("/comparative/jobs", response_model=ComparativeJobResponse)

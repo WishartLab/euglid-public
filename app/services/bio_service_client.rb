@@ -178,7 +178,7 @@ class BioServiceClient
     post("/comparative/submissions", payload, timeout: 60, url: pipeline_url)
   end
 
-  # "state" is queued (with "ahead"), running (with "worker_alive"), completed
+  # "state" is queued (with "ahead"), running (with "worker_alive" and "step"), completed
   # (with "result"), failed (with "error"), cancelled or unknown.
   def self.comparison_state(job_id)
     get("/comparative/submissions/#{ERB::Util.url_encode(job_id)}", timeout: 30, url: pipeline_url)
@@ -188,6 +188,58 @@ class BioServiceClient
   # reads "running" with "cancel_requested" until it has. Answers with the state.
   def self.cancel_comparison(job_id)
     post("/comparative/submissions/#{ERB::Util.url_encode(job_id)}/cancel", {}, timeout: 30, url: pipeline_url)
+  end
+
+  # Helixer de novo prediction runs as Hugging Face Jobs, which the Helixer
+  # service (a bioservice behind HELIXER_SERVICE_URL, the pipeline host's)
+  # queues, starts and follows (bioservice/services/helixer_queue.py). Unset
+  # means Helixer is not set up here: every prediction is recorded as
+  # unavailable, and none of these is called.
+  class NotConfigured < Error; end
+
+  def self.helixer_url
+    ENV["HELIXER_SERVICE_URL"].presence
+  end
+
+  def self.helixer_url!
+    helixer_url || raise(NotConfigured, "HELIXER_SERVICE_URL is not set")
+  end
+
+  # Answers at once with the prediction's state, or "unavailable" with the
+  # reason when the service has no Hugging Face account or the lineage no model.
+  # Repeating an attempt changes nothing.
+  def self.queue_helixer(job_id:, attempt:, upload_fasta_path:, out_dir:, lineage:)
+    post("/helixer/submissions", {
+      job_id: job_id, attempt: attempt, lineage: lineage, species: job_id,
+      upload_fasta_path: portable_path(upload_fasta_path), out_dir: portable_path(out_dir)
+    }, timeout: 60, url: helixer_url!)
+  end
+
+  # "state" is queued (with "ahead"), running (with "worker_alive" and "step"), completed
+  # (with "result"), failed (with "error"), cancelled or unknown.
+  def self.helixer_state(job_id)
+    get("/helixer/submissions/#{ERB::Util.url_encode(job_id)}", timeout: 30, url: helixer_url!)
+  end
+
+  def self.cancel_helixer(job_id)
+    post("/helixer/submissions/#{ERB::Util.url_encode(job_id)}/cancel", {}, timeout: 30, url: helixer_url!)
+  end
+
+  # The Hugging Face account, bucket, image, GPU types and models the Helixer
+  # service would use (rake helixer:check). It asks Hugging Face, so it can be slow.
+  def self.helixer_health
+    get("/helixer/health", timeout: 600, url: helixer_url!)
+  end
+
+  # Adds a finished prediction to the comparison's results, on the pipeline
+  # host, which holds the comparison's files and its copy of the upload. A
+  # few minutes for a mammal: it reads the upload to check each predicted
+  # coding sequence. Answers with "success", the "summary", Helixer's "run"
+  # record, or "error_kind" and "error".
+  def self.merge_helixer(job_id:, upload_dir:, upload_fasta_path:)
+    post("/process/helixer-merge", {
+      job_id: job_id, upload_dir: portable_path(upload_dir), upload_fasta_path: portable_path(upload_fasta_path)
+    }, timeout: 2 * 60 * 60, url: pipeline_url)
   end
 
   # A read of a published other-eukaryote result (summary, rows, density, position,

@@ -38,6 +38,10 @@ class CleanupOldJobsJob
                     .where(sample_stored: false)
                     .where(status: [ :completed, :failed, :cancelled ])
                     .where(completed_at: ...window.ago)
+                    # Helixer may still be reading the upload. It is kept
+                    # until the prediction ends, which a Helixer service out
+                    # of reach or a run past its limit also does.
+                    .where.not(id: HelixerPrediction.active.select(:job_id))
 
     # Remove each job's upload directory before dropping the rows. A plain
     # delete_all orphans the files: nothing else knows the directory belongs to

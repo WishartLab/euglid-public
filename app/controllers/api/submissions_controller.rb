@@ -43,6 +43,31 @@ class Api::SubmissionsController < Api::BaseController
     serve(params[:job_id], "submission.cgview.json")
   end
 
+  # Helixer's predictions added to the results (HelixerPrediction): the genes
+  # and the evidence on transferred genes, and the map's layer of its own.
+  # Served once the prediction has completed, never part-written.
+  def helixer
+    job = Job.find_by(job_id: params[:job_id])
+    return unless authorize_job_read!(job)
+    return head :not_found unless helixer_completed?(job)
+
+    serve(params[:job_id], "helixer.json")
+  end
+
+  def helixer_map
+    job = Job.find_by(job_id: params[:job_id])
+    return unless authorize_job_read!(job)
+    return head :not_found unless helixer_completed?(job)
+
+    serve(params[:job_id], "helixer.cgview.json")
+  end
+
+  # Files a completed Helixer prediction adds to the downloads.
+  HELIXER_DOWNLOADS = {
+    "gene_models.gff3" => "text/plain", "helixer.gff3" => "text/plain",
+    "helixer.json" => "application/json", "helixer.run.json" => "application/json"
+  }.freeze
+
   DOWNLOADS = {
     "alignment.paf" => "text/plain", "protein_alignment.gff3" => "text/plain",
     "transferred_genes.gff3" => "text/plain", "candidate_genes.tsv" => "text/tab-separated-values",
@@ -52,14 +77,17 @@ class Api::SubmissionsController < Api::BaseController
     "busco_full_table.tsv" => "text/tab-separated-values", "contamination.tsv" => "text/tab-separated-values",
     "completeness_upload.log" => "text/plain", "completeness_reference.log" => "text/plain",
     "assembly.report.json" => "application/json", "run.receipt.json" => "application/json",
-    "genes.json" => "application/json", "submission.cgview.json" => "application/json"
+    "genes.json" => "application/json", "submission.cgview.json" => "application/json",
+    **HELIXER_DOWNLOADS
   }.freeze
 
   def download
-    return unless authorize_job_read!(Job.find_by(job_id: params[:job_id]))
+    job = Job.find_by(job_id: params[:job_id])
+    return unless authorize_job_read!(job)
 
     filename = params[:artifact]
     return head :not_found unless DOWNLOADS.key?(filename)
+    return head :not_found if HELIXER_DOWNLOADS.key?(filename) && !helixer_completed?(job)
     unless %w[alignment.paf protein_alignment.gff3 run.receipt.json].include?(filename)
       return head :not_found unless comparison_complete?
     end
@@ -71,6 +99,10 @@ class Api::SubmissionsController < Api::BaseController
   end
 
   private
+
+  def helixer_completed?(job)
+    job&.helixer_prediction&.completed? || false
+  end
 
   def comparison_complete?
     marker = artifact_path(params[:job_id], "comparison.metadata.json")

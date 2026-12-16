@@ -92,4 +92,17 @@ RSpec.describe JobResultFinalizer do
     expect(job.reload.status).to eq("running")
     expect(job.comparison_status).to eq("pending")
   end
+
+  it "starts Helixer beside the comparison, and a Helixer problem never stops the comparison" do
+    job = Job.create!(job_type: :file, status: :running, genome_file_path: "/data/uploads/job_x/up.fna")
+    result = { "success" => true, "accession" => "GCF_000146045.2", "similarity_score" => 0.71, "genome" => nil }
+    expect(ReferenceComparisonJob).to receive(:perform_async).with(job.job_id)
+    expect(HelixerPrediction).to receive(:start!).with(job).and_call_original
+
+    described_class.new(job, result).finalize!
+
+    # No GCF_000146045.2 genome here, so no lineage: recorded, not raised.
+    expect(job.reload.helixer_prediction).to have_attributes(state: "unavailable")
+    expect(job.comparison_status).to eq("pending")
+  end
 end

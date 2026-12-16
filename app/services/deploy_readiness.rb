@@ -8,13 +8,17 @@
 # deploy costs a whole-genome trio up to an hour and a quarter of work. Jobs
 # still waiting in a queue lose nothing. Neither does a FASTA comparison
 # running on the pipeline host: its worker finishes the comparison before it
-# restarts, and Rails only checks on it with short jobs. So the work that
-# blocks a deploy is what Sidekiq is executing, less the short housekeeping
-# jobs that are rescheduled anyway.
+# restarts, and Rails only checks on it with short jobs. Nor does a Helixer
+# prediction: it runs as a Hugging Face Job, which the restarted Helixer
+# service follows again. So the work that blocks a deploy is what Sidekiq is
+# executing, less the short housekeeping jobs that are rescheduled anyway.
 class DeployReadiness
-  # Short, and harmless to run again: a deploy never blocks on these.
-  HOUSEKEEPING = %w[
-    SelectParkedReferencesJob CleanupOldJobsJob ReferenceComparisonPollJob ReferenceComparisonCancelJob
+  # Short, and harmless to run again: a deploy never blocks on these. Helixer's
+  # last check also adds the predictions to the results, minutes for a mammal;
+  # cut short, a later check adds them again (HelixerPollJob::MERGE_GUARD).
+  HOUSEKEEPING = [
+    *%w[SelectParkedReferencesJob CleanupOldJobsJob ReferenceComparisonPollJob ReferenceComparisonCancelJob],
+    *HelixerPrediction::WORKERS
   ].freeze
   # Reference builds an administrator started from a rake task.
   BULK_QUEUES = %w[genome_processing_bulk].freeze

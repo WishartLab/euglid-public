@@ -42,7 +42,7 @@ class ExampleResult
   # What a processed example is, shown on its results page. Keyed by the job it
   # describes, so pointing EXAMPLE_VCF_JOB_ID at another run never shows it there.
   NOTES = {
-    "job_b4b25e171f8b" =>
+    "job_75badd4a7513" =>
       "This is the 1000 Genomes CEPH trio (NA12878, a daughter, with both parents: NA12891 and NA12892), " \
       "public data called by DRAGEN 3.7.6, with the daughter's copy-number, structural-variant and repeat " \
       "files. One pathogenic KCNQ2 variant (ClinVar 21767) and an epilepsy phenotype were added to it so that " \

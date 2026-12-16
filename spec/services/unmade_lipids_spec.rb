@@ -16,6 +16,16 @@ RSpec.describe UnmadeLipids do
     expect(described_class.polyunsaturated?(nil)).to be(false)
   end
 
+  it "reads a name that gives the chains' total as a total" do
+    # HMDB0000593, dioleoyl-PC: two 18:1 chains.
+    expect(described_class.polyunsaturated?("PC(36:2)")).to be(false)
+    expect(described_class.polyunsaturated?("TG(54:3)")).to be(false)
+    expect(described_class.polyunsaturated?("PC(36:3)")).to be(true)
+    expect(described_class.polyunsaturated?("TG(54:4)")).to be(true)
+    expect(described_class.polyunsaturated?("LysoPC(18:2)")).to be(true)
+    expect(described_class.polyunsaturated?("LysoPC(18:2/0:0)")).to be(true)
+  end
+
   it "applies to baker's yeast only" do
     expect(described_class.applies_to?(Genome.new(species: "Saccharomyces cerevisiae"))).to be(true)
     expect(described_class.applies_to?(Genome.new(species: "Candida albicans"))).to be(false)

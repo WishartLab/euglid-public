@@ -19,6 +19,8 @@ class SampleReplay
   JOB_TYPES = { "fasta" => "file", "human_vcf" => "vcf_file", "eukaryote_vcf" => "eukaryote_vcf" }.freeze
 
   # The submission settings that change a result. The file is compared first.
+  # A genome's helixer_opt_out is not one: the sample is too close to its
+  # reference for Helixer to run, and a replay sends nothing anywhere.
   SETTINGS = {
     "fasta" => [],
     "human_vcf" => %w[pedigree_roles pedigree source_build filter_template phenotype_terms joint_called],
@@ -108,14 +110,16 @@ class SampleReplay
       )
     end
 
-    # How the stored run is named on the pages that show it.
+    # How the stored run is named on the pages that show it. Its minutes are the
+    # run's own, without the time it waited in the queue.
     def describe(stored)
       entry = SampleInputs.new.entries.find { |e| e.kind == stored.input_sample }
+      started = stored.started_at || stored.created_at
       {
         stored_job_id: stored.job_id,
         title: entry&.settings&.fetch("title", nil),
         computed_on: stored.completed_at&.to_date&.iso8601,
-        minutes: stored.completed_at && stored.created_at && ((stored.completed_at - stored.created_at) / 60.0).round(1)
+        minutes: stored.completed_at && started && ((stored.completed_at - started) / 60.0).round(1)
       }
     end
 

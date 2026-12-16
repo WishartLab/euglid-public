@@ -81,6 +81,10 @@ dependencies:
       # HTTP client (async, for Rails callbacks)
       - httpx==0.28.1
 
+      # Helixer runs as Hugging Face Jobs (tools/helixer.py): Jobs, bucket
+      # mounts and bucket files need 1.8 or later.
+      - huggingface_hub==2.4.0
+
       # Bioinformatics helpers not on conda channels
       - pyfaidx==0.8.1.3
       - vcfparser==0.2.2

@@ -175,4 +175,20 @@ RSpec.describe CleanupOldJobsJob do
       expect(Job.exists?(old.id)).to be(true)
     end
   end
+
+  describe "a FASTA submission whose Helixer prediction still runs" do
+    it "keeps it, upload and all, until the prediction ends" do
+      old = job(status: :completed, finished_ago: 8.days, job_type: :file)
+      prediction = HelixerPrediction.create!(job: old, state: "running", lineage: "vertebrate")
+
+      described_class.new.perform
+      expect(Job.exists?(old.id)).to be(true)
+      expect(JobArtifacts).not_to have_received(:remove!)
+
+      prediction.update!(state: "completed")
+      described_class.new.perform
+      expect(Job.exists?(old.id)).to be(false)
+      expect(HelixerPrediction.exists?(prediction.id)).to be(false)
+    end
+  end
 end

@@ -1,0 +1,110 @@
+{
+  "artifacts": [
+    "helixer.gff3",
+    "helixer.run.json",
+    "helixer.json",
+    "helixer.cgview.json",
+    "gene_models.gff3"
+  ],
+  "error": null,
+  "error_kind": null,
+  "job_id": "job_abc",
+  "run": {
+    "backend": "huggingface-jobs",
+    "build": {
+      "command": [
+        "python3",
+        "/assets/helixer_parallel.py"
+      ],
+      "commit": null,
+      "image": "gglyptodon/helixer-docker@sha256:ed798e8470876a7ed237c3727bd5df40acd602ceadcb3a9c4e0bfecfca5e648e",
+      "version": "Helixer.py 0.3.7",
+      "wrapper": "helixer_parallel.py",
+      "wrapper_sha256": "ac5d534c9b3545fde64097c4705bb8e77491b190f2478ffb2b6941c00ca8c00d"
+    },
+    "exit_status": 0,
+    "finished_at": "2026-11-25T21:24:55+00:00",
+    "format": "helixer-run-v1",
+    "gpu": [
+      {
+        "driver": "620.70.06",
+        "memory_mib": 23028,
+        "name": "NVIDIA A10G"
+      }
+    ],
+    "hf": {
+      "abandoned": [],
+      "cost_usd_estimate": 0.0588,
+      "flavor": "a10g-large",
+      "job_id": "6b07516db6a90bbe997e7dd7",
+      "namespace": "wishartgroup",
+      "running_seconds": 141,
+      "scheduling_seconds": 45,
+      "url": "https://huggingface.co/jobs/wishartgroup/6b07516db6a90bbe997e7dd7",
+      "usd_per_hour": 1.5,
+      "vcpu": 12
+    },
+    "host": "Hugging Face Jobs",
+    "input": {
+      "bytes": 9600,
+      "fasta": "genome.fasta"
+    },
+    "model": {
+      "confirmed_in_output": true,
+      "lineage": "fungi",
+      "md5": "c62d9615e722c2f927a0de3f4fcf5b70",
+      "path": "assets/models/fungi_v0.3_a_0100.h5",
+      "sha256": "8771f071769931519da8b504216fb16d1a97cc031034419bcf884a2f5d0a52cf",
+      "source": "https://zenodo.org/records/10836346/files/fungi_v0.3_a_0100.h5?download=1"
+    },
+    "output": {
+      "bytes": 4000,
+      "file": "helixer.gff3",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "parameters": {
+      "extra_args": [],
+      "lineage": "fungi",
+      "post_jobs": 8,
+      "species": "job_abc"
+    },
+    "started_at": "2026-11-25T21:22:34+00:00",
+    "timings": {
+      "chunks": [
+        {
+          "bp": 12157105,
+          "chunk": "chunk000",
+          "convert_s": 8.0,
+          "post_s": 72.0,
+          "predict_s": 53.0,
+          "sequences": 17
+        }
+      ],
+      "gpu_seconds": 53.0,
+      "wall_seconds": 133.0
+    },
+    "wall_seconds": 141.0
+  },
+  "success": true,
+  "summary": {
+    "added": 10,
+    "added_at_a_candidate_locus": 2,
+    "added_opposite_strand_of_transferred": 1,
+    "cds_status": {
+      "frameshift": 1,
+      "intact": 4,
+      "missing_start": 2,
+      "missing_stop": 1,
+      "premature_stop": 1,
+      "sequence_uncertain": 1
+    },
+    "non_coding_genes_ignored": 1,
+    "predicted_genes": 14,
+    "set_aside": 4,
+    "set_aside_agrees": 2,
+    "set_aside_differs": 2,
+    "transferred_genes": 7,
+    "transferred_genes_agreeing": 2,
+    "transferred_genes_differing": 2
+  }
+}

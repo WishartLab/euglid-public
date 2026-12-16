@@ -71,6 +71,19 @@ RSpec.describe ReferenceSelection do
       "likely_shared_taxon" => "Saccharomycetales")
   end
 
+  it "runs Helixer for a distant reference and not for a close one" do
+    allow(BioServiceClient).to receive(:helixer_url).and_return("http://192.168.66.3:8000")
+    allow(HelixerLineage).to receive(:for).and_return(HelixerLineage::Choice.new(model: "fungi", basis: "x", reason: nil))
+    described_class.new(job, result).select!
+    expect(job.reload.helixer_prediction.state).to eq("not_needed")
+
+    job.helixer_prediction.destroy!
+    job.update!(precheck_state: Job::PRECHECK_SCANNING)
+    distant = result.merge("candidates" => [ result["candidates"].first.merge("estimated_ani" => nil, "ranked_by" => "protein") ])
+    described_class.new(job.reload, distant).select!
+    expect(job.reload.helixer_prediction.state).to eq("running")
+  end
+
   it "selects a weak top match all the same: the threshold labels, it does not gate" do
     weak = result.deep_dup
     weak["candidates"].first["above_threshold"] = false

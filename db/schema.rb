@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_16_200000) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_16_220000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "pg_trgm"
@@ -544,6 +544,29 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_16_200000) do
     t.index ["superseded_by"], name: "index_genomes_on_superseded_by"
   end
 
+  create_table "helixer_predictions", force: :cascade do |t|
+    t.bigint "job_id", null: false
+    t.string "state", default: "running", null: false
+    t.string "lineage", comment: "Helixer lineage model chosen from the reference's NCBI lineage."
+    t.text "lineage_basis"
+    t.text "reason", comment: "Why it is not needed, declined, unavailable, failed or cancelled, in words for the submitter."
+    t.text "error_detail", comment: "Raw diagnostic of a failure. Admin-only."
+    t.integer "attempt", default: 1, null: false
+    t.string "step"
+    t.integer "queue_ahead", comment: "Predictions ahead of this one on the GPU host while it waits there."
+    t.jsonb "summary", default: {}, null: false
+    t.jsonb "run", default: {}, null: false, comment: "helixer.run.json: build, model, GPU, parameters, run time."
+    t.datetime "running_since", comment: "When the GPU host first reported it running."
+    t.datetime "finished_at"
+    t.datetime "comparison_released_at", comment: "When the comparison stopped reading the upload."
+    t.datetime "unreachable_since", comment: "Since when the GPU or pipeline host has not answered."
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["job_id"], name: "index_helixer_predictions_on_job_id", unique: true
+    t.index ["state"], name: "index_helixer_predictions_running", where: "((state)::text = 'running'::text)"
+    t.check_constraint "state::text = ANY (ARRAY['running'::character varying, 'completed'::character varying, 'not_needed'::character varying, 'declined'::character varying, 'unavailable'::character varying, 'failed'::character varying, 'cancelled'::character varying]::text[])", name: "helixer_predictions_state_check"
+  end
+
   create_table "job_shares", force: :cascade do |t|
     t.bigint "job_id", null: false
     t.string "token_digest", null: false
@@ -605,6 +628,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_16_200000) do
     t.boolean "sample_stored", default: false, null: false, comment: "The stored run of its input_sample: readable by anyone, kept past retention, and opened by unchanged sample submissions."
     t.bigint "replay_of_id", comment: "The stored run this sample submission opened instead of running again."
     t.string "genome_accession", comment: "The NCBI assembly accession a FASTA submission named instead of uploading a file; null for an upload."
+    t.boolean "helixer_opt_out", default: false, null: false, comment: "The submitter asked that this genome not be sent to Hugging Face, so Helixer is not run on it."
     t.index ["claim_digest", "created_at"], name: "index_jobs_on_claim_digest_and_created_at"
     t.index ["input_sample"], name: "index_jobs_one_stored_run_per_sample", unique: true, where: "sample_stored"
     t.index ["job_id"], name: "index_jobs_on_job_id", unique: true
@@ -1016,6 +1040,7 @@ ActiveRecord::Schema[8.0].define(version: 2026_12_16_200000) do
   add_foreign_key "gene_pathways", "pathways"
   add_foreign_key "genes", "chromosomes", on_delete: :nullify
   add_foreign_key "genes", "genomes", on_delete: :cascade
+  add_foreign_key "helixer_predictions", "jobs", on_delete: :cascade
   add_foreign_key "job_shares", "jobs", on_delete: :cascade
   add_foreign_key "jobs", "jobs", column: "replay_of_id", on_delete: :cascade
   add_foreign_key "jobs", "variant_reference_bundles"

@@ -256,7 +256,8 @@ class Api::JobsController < Api::BaseController
       source_build: source_build,
       filter_template: filter_template,
       phenotype_terms: phenotype_terms,
-      joint_called: is_vcf ? parsed_joint_called : nil
+      joint_called: is_vcf ? parsed_joint_called : nil,
+      helixer_opt_out: !is_vcf && helixer_opt_out?
     }
     # A sample's companions are part of its stored run only if it had them; with
     # any companion the submission runs in full.
@@ -410,13 +411,18 @@ class Api::JobsController < Api::BaseController
       current_step: "Cancelled by user",
       completed_at: Time.current
     )
-    # A comparison on the pipeline host is stopped there first; its files go
-    # once it has (ReferenceComparisonCancelJob).
-    if job.file? && job.comparison_status == "running"
+    # A comparison on the pipeline host, and a Helixer prediction on the GPU
+    # host, are stopped there first; the files go once both have stopped
+    # (ReferenceComparisonCancelJob, HelixerCancelJob).
+    comparison_running = job.file? && job.comparison_status == "running"
+    helixer_running = job.helixer_prediction&.active?
+    if comparison_running
       ReferenceComparisonCancelJob.perform_async(job.job_id)
     else
-      JobArtifacts.remove!(job)
+      HelixerPrediction.comparison_released!(job)
     end
+    HelixerCancelJob.perform_async(job.job_id) if helixer_running
+    JobArtifacts.remove!(job) unless comparison_running || helixer_running
 
     render json: job_json(job)
   end
@@ -532,7 +538,8 @@ class Api::JobsController < Api::BaseController
       return render_error("#{vcf_only.join(', ')} apply only to a human VCF upload")
     end
 
-    job = create_job!(job_type: :file, genome_filename: accession, genome_accession: accession)
+    job = create_job!(job_type: :file, genome_filename: accession, genome_accession: accession,
+                      helixer_opt_out: helixer_opt_out?)
     # Made now so the receipt has somewhere to go; the download lands here too.
     FileUtils.mkdir_p(JobArtifacts.uploads_root.join(job.job_id))
     gated = ActiveModel::Type::Boolean.new.cast(params[:precheck])
@@ -549,6 +556,12 @@ class Api::JobsController < Api::BaseController
            status: :internal_server_error
   ensure
     cleanup_failed_creation(job, job && JobArtifacts.uploads_root.join(job.job_id)) unless enqueued
+  end
+
+  # The FASTA form's "Don't send my genome to Hugging Face"
+  # (HelixerPrediction.start!). Anything but an explicit no counts as a yes.
+  def helixer_opt_out?
+    ActiveModel::Type::Boolean.new.cast(params[:helixer_opt_out]) || false
   end
 
   # Submitter-declared pedigree: {"<vcf sample name>" => "proband"|"mother"|...}.
@@ -825,6 +838,10 @@ class Api::JobsController < Api::BaseController
       # Whether the upload's own map exists: results saved before comparisons
       # wrote one open on the comparison until `rake submissions:build_maps`.
       submission_map_available: submission_map_available?(job),
+      # Helixer's de novo prediction: running, completed, not_needed, declined, unavailable,
+      # failed or cancelled, with the reason and counts (HelixerPrediction); nil for
+      # results from before it ran.
+      helixer: job.helixer_prediction&.status_json,
       reference_genome: ReferenceGenomeSummary.for_job(job),
       # Reference selection (browser FASTA submissions only; "none" everywhere
       # else). `match_candidates` is the ranking the reference was selected

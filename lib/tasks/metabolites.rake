@@ -427,9 +427,13 @@ namespace :metabolites do
 
     rows = UnmadeLipids.rows(genome)
     out = Pathname(ENV["OUT"].presence || Rails.root.join("tmp", "unmade_lipids_#{genome.accession_number}_#{Time.current.utc.strftime('%Y%m%d%H%M%S')}.csv"))
+    abort "#{out} exists, and may be the only record of an earlier prune; give another OUT" if out.exist?
     CSV.open(out, "w") do |csv|
-      csv << %w[genome_accession metabolite_id euglid_id hmdb_id name]
-      rows.each { |row| csv << [ genome.accession_number, row.metabolite_id, row.metabolite.euklid_id, row.metabolite.hmdb_id, row.metabolite.name ] }
+      csv << %w[genome_accession metabolite_id euglid_id hmdb_id name predicted confidence reference]
+      rows.each do |row|
+        csv << [ genome.accession_number, row.metabolite_id, row.metabolite.euklid_id, row.metabolite.hmdb_id,
+                 row.metabolite.name, row.predicted, row.confidence, row.reference ]
+      end
     end
     puts "#{rows.size} of #{genome.metabolomes.count} metabolome rows are lipid species with a polyunsaturated chain; listed in #{out}"
     if ENV["APPLY"] == "1"
@@ -446,7 +450,10 @@ namespace :metabolites do
     restored = 0
     CSV.foreach(file, headers: true) do |row|
       genome = Genome.find_by!(accession_number: row["genome_accession"])
-      restored += 1 if Metabolome.find_or_create_by!(genome: genome, metabolite_id: row["metabolite_id"]).previously_new_record?
+      kept = Metabolome.find_or_create_by!(genome: genome, metabolite_id: row["metabolite_id"]) do |metabolome|
+        metabolome.assign_attributes(row.to_h.slice("predicted", "confidence", "reference"))
+      end
+      restored += 1 if kept.previously_new_record?
     end
     puts "restored #{restored} metabolome rows"
   end

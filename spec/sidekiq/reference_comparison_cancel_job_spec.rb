@@ -60,4 +60,14 @@ RSpec.describe ReferenceComparisonCancelJob do
 
     expect(Dir.exist?(upload_dir)).to be(true)
   end
+
+  it "leaves the files to HelixerCancelJob while Helixer still runs on the Helixer service" do
+    prediction = HelixerPrediction.create!(job: job, state: "running", lineage: "fungi")
+    host("cancelled")
+
+    described_class.new.perform(job.job_id)
+
+    expect(Dir.exist?(upload_dir)).to be(true)
+    expect(prediction.reload.comparison_released_at).to be_present
+  end
 end

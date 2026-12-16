@@ -92,6 +92,14 @@ SWATCHES = {
 SEQUENCE_COLOURS = ("rgba(193,150,50,1)", "rgba(156,122,42,1)")
 
 GENE_SOURCES = ("transferred-gene", "transferred-locus")
+# Genes Helixer predicted where no transferred gene is on the same strand
+# (services/helixer_merge.py). They are a layer of their own, written to
+# helixer.cgview.json once Helixer has finished, and the results page adds it
+# to this map; submission.cgview.json itself is never rewritten for it.
+LAYER_FORMAT = "submission-map-layer-v1"
+HELIXER_SOURCE = "helixer-gene"
+HELIXER_LEGEND = "Predicted: Helixer"
+SWATCHES[HELIXER_LEGEND] = "rgba(219,39,119,1)"
 # Past this many alignment blocks, or differences, a layer is drawn in fewer
 # features (fit_map).
 DRAWN_LIMIT = 20_000
@@ -490,6 +498,46 @@ def fit_map(payload):
     present = {f["legend"] for f in kept} | ({GC_CONTENT} if cgview.get("plots") else set())
     cgview["legend"]["items"] = [item for item in cgview["legend"]["items"] if item["name"] in present]
     return payload
+
+
+def helixer_layer(genes, contigs, evidence=()) -> dict:
+    """The Helixer layer for the submission map: one feature per added gene,
+    drawn as its coding segments, on a track of its own beside the transferred
+    genes, and what Helixer says at each transferred gene's locus, which the
+    page shows on that gene's card. ``genes`` and ``evidence`` are
+    helixer_merge's added genes and evidence records."""
+    lengths = dict(contigs)
+    features = []
+    for gene in genes:
+        length = lengths.get(gene["contig"])
+        if not length:
+            continue
+        start, stop = _clamp(gene["start"], gene["stop"], length)
+        cds = gene.get("cds") or {}
+        meta = {"kind": "helixer_gene", "helixer_id": gene["id"], "transcript_id": gene.get("transcript_id"),
+                "evidence": "helixer", "reading_frame": cds.get("status"),
+                "translation_table": cds.get("translation_table"), "protein_length": cds.get("protein_length"),
+                "exons": len(gene.get("exons") or []),
+                "opposite_strand_of": [g.get("name") or str(g["reference_id"])
+                                       for g in gene.get("opposite_strand_of") or []] or None,
+                "candidate_locus_of": [g.get("name") or str(g["reference_id"])
+                                       for g in gene.get("candidate_locus_of") or []] or None}
+        feature = {"name": gene["id"], "contig": gene["contig"], "start": start, "stop": stop,
+                   "strand": _strand(gene["strand"]), "source": HELIXER_SOURCE, "legend": HELIXER_LEGEND,
+                   "meta": {key: value for key, value in meta.items() if value is not None}}
+        segments = [_clamp(a, b, length) for a, b in cds.get("segments") or []]
+        if len(segments) > 1:
+            feature["locations"] = [list(segment) for segment in sorted(segments)]
+        features.append(feature)
+    return {"format": LAYER_FORMAT, "layer": "helixer", "coordinate_system": "1-based-inclusive",
+            "count": len(features),
+            "track": {"name": "Genes predicted by Helixer", "position": "inside", "separateFeaturesBy": "strand",
+                      "dataType": "feature", "dataMethod": "source", "dataKeys": HELIXER_SOURCE},
+            "legend": [{"name": HELIXER_LEGEND, "swatchColor": SWATCHES[HELIXER_LEGEND]}] if features else [],
+            "features": features,
+            "evidence": {str(record["reference_id"]): {"status": record["status"],
+                                                       "predictions": [p["helixer_id"] for p in record["predictions"]]}
+                         for record in evidence}}
 
 
 def write_map(directory, payload) -> Path:

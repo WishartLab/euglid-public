@@ -31,6 +31,8 @@ class Job < ApplicationRecord
   belongs_to :variant_reference_bundle, optional: true
   has_many :eukaryote_variant_selections, dependent: :destroy
   has_many :job_shares, dependent: :destroy
+  # A FASTA submission's Helixer de novo prediction (HelixerPrediction).
+  has_one :helixer_prediction, dependent: :destroy
   # A sample submission that opened a stored run instead of running (SampleReplay).
   belongs_to :replay_of, class_name: "Job", optional: true
 

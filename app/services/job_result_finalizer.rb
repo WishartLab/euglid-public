@@ -31,6 +31,9 @@ class JobResultFinalizer
     SubmissionRunReceipt.event(job, "reference_selected")
     SubmissionRunReceipt.event(job, "comparison_enqueued")
     ReferenceComparisonJob.perform_async(job.job_id)
+    # Helixer starts beside the comparison, as a Hugging Face Job, and fills in
+    # when it finishes; it never holds up or fails the comparison.
+    HelixerPrediction.start!(job)
   end
 
   def initialize(job, result)

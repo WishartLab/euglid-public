@@ -33,6 +33,14 @@ RSpec.describe "FASTA submissions by NCBI accession", type: :request do
     expect(FileAnnotationJob).to have_received(:perform_async).with(job.job_id)
   end
 
+  it "records that the genome is not to be sent to Hugging Face, when asked" do
+    post "/api/jobs/file", params: { genome_accession: "GCF_000146045.2", precheck: "true", helixer_opt_out: "true" }
+    expect(created_job.helixer_opt_out).to be(true)
+
+    post "/api/jobs/file", params: { genome_accession: "GCF_000146045.2", precheck: "true" }
+    expect(created_job.helixer_opt_out).to be(false)
+  end
+
   it "refuses what is not an assembly accession, saying what one looks like" do
     expect { post "/api/jobs/file", params: { genome_accession: "NC_001224.1" } }.not_to change(Job, :count)
 

@@ -29,6 +29,14 @@ RSpec.describe DeployReadiness do
     expect(check.interrupted).to be_empty
   end
 
+  it "is clear while Helixer's workers run, since its Job on Hugging Face outlives a deploy" do
+    done = job(job_type: :file, status: :completed)
+    workers = HelixerPrediction::WORKERS.map { |name| busy(name, [ done.job_id, 1 ], queue: "helixer") }
+
+    expect(workers.size).to eq(3)
+    expect(readiness(*workers)).to be_clear
+  end
+
   it "is blocked by a running submission, and names it with its step and how long it has run" do
     running = job(current_step: "Annotating with VEP", progress: 40)
 

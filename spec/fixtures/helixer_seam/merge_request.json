@@ -1,0 +1,5 @@
+{
+  "job_id": "job_0123456789ab",
+  "upload_dir": "/data/uploads/job_0123456789ab",
+  "upload_fasta_path": "/data/uploads/job_0123456789ab/genome.fasta"
+}

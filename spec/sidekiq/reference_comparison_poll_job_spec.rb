@@ -300,4 +300,31 @@ RSpec.describe ReferenceComparisonPollJob do
       expect(complete?).to be(false)
     end
   end
+
+  describe "with Helixer reading the upload too" do
+    it "keeps the uploaded FASTA while Helixer runs, and records that the comparison is done with it" do
+      prediction = HelixerPrediction.create!(job: job, state: "running", lineage: "fungi")
+      write_comparison_artifacts
+      host("completed", result: { cache_key: "user_x", alignment_count: 12 })
+
+      described_class.new.perform(job.job_id, 1)
+
+      expect(job.reload.status).to eq("completed")
+      expect(job.upload_purged_at).to be_nil
+      expect(File.exist?(upload_path)).to be(true)
+      expect(File.exist?(File.join(upload_dir, "reference_genes.jsonl"))).to be(false)
+      expect(prediction.reload.comparison_released_at).to be_present
+    end
+
+    it "reclaims the upload as before once Helixer has ended" do
+      HelixerPrediction.create!(job: job, state: "unavailable", lineage: nil, reason: "no model")
+      write_comparison_artifacts
+      host("completed", result: { cache_key: "user_x", alignment_count: 12 })
+
+      described_class.new.perform(job.job_id, 1)
+
+      expect(job.reload.upload_purged_at).to be_present
+      expect(File.exist?(upload_path)).to be(false)
+    end
+  end
 end

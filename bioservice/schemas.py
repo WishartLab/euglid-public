@@ -900,6 +900,47 @@ class ComparisonSubmissionRequest(ComparativeJobRequest):
     attempt: int = 1
 
 
+class HelixerSubmissionRequest(BaseModel):
+    """Request body for POST /helixer/submissions, on the GPU host
+    (services/helixer_queue.py): Helixer for one FASTA submission, with the
+    lineage model Rails chose from the reference's NCBI lineage. Repeating an
+    attempt changes nothing."""
+    job_id: str
+    attempt: int = 1
+    upload_fasta_path: str
+    # The job's upload directory, where Helixer's files are written.
+    out_dir: str
+    lineage: Literal["fungi", "land_plant", "vertebrate", "invertebrate"]
+    # Helixer's --species, which prefixes its gene IDs; the job id by default,
+    # so the IDs belong to this submission.
+    species: str | None = Field(default=None, pattern=r"^[A-Za-z0-9_]{1,64}$")
+
+
+class HelixerMergeRequest(BaseModel):
+    """Request body for POST /process/helixer-merge, on the pipeline host:
+    reconcile a finished Helixer prediction with the comparison's transferred
+    genes (services/helixer_merge.py)."""
+    job_id: str
+    # The job's upload directory; must lie under shared data storage and be
+    # named after the job.
+    upload_dir: str
+    upload_fasta_path: str
+
+
+class HelixerMergeResult(BaseModel):
+    job_id: str
+    success: bool
+    # Counts written to helixer.json's summary.
+    summary: dict[str, Any] | None = None
+    # helixer.run.json: the build, model, GPU, parameters and run time.
+    run: dict[str, Any] | None = None
+    artifacts: list[str] = Field(default_factory=list)
+    # "malformed_output" (Helixer's GFF3 cannot be read), "missing" (an input
+    # is gone) or "error".
+    error_kind: str | None = None
+    error: str | None = None
+
+
 class ComparativeJobResponse(BaseModel):
     """Reply to POST /comparative/jobs.
 

@@ -25,6 +25,13 @@ class ReferenceComparisonCancelJob
       return self.class.perform_in(INTERVAL, job_id)
     end
 
+    # Helixer may still be reading the upload; then
+    # HelixerCancelJob removes the files once it has stopped too.
+    unless HelixerPrediction.comparison_released!(job)
+      return logger.info("Reference comparison #{job_id}: #{state['state']} on the pipeline host; " \
+                         "Helixer removes the files once it has stopped")
+    end
+
     logger.info("Reference comparison #{job_id}: #{state['state']} on the pipeline host; removing its files")
     JobArtifacts.remove!(job)
   rescue BioServiceClient::Unavailable => e

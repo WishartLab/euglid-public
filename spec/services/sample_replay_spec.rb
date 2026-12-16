@@ -79,6 +79,13 @@ RSpec.describe SampleReplay do
       end
     end
 
+    it "gives the stored run's own minutes, without its wait in the queue" do
+      stored = stored_run
+      stored.update!(started_at: stored.completed_at - 66.seconds)
+
+      expect(described_class.describe(stored)).to include(minutes: 1.1)
+    end
+
     it "presents a FASTA replay's comparison as building until the stages end" do
       stored = Job.create!(job_type: :file, status: :completed, input_sample: "fasta", sample_stored: true,
                            comparison_status: "completed", result_accession: "GCF_000146045.2", completed_at: Time.current)

@@ -340,6 +340,8 @@ Rails.application.routes.draw do
       get "submission-map",  to: "submissions#submission_map"
       get "artifacts/:artifact", to: "submissions#download", constraints: { artifact: /[^\/]+/ }, format: false
       get "genes",               to: "submissions#genes"
+      get "helixer",             to: "submissions#helixer"
+      get "helixer-map",         to: "submissions#helixer_map"
     end
 
     # Internal API: called by the FastAPI bioservice only (shared-secret auth).

@@ -104,9 +104,9 @@ RSpec.describe ExampleResult do
   end
 
   it "describes the example it was written for, and no other run" do
-    job = Job.create!(job_id: "job_b4b25e171f8b", job_type: :vcf_file, status: :completed)
+    job = Job.create!(job_id: "job_75badd4a7513", job_type: :vcf_file, status: :completed)
     allow(ENV).to receive(:[]).and_call_original
-    allow(ENV).to receive(:[]).with("EXAMPLE_VCF_JOB_ID").and_return("job_b4b25e171f8b")
+    allow(ENV).to receive(:[]).with("EXAMPLE_VCF_JOB_ID").and_return("job_75badd4a7513")
     expect(described_class.note_for(job)).to include("NA12878 is not a patient")
 
     allow(ENV).to receive(:[]).with("EXAMPLE_VCF_JOB_ID").and_return("job_another00001")

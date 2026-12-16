@@ -7,6 +7,10 @@
 # supervisor's 16 December 2026 test found. A species named here has every
 # lipid species with an acyl chain of 16 or more carbons and two or more
 # double bonds removed from its metabolome (rake metabolites:prune_unmade_lipids).
+#
+# A name may give the chains' total instead of each chain: PC(36:2) is
+# dioleoyl-PC, two 18:1 chains, which yeast makes. Such a name counts only when
+# it has more double bonds than chains, so that one chain must hold two.
 class UnmadeLipids
   SPECIES = [ "Saccharomyces cerevisiae" ].freeze
   # A lipid's acyl chains in LIPID MAPS shorthand: "22:6(4Z,7Z,...)" in
@@ -15,6 +19,8 @@ class UnmadeLipids
   CHAIN = /(?<![\d.])(\d{1,2}):(\d{1,2})(?![\d])/
   MIN_CARBONS = 16
   MIN_DOUBLE_BONDS = 2
+  # Fatty acyl chains by lipid class; every class not matched here has two.
+  CHAINS_IN_CLASS = { /\A(?:MG|CE|Lyso)/ => 1, /\ATG/ => 3, /\ACL/ => 4 }.freeze
 
   def self.applies_to?(genome) = SPECIES.any? { |name| genome.species.to_s.start_with?(name) }
 
@@ -23,7 +29,11 @@ class UnmadeLipids
     name = name.to_s
     return false unless name.match?(LIPID)
 
-    name.scan(CHAIN).any? { |carbons, bonds| carbons.to_i >= MIN_CARBONS && bonds.to_i >= MIN_DOUBLE_BONDS }
+    chains = name.scan(CHAIN).map { |pair| pair.map(&:to_i) }
+    in_class = CHAINS_IN_CLASS.find { |pattern, _| name.match?(pattern) }&.last || 2
+    return chains.first.last > in_class if chains.one? && in_class > 1
+
+    chains.any? { |carbons, bonds| carbons >= MIN_CARBONS && bonds >= MIN_DOUBLE_BONDS }
   end
 
   # The genome's metabolome rows whose metabolite is such a lipid.

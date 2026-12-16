@@ -346,4 +346,58 @@ RSpec.describe BioServiceClient do
       )
     end
   end
+
+  describe "Helixer" do
+    around do |example|
+      saved = ENV["HELIXER_SERVICE_URL"]
+      ENV["HELIXER_SERVICE_URL"] = "http://192.168.66.3:8000"
+      example.run
+    ensure
+      ENV["HELIXER_SERVICE_URL"] = saved
+    end
+
+    let(:seam) { Rails.root.join("spec/fixtures/helixer_seam") }
+
+    it "queues a prediction on the Helixer service with what the bioservice takes (the seam fixture)" do
+      allow(described_class).to receive(:post).and_return({ "state" => "queued" })
+      described_class.queue_helixer(job_id: "job_0123456789ab", attempt: 1, lineage: "fungi",
+                                    upload_fasta_path: "/data/uploads/job_0123456789ab/genome.fasta",
+                                    out_dir: "/data/uploads/job_0123456789ab")
+      sent = JSON.parse(File.read(seam.join("queue_request.json")))
+      expect(described_class).to have_received(:post) do |path, payload, **options|
+        expect(path).to eq("/helixer/submissions")
+        expect(payload.deep_stringify_keys).to eq(sent)
+        expect(options).to eq(timeout: 60, url: "http://192.168.66.3:8000")
+      end
+    end
+
+    it "asks BIO_SERVICE_URL, not HELIXER_SERVICE_URL, to add the predictions" do
+      allow(described_class).to receive(:post).and_return({ "success" => true })
+      described_class.merge_helixer(job_id: "job_0123456789ab", upload_dir: "/data/uploads/job_0123456789ab",
+                                    upload_fasta_path: "/data/uploads/job_0123456789ab/genome.fasta")
+      sent = JSON.parse(File.read(seam.join("merge_request.json")))
+      expect(described_class).to have_received(:post) do |path, payload, **options|
+        expect(path).to eq("/process/helixer-merge")
+        expect(payload.deep_stringify_keys).to eq(sent)
+        expect(options[:url]).to eq("http://127.0.0.1:8000")
+      end
+    end
+
+    it "checks and cancels on the Helixer service" do
+      allow(described_class).to receive(:get).and_return({ "state" => "running" })
+      allow(described_class).to receive(:post).and_return({ "state" => "running" })
+      described_class.helixer_state("job_0123456789ab")
+      described_class.cancel_helixer("job_0123456789ab")
+      expect(described_class).to have_received(:get)
+        .with("/helixer/submissions/job_0123456789ab", timeout: 30, url: "http://192.168.66.3:8000")
+      expect(described_class).to have_received(:post)
+        .with("/helixer/submissions/job_0123456789ab/cancel", {}, timeout: 30, url: "http://192.168.66.3:8000")
+    end
+
+    it "refuses to call a Helixer service that is not configured" do
+      ENV["HELIXER_SERVICE_URL"] = ""
+      expect(described_class.helixer_url).to be_nil
+      expect { described_class.helixer_state("job_0123456789ab") }.to raise_error(BioServiceClient::NotConfigured)
+    end
+  end
 end

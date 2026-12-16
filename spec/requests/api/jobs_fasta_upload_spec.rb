@@ -56,6 +56,22 @@ RSpec.describe "FASTA job uploads", type: :request do
     tempfile&.close!
   end
 
+  it "records that the genome is not to be sent to Hugging Face, only when asked" do
+    { "true" => true, "1" => true, "false" => false, nil => false }.each do |given, recorded|
+      tempfile = Tempfile.new([ "genome", ".fna.gz" ])
+      tempfile.close
+      Zlib::GzipWriter.open(tempfile.path) { |gz| gz.write(FASTA) }
+      upload = Rack::Test::UploadedFile.new(tempfile.path, "application/gzip", original_filename: "assembly.fna.gz")
+
+      post "/api/jobs/file", params: { genome_file: upload, precheck: true, helixer_opt_out: given }.compact
+
+      expect(response).to have_http_status(:created)
+      expect(created_job.helixer_opt_out).to be(recorded), "helixer_opt_out=#{given.inspect}"
+      JobArtifacts.remove!(@job)
+      tempfile.close!
+    end
+  end
+
   describe "content that is not FASTA" do
     # Gzipped unless `gzip: false`: plain FASTA is refused before its content is read.
     def upload_bytes(bytes, name: "genome.fa.gz", gzip: true)

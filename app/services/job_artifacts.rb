@@ -50,6 +50,22 @@ module JobArtifacts
     false
   end
 
+  # Purge the uploaded FASTA of a completed FASTA submission once nothing reads
+  # it any more, and record when. Called by whichever of its readers stops
+  # last: the comparison (ReferenceComparisonPollJob) or Helixer
+  # (HelixerPollJob). Best-effort: a cleanup problem never fails a result.
+  def reclaim_upload!(job)
+    return false if job.upload_purged?
+    return false unless purge_upload_fasta!(job)
+
+    job.update!(upload_purged_at: Time.current)
+    Rails.logger.info("JobArtifacts: reclaimed the uploaded FASTA of #{job.job_id}")
+    true
+  rescue => e
+    Rails.logger.warn("JobArtifacts: upload cleanup failed for #{job.job_id}: #{e.message}")
+    false
+  end
+
   # Where job directories are made: UPLOADS_DIR, else Rails.root/data/uploads.
   #
   # Rails.root is the release directory's real path, so a job recorded under it
